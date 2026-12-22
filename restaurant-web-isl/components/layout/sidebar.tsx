@@ -13,7 +13,7 @@ import { useAuthStore } from "@/lib/stores/auth-store";
 import { useLayoutStore } from "@/lib/stores/layout-store";
 import { useTenant } from "@/lib/whitelabel";
 import { getLoginRouteForPath } from "@/lib/auth/role-routes";
-import { BrandLogo } from "@/components/brand-logo";
+import { BrandLogo, Food4CampusLogo } from "@/components/brand-logo";
 
 interface NavItem {
   href: string;
@@ -122,22 +122,17 @@ export function Sidebar({ variant }: { variant: "kitchen" | "manager" | "admin" 
       {/* Logo */}
       <div className="flex items-center justify-between gap-2.5 px-3.5 h-16 border-b border-border-light shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
-          {collapsed ? (
-            <BrandLogo
-              src="/branding/food4campus-mark.png"
-              alt={`${tenant.branding.appName} logo`}
-              size={38}
-              className="hidden md:inline-flex border border-border-light"
-              priority
-            />
-          ) : null}
-          <BrandLogo
-            src={tenant.branding.logo.light}
-            alt={`${tenant.branding.appName} logo`}
-            size={44}
-            variant="horizontal"
-            className={`border border-border-light/70 ${collapsed ? "md:hidden" : ""}`}
-            priority
+          <Food4CampusLogo
+            theme="light"
+            size="sm"
+            showWordmark={!collapsed}
+            className="hidden md:inline-flex"
+          />
+          <Food4CampusLogo
+            theme="light"
+            size="sm"
+            showWordmark
+            className="md:hidden"
           />
         </div>
         <button

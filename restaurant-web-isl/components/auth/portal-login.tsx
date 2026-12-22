@@ -2,12 +2,20 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Eye, EyeOff, KeyRound, Mail, ShieldCheck } from "lucide-react";
-import { Button, Input } from "@/components/ui";
-import { useTenant } from "@/lib/whitelabel";
+import {
+  Activity,
+  ChefHat,
+  Eye,
+  EyeOff,
+  KeyRound,
+  Mail,
+  MapPin,
+  ShieldCheck,
+} from "lucide-react";
+import { Button } from "@/components/ui";
 import { useAuthStore, type UserRole } from "@/lib/stores/auth-store";
 import { getDefaultRouteForRole } from "@/lib/auth/role-routes";
-import { BrandLogo } from "@/components/brand-logo";
+import { Food4CampusLogo } from "@/components/brand-logo";
 
 type PortalLoginMode = "admin" | "restaurant";
 
@@ -27,7 +35,6 @@ function resolvePostLoginRoute(redirect: string | null, role?: UserRole | string
 }
 
 export function PortalLogin({ mode = "restaurant" }: { mode?: PortalLoginMode }) {
-  const tenant = useTenant();
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirect = searchParams.get("redirect");
@@ -47,6 +54,18 @@ export function PortalLogin({ mode = "restaurant" }: { mode?: PortalLoginMode })
     ? "Oversee campus outlets, delivery partners, live dispatch, settlements, and platform analytics in real time."
     : "Manage incoming campus orders, live kitchen queues, menu availability, and store performance from one unified workspace.";
   const emailPlaceholder = isAdminPanel ? "admin@dharfar.com" : "owner.tandoor@dharfar.com";
+
+  const highlights = isAdminPanel
+    ? [
+        { icon: Activity, label: "Real-Time Platform Analytics" },
+        { icon: MapPin, label: "Smart Campus Dispatch" },
+        { icon: ChefHat, label: "Multi-Outlet Operations" },
+      ]
+    : [
+        { icon: Activity, label: "Live Order Synchronization" },
+        { icon: MapPin, label: "Smart Campus Dispatch" },
+        { icon: ChefHat, label: "Real-Time Kitchen Management" },
+      ];
 
   useEffect(() => {
     fetchProfile();
@@ -75,139 +94,144 @@ export function PortalLogin({ mode = "restaurant" }: { mode?: PortalLoginMode })
       className="relative min-h-screen w-full flex flex-col lg:flex-row bg-[#F4F6FF] bg-cover bg-center bg-no-repeat overflow-hidden"
       style={{ backgroundImage: "url('/branding/restaurant-login-bg.png')" }}
     >
-      {/* Left Branded Section (Desktop) */}
-      <div className="hidden lg:flex lg:w-1/2 relative items-center justify-center p-12 xl:p-16">
-        <div className="relative z-10 max-w-md text-white">
-          <div className="inline-flex items-center rounded-2xl bg-white/95 px-5 py-3 shadow-[0_18px_45px_-12px_rgba(16,27,77,0.45)] ring-1 ring-white/70 mb-8">
-            <BrandLogo
-              src="/branding/food4campus-admin-logo.png"
-              alt={`${tenant.branding.appName} logo`}
-              size={58}
-              variant="horizontal"
-              className="!px-0 !py-0 !bg-transparent"
-              priority
-            />
-          </div>
+      {/* Left Brand Presentation (Desktop & Tablet Landscape) */}
+      <div className="hidden lg:flex lg:w-1/2 relative items-center justify-center px-12 xl:px-16 py-12">
+        <div className="relative z-10 w-full max-w-md text-white">
+          <Food4CampusLogo theme="dark" size="lg" className="mb-10" />
 
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/12 backdrop-blur-sm border border-white/20 px-3.5 py-1 text-xs font-semibold tracking-wide text-[#FFD2B8] uppercase mb-4">
-            <span className="h-2 w-2 rounded-full bg-[#FF8A3D]" />
+          <p className="text-[11px] font-semibold tracking-[0.2em] text-[#FFD2B8] uppercase mb-3">
             Campus Food-Tech Platform
-          </div>
+          </p>
 
-          <h1 className="text-4xl font-extrabold tracking-tight text-white mb-3">
+          <h1 className="text-4xl xl:text-[42px] font-extrabold tracking-tight text-white leading-[1.12] mb-4">
             {panelTitle}
           </h1>
-          <p className="text-base leading-relaxed text-white/85 mb-8">
+
+          <p className="text-[15px] leading-relaxed text-white/80 mb-9">
             {panelDescription}
           </p>
 
-          <div className="grid grid-cols-2 gap-3 text-xs font-medium text-white/90">
-            <div className="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-3.5 py-2.5">
-              Live Order Sync
-            </div>
-            <div className="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-3.5 py-2.5">
-              Campus Dispatch Ready
-            </div>
+          <div className="space-y-3">
+            {highlights.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.label} className="flex items-center gap-3.5">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#FF8A3D] backdrop-blur-xs">
+                    <Icon size={17} />
+                  </span>
+                  <span className="text-sm font-medium text-white/90">{item.label}</span>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
 
-      {/* Mobile / Tablet Branded Header */}
-      <div className="lg:hidden relative bg-gradient-to-r from-[#101B4D] via-[#1645D8] to-[#1E52E8] px-6 py-5 text-white shadow-md">
+      {/* Mobile / Tablet Compact Header */}
+      <header className="lg:hidden relative bg-gradient-to-r from-[#101B4D] via-[#1645D8] to-[#1D51E6] px-6 py-5 text-white">
         <div className="flex items-center justify-between gap-4 max-w-md mx-auto">
-          <div className="inline-flex items-center rounded-xl bg-white/95 px-3 py-1.5 shadow-sm">
-            <BrandLogo
-              src="/branding/food4campus-admin-logo.png"
-              alt={`${tenant.branding.appName} logo`}
-              size={38}
-              variant="horizontal"
-              className="!px-0 !py-0 !bg-transparent"
-              priority
-            />
-          </div>
-          <span className="rounded-full bg-white/15 border border-white/25 px-3 py-1 text-xs font-semibold text-[#FFD2B8]">
+          <Food4CampusLogo theme="dark" size="sm" />
+          <span className="text-xs font-semibold tracking-wide text-[#FFD2B8] uppercase">
             {panelTitle}
           </span>
         </div>
-      </div>
+      </header>
 
-      {/* Right Login Form Section */}
-      <div className="flex-1 lg:w-1/2 flex items-center justify-center p-5 sm:p-8 lg:p-12">
-        <div className="w-full max-w-md rounded-2xl bg-white/88 backdrop-blur-md border border-white/90 shadow-[0_24px_60px_-15px_rgba(16,27,77,0.18)] p-6 sm:p-9">
-          <div className="mb-7">
-            <h2 className="text-2xl sm:text-[26px] font-bold tracking-tight text-[#101B4D] mb-1.5">
+      {/* Right Login Experience */}
+      <div className="relative flex-1 lg:w-1/2 flex items-center justify-center px-5 py-10 sm:px-8 lg:px-12 bg-white/45 lg:bg-gradient-to-br lg:from-white/50 lg:via-white/35 lg:to-[#FFF6F0]/45">
+        <div className="relative z-10 w-full max-w-[430px] rounded-2xl bg-white/94 backdrop-blur-sm p-7 sm:p-10 shadow-[0_12px_40px_-12px_rgba(16,27,77,0.12)]">
+          <div className="mb-8">
+            <h2 className="text-[26px] font-bold tracking-tight text-[#101B4D]">
               Welcome back
             </h2>
-            <p className="text-sm text-[#5B6485]">{panelSubtitle}</p>
+            <p className="mt-1.5 text-sm text-[#5B6485] leading-relaxed">
+              {panelSubtitle}
+            </p>
           </div>
 
           {error && (
-            <div className="mb-5 p-3.5 rounded-xl border border-danger/25 bg-danger/10 text-danger text-sm font-medium">
+            <div className="mb-5 rounded-xl bg-danger/10 px-4 py-3 text-sm font-medium text-danger">
               {error}
             </div>
           )}
 
-          <form onSubmit={handleLogin} className="space-y-4">
-            <Input
-              label="Email"
-              type="email"
-              placeholder={emailPlaceholder}
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              icon={<Mail size={18} />}
-              className="border-[#DCE2F7] bg-white/95 text-[#101B4D] focus:border-[#1645D8] focus:ring-[#1645D8]/25"
-              required
-            />
-            <div className="w-full">
-              <label className="block text-sm font-semibold text-[#101B4D] mb-1.5">
+          <form onSubmit={handleLogin} className="space-y-5">
+            <div>
+              <label
+                htmlFor="portal-login-email"
+                className="block text-[13px] font-semibold text-[#101B4D] mb-2"
+              >
+                Email
+              </label>
+              <div className="relative">
+                <Mail
+                  size={17}
+                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E7899]"
+                />
+                <input
+                  id="portal-login-email"
+                  type="email"
+                  placeholder={emailPlaceholder}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="h-11 w-full rounded-xl border border-[#DCE2F7] bg-white pl-10 pr-3.5 text-sm text-[#101B4D] placeholder:text-[#8A94B2] transition-all focus:border-[#1645D8] focus:outline-none focus:ring-2 focus:ring-[#1645D8]/15"
+                  required
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                htmlFor="portal-login-password"
+                className="block text-[13px] font-semibold text-[#101B4D] mb-2"
+              >
                 Password
               </label>
               <div className="relative">
-                <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[#5B6485]">
-                  <KeyRound size={18} />
-                </div>
+                <KeyRound
+                  size={17}
+                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6E7899]"
+                />
                 <input
-                  className="w-full rounded-xl border border-[#DCE2F7] bg-white/95 px-3 py-2.5 pl-10 pr-10 text-sm text-[#101B4D] placeholder:text-[#5B6485]/60 transition-all focus:border-[#1645D8] focus:outline-none focus:ring-3 focus:ring-[#1645D8]/20"
+                  id="portal-login-password"
                   type={showPassword ? "text" : "password"}
                   placeholder="Enter password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  className="h-11 w-full rounded-xl border border-[#DCE2F7] bg-white pl-10 pr-10 text-sm text-[#101B4D] placeholder:text-[#8A94B2] transition-all focus:border-[#1645D8] focus:outline-none focus:ring-2 focus:ring-[#1645D8]/15"
                   required
                 />
                 <button
                   type="button"
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#5B6485] transition-colors hover:text-[#101B4D]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6E7899] transition-colors hover:text-[#101B4D]"
                   onClick={() => setShowPassword((value) => !value)}
                 >
-                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
                 </button>
               </div>
             </div>
+
             <Button
               type="submit"
               isLoading={isLoading}
-              className="w-full h-11 rounded-xl bg-[#1645D8] hover:bg-[#101B4D] text-white font-semibold shadow-md shadow-[#1645D8]/25 transition-all"
+              className="h-11 w-full rounded-xl bg-[#1645D8] hover:bg-[#1239B5] text-white text-sm font-semibold shadow-sm transition-colors"
             >
               Login
             </Button>
           </form>
 
-          <button
-            type="button"
-            onClick={() => router.push("/")}
-            className="mt-6 rounded-xl border border-[#DCE2F7] bg-[#F4F6FF]/85 px-4 py-3.5 text-left transition-colors hover:bg-[#F4F6FF] w-full flex items-start gap-3"
-          >
-            <div className="mt-0.5 rounded-lg bg-[#1645D8]/10 p-2 text-[#1645D8]">
-              <ShieldCheck size={18} />
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-[#101B4D]">{panelTitle}</p>
-              <p className="text-xs text-[#5B6485] mt-0.5">
+          <div className="mt-7 pt-5 border-t border-[#EAEEF9] flex items-center gap-3">
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F4F6FF] text-[#1645D8]">
+              <ShieldCheck size={16} />
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-[#101B4D]">{panelTitle}</p>
+              <p className="text-xs text-[#647091]">
                 Use only approved Food4Campus credentials.
               </p>
             </div>
-          </button>
+          </div>
         </div>
       </div>
     </div>
