@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
     manifest: "/manifest.json",
     icons: {
       icon: [
-        { url: tenant.branding.logo.favicon, sizes: "any" },
+        { url: "/favicon.svg", type: "image/svg+xml" },
         { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
         { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
       ],

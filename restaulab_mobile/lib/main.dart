@@ -120,11 +120,45 @@ class _SplashLoading extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-      body: SizedBox.expand(
-        child: Image.asset(
-          'assets/splash_screens/white_theme_splash.jpeg',
-          fit: BoxFit.cover,
+      backgroundColor: const Color(0xFFF4F6FF),
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(24),
+              child: Image.asset(
+                'assets/branding/food4campus_logo_concept.png',
+                width: 108,
+                height: 108,
+                fit: BoxFit.cover,
+              ),
+            ),
+            const SizedBox(height: 18),
+            RichText(
+              text: const TextSpan(
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.5,
+                ),
+                children: [
+                  TextSpan(
+                    text: 'Food',
+                    style: TextStyle(color: Color(0xFF101B4D)),
+                  ),
+                  TextSpan(
+                    text: '4',
+                    style: TextStyle(color: Color(0xFFFF8A3D)),
+                  ),
+                  TextSpan(
+                    text: 'Campus',
+                    style: TextStyle(color: Color(0xFF101B4D)),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
