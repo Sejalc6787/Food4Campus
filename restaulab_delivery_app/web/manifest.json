@@ -1,11 +1,11 @@
 {
-    "name": "Dharfar Delivery",
-    "short_name": "Dharfar",
+    "name": "Food4Campus Delivery",
+    "short_name": "Food4Campus",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "Dharfar delivery partner app.",
+    "description": "Food4Campus delivery partner app.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

@@ -48,9 +48,9 @@ export default function AdminUsersPage() {
     const nextValue = !user.isGoldMember;
     try {
       await updateUserGoldMembership(user.id, nextValue);
-      toast.success(`Dharfar Gold ${nextValue ? "activated" : "removed"} for ${user.name || user.phone}`);
+      toast.success(`Food4Campus Gold ${nextValue ? "activated" : "removed"} for ${user.name || user.phone}`);
     } catch {
-      toast.error("Only Super Admin can manage Dharfar Gold subscriptions");
+      toast.error("Only Super Admin can manage Food4Campus Gold subscriptions");
     }
   };
 
@@ -95,7 +95,7 @@ export default function AdminUsersPage() {
     },
     {
       key: "isGoldMember" as const,
-      header: "Dharfar Gold",
+      header: "Food4Campus Gold",
       render: (u: AdminUser) => (
         <Badge variant={u.isGoldMember ? "warning" : "default"}>
           {u.isGoldMember ? "Gold Active" : "Not Gold"}
@@ -133,7 +133,7 @@ export default function AdminUsersPage() {
           <button
             onClick={() => handleGoldChange(u)}
             className={`text-xs font-medium flex items-center gap-1 ${u.isGoldMember ? "text-amber-700" : "text-primary"}`}
-            title={u.isGoldMember ? "Remove Dharfar Gold" : "Activate Dharfar Gold"}
+            title={u.isGoldMember ? "Remove Food4Campus Gold" : "Activate Food4Campus Gold"}
           >
             <Award size={14} /> {u.isGoldMember ? "Remove Gold" : "Gold"}
           </button>

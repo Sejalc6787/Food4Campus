@@ -84,7 +84,7 @@ class _CustomerLoginOtpAuthenticationScreenState extends State<CustomerLoginOtpA
                               Icon(Icons.restaurant_menu, color: theme.primaryColor, size: 24.sp),
                               SizedBox(width: 8.w),
                               Text(
-                                'Dharfar',
+                                'Food4Campus',
                                 style: AppTextStyles.headlineMedium().copyWith(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 20.sp,

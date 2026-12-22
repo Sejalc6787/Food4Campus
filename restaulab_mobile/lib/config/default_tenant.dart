@@ -9,7 +9,7 @@ const defaultTenant = TenantConfig(
   tenantId: 'dharfar',
   slug: 'dharfar',
   branding: TenantBranding(
-    appName: 'Dharfar',
+    appName: 'Food4Campus',
     tagline: 'Food ordering and restaurant operations, built for speed.',
     logoLight: 'assets/logo-light.svg',
     logoDark: 'assets/logo-dark.svg',

@@ -441,14 +441,14 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                       ),
                     if (cart.goldDiscount > 0)
                       _summaryRow(
-                        'Dharfar Gold Extra Discount',
+                        'Food4Campus Gold Extra Discount',
                         '-${_formatRupees(cart.goldDiscount)}',
                         theme,
                         valueColor: accentGreen,
                       ),
                     if (cart.goldDeliveryFeeWaiver > 0)
                       _summaryRow(
-                        'Dharfar Gold Free Delivery',
+                        'Food4Campus Gold Free Delivery',
                         '-${_formatRupees(cart.goldDeliveryFeeWaiver)}',
                         theme,
                         valueColor: accentGreen,

@@ -2,22 +2,22 @@ import type { Metadata } from "next";
 import { LegalDocument } from "@/components/legal/legal-document";
 
 export const metadata: Metadata = {
-  title: "DharFar Privacy Policy",
-  description: "DharFar customer app privacy policy.",
+  title: "Food4Campus Privacy Policy",
+  description: "Food4Campus customer app privacy policy.",
 };
 
 const privacyPolicy = `
-# DharFar Privacy Policy (Customer App)
+# Food4Campus Privacy Policy (Customer App)
 
 ## 1. Introduction
 
-Welcome to **DharFar**
+Welcome to **Food4Campus**
 
-DharFar is an online food delivery platform that connects customers with restaurants and delivery partners. We value your privacy and are committed to protecting your personal information. DharFar is developed under **Launchly Software Pvt Ltd**.
+Food4Campus is an online food delivery platform that connects customers with restaurants and delivery partners. We value your privacy and are committed to protecting your personal information. Food4Campus is developed under **Launchly Software Pvt Ltd**.
 
-This Privacy Policy explains how we collect, use, disclose, and protect your information when you use the DharFar mobile application, website, and related services.
+This Privacy Policy explains how we collect, use, disclose, and protect your information when you use the Food4Campus mobile application, website, and related services.
 
-By using DharFar, you agree to the collection and use of information in accordance with this Privacy Policy.
+By using Food4Campus, you agree to the collection and use of information in accordance with this Privacy Policy.
 
 ---
 
@@ -63,7 +63,7 @@ We may collect payment details including:
 * Card Payment Token
 * Transaction ID
 
-DharFar does **not** store your complete debit card, credit card, CVV, or UPI PIN.
+Food4Campus does **not** store your complete debit card, credit card, CVV, or UPI PIN.
 
 Payments are processed through secure third-party payment gateways.
 
@@ -104,7 +104,7 @@ We use your information to:
 
 # 4. Location Permission
 
-DharFar uses your location to:
+Food4Campus uses your location to:
 
 * Show nearby restaurants
 * Calculate delivery charges
@@ -212,7 +212,7 @@ Some information may be retained if required by law.
 
 # 11. Children's Privacy
 
-DharFar is intended for users who are at least 18 years old or who use the service under the supervision of a parent or legal guardian.
+Food4Campus is intended for users who are at least 18 years old or who use the service under the supervision of a parent or legal guardian.
 
 We do not knowingly collect personal information from children.
 
@@ -235,7 +235,7 @@ These providers have their own privacy policies, and we encourage you to review 
 
 # 13. Account Deletion
 
-You may request deletion of your DharFar account through the app or by contacting customer support.
+You may request deletion of your Food4Campus account through the app or by contacting customer support.
 
 Certain information may be retained where required by law, for tax, accounting, fraud prevention, or dispute resolution purposes.
 
@@ -247,7 +247,7 @@ We may update this Privacy Policy from time to time.
 
 Any changes will be published within the app or on our website with an updated "Effective Date."
 
-Continued use of DharFar after changes become effective constitutes acceptance of the updated Privacy Policy.
+Continued use of Food4Campus after changes become effective constitutes acceptance of the updated Privacy Policy.
 
 ---
 
@@ -255,7 +255,7 @@ Continued use of DharFar after changes become effective constitutes acceptance o
 
 If you have any questions about this Privacy Policy, please contact us.
 
-**DharFar**
+**Food4Campus**
 
 Email: launchlysoftware@gmail.com
 

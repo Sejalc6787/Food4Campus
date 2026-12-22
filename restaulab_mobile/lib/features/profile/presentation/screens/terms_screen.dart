@@ -42,11 +42,11 @@ class TermsScreen extends StatelessWidget {
               SizedBox(height: 24.h),
               _buildSection(
                 '1. Acceptance of Terms',
-                'By accessing and using Dharfar, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the application.',
+                'By accessing and using Food4Campus, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the application.',
               ),
               _buildSection(
                 '2. Service Description',
-                'Dharfar provides a platform for users to browse restaurant menus, place orders, and arrange for delivery or pickup of food items.',
+                'Food4Campus provides a platform for users to browse restaurant menus, place orders, and arrange for delivery or pickup of food items.',
               ),
               _buildSection(
                 '3. User Accounts',
@@ -66,11 +66,11 @@ class TermsScreen extends StatelessWidget {
               ),
               _buildSection(
                 '7. Intellectual Property',
-                'All content on Dharfar, including text, graphics, logos, and software, is the property of Dharfar or its licensors.',
+                'All content on Food4Campus, including text, graphics, logos, and software, is the property of Food4Campus or its licensors.',
               ),
               _buildSection(
                 '8. Limitation of Liability',
-                'Dharfar is not liable for any indirect, incidental, or consequential damages arising from your use of the service.',
+                'Food4Campus is not liable for any indirect, incidental, or consequential damages arising from your use of the service.',
               ),
               SizedBox(height: 40.h),
             ],

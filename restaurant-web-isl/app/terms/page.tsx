@@ -2,30 +2,30 @@ import type { Metadata } from "next";
 import { LegalDocument } from "@/components/legal/legal-document";
 
 export const metadata: Metadata = {
-  title: "DharFar Terms & Conditions",
-  description: "DharFar terms and conditions.",
+  title: "Food4Campus Terms & Conditions",
+  description: "Food4Campus terms and conditions.",
 };
 
 const termsAndConditions = `
-# DharFar Terms & Conditions
+# Food4Campus Terms & Conditions
 
-Welcome to DharFar. These Terms & Conditions govern your access to and use of the DharFar mobile application, website, and related services. DharFar is operated by **Launchly Software Pvt Ltd**.
+Welcome to Food4Campus. These Terms & Conditions govern your access to and use of the Food4Campus mobile application, website, and related services. Food4Campus is operated by **Launchly Software Pvt Ltd**.
 
-By creating an account or using DharFar, you agree to these Terms & Conditions.
+By creating an account or using Food4Campus, you agree to these Terms & Conditions.
 
 ---
 
 # 1. Eligibility
 
-You must be at least **18 years of age** to create an account and place orders through DharFar.
+You must be at least **18 years of age** to create an account and place orders through Food4Campus.
 
-If you are under 18, you may use DharFar only under the supervision of a parent or legal guardian.
+If you are under 18, you may use Food4Campus only under the supervision of a parent or legal guardian.
 
 ---
 
 # 2. User Account
 
-To use DharFar, you may be required to create an account.
+To use Food4Campus, you may be required to create an account.
 
 You agree to:
 
@@ -34,13 +34,13 @@ You agree to:
 * Maintain the confidentiality of your account.
 * Be responsible for all activities under your account.
 
-DharFar reserves the right to suspend or terminate accounts that contain false information or violate these Terms.
+Food4Campus reserves the right to suspend or terminate accounts that contain false information or violate these Terms.
 
 ---
 
 # 3. Food Orders
 
-Customers may browse restaurants, select food items, and place orders through the DharFar platform.
+Customers may browse restaurants, select food items, and place orders through the Food4Campus platform.
 
 Order confirmation is subject to:
 
@@ -49,7 +49,7 @@ Order confirmation is subject to:
 * Serviceability of the delivery location.
 * Successful payment (where applicable).
 
-DharFar does not guarantee that every order will be accepted.
+Food4Campus does not guarantee that every order will be accepted.
 
 ---
 
@@ -101,9 +101,9 @@ Restaurants may cancel an order due to:
 * Operational reasons
 * Unexpected circumstances
 
-## By DharFar
+## By Food4Campus
 
-DharFar reserves the right to cancel any order if:
+Food4Campus reserves the right to cancel any order if:
 
 * Fraud is suspected.
 * Incorrect pricing is displayed due to technical error.
@@ -122,7 +122,7 @@ Refunds may be provided in situations including:
 * Wrong or missing items (subject to verification).
 * Duplicate payment.
 
-Approved refunds will be processed to the original payment method or another method permitted by DharFar.
+Approved refunds will be processed to the original payment method or another method permitted by Food4Campus.
 
 Refund timelines depend on the payment provider and banking system.
 
@@ -138,7 +138,7 @@ Estimated delivery times are approximate and may vary due to:
 * Rider availability
 * Festivals or public events
 
-DharFar is not liable for delays caused by circumstances beyond its reasonable control.
+Food4Campus is not liable for delays caused by circumstances beyond its reasonable control.
 
 ---
 
@@ -167,7 +167,7 @@ Restaurant partners are solely responsible for:
 * Food safety
 * Compliance with applicable food laws
 
-DharFar acts as a technology platform connecting customers, restaurants, and delivery partners.
+Food4Campus acts as a technology platform connecting customers, restaurants, and delivery partners.
 
 ---
 
@@ -192,7 +192,7 @@ Coupons and promotional offers:
 * May expire without notice.
 * May be cancelled in cases of misuse or fraud.
 
-DharFar reserves the right to modify or withdraw promotions at any time.
+Food4Campus reserves the right to modify or withdraw promotions at any time.
 
 ---
 
@@ -214,15 +214,15 @@ Violation of these Terms may result in suspension or permanent termination of th
 
 # 14. Intellectual Property
 
-The DharFar name, logo, trademarks, app design, content, software, graphics, and other intellectual property are owned by DharFar or its licensors.
+The Food4Campus name, logo, trademarks, app design, content, software, graphics, and other intellectual property are owned by Food4Campus or its licensors.
 
-You may not copy, reproduce, modify, distribute, or use DharFar intellectual property without prior written permission.
+You may not copy, reproduce, modify, distribute, or use Food4Campus intellectual property without prior written permission.
 
 ---
 
 # 15. Limitation of Liability
 
-To the maximum extent permitted by law, DharFar shall not be liable for:
+To the maximum extent permitted by law, Food4Campus shall not be liable for:
 
 * Food quality or taste disputes.
 * Allergic reactions or dietary issues.
@@ -230,13 +230,13 @@ To the maximum extent permitted by law, DharFar shall not be liable for:
 * Indirect, incidental, or consequential damages.
 * Delays caused by traffic, weather, or force majeure events.
 
-Where liability cannot be excluded by law, DharFar's liability shall be limited to the value of the affected order.
+Where liability cannot be excluded by law, Food4Campus's liability shall be limited to the value of the affected order.
 
 ---
 
 # 16. Suspension and Termination
 
-DharFar may suspend or terminate any account without prior notice if:
+Food4Campus may suspend or terminate any account without prior notice if:
 
 * These Terms are violated.
 * Fraudulent activity is detected.
@@ -247,7 +247,7 @@ DharFar may suspend or terminate any account without prior notice if:
 
 # 17. Privacy
 
-Your use of DharFar is also governed by our Privacy Policy, which explains how we collect, use, and protect your personal information.
+Your use of Food4Campus is also governed by our Privacy Policy, which explains how we collect, use, and protect your personal information.
 
 ---
 
@@ -255,17 +255,17 @@ Your use of DharFar is also governed by our Privacy Policy, which explains how w
 
 These Terms & Conditions shall be governed by and interpreted in accordance with the laws of India.
 
-Any disputes arising out of or relating to these Terms shall be subject to the exclusive jurisdiction of the courts where DharFar's registered office is located.
+Any disputes arising out of or relating to these Terms shall be subject to the exclusive jurisdiction of the courts where Food4Campus's registered office is located.
 
 ---
 
 # 19. Changes to the Terms
 
-DharFar may update these Terms & Conditions from time to time.
+Food4Campus may update these Terms & Conditions from time to time.
 
 Updated versions will be published within the app or on the official website.
 
-Continued use of DharFar after changes become effective constitutes acceptance of the revised Terms.
+Continued use of Food4Campus after changes become effective constitutes acceptance of the revised Terms.
 
 ---
 
@@ -273,7 +273,7 @@ Continued use of DharFar after changes become effective constitutes acceptance o
 
 If you have any questions regarding these Terms & Conditions, please contact:
 
-**DharFar**
+**Food4Campus**
 
 Email: launchlysoftware@gmail.com
 

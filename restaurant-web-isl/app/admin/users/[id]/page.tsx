@@ -95,10 +95,10 @@ export default function UserDetailPage() {
     const nextValue = !user.isGoldMember;
     try {
       await api.patch(`/admin/users/${user.id}/gold`, { isGoldMember: nextValue });
-      toast.success(`Dharfar Gold ${nextValue ? "activated" : "removed"}`);
+      toast.success(`Food4Campus Gold ${nextValue ? "activated" : "removed"}`);
       loadUser();
     } catch {
-      toast.error("Only Super Admin can manage Dharfar Gold subscriptions");
+      toast.error("Only Super Admin can manage Food4Campus Gold subscriptions");
     }
   };
 
@@ -174,7 +174,7 @@ export default function UserDetailPage() {
                       {user.isActive ? "Active" : "Inactive"}
                     </Badge>
                     <Badge variant={user.isGoldMember ? "warning" : "default"}>
-                      {user.isGoldMember ? "Dharfar Gold" : "No Gold"}
+                      {user.isGoldMember ? "Food4Campus Gold" : "No Gold"}
                     </Badge>
                   </div>
                 </div>
@@ -270,7 +270,7 @@ export default function UserDetailPage() {
                   icon={<Award size={14} />}
                   onClick={toggleGoldMembership}
                 >
-                  {user.isGoldMember ? "Remove Dharfar Gold" : "Activate Dharfar Gold"}
+                  {user.isGoldMember ? "Remove Food4Campus Gold" : "Activate Food4Campus Gold"}
                 </Button>
               </div>
             </div>

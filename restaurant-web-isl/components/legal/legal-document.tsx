@@ -87,7 +87,7 @@ export function LegalDocument({ title, updatedAt, content }: LegalDocumentProps)
     <main className="min-h-screen bg-surface-light px-4 py-10 text-text-primary sm:px-6 lg:px-8">
       <article className="mx-auto max-w-4xl rounded-2xl border border-border-light bg-white p-6 shadow-sm sm:p-10">
         <header className="mb-8 border-b border-border-light pb-6">
-          <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-primary">DharFar</p>
+          <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-primary">Food4Campus</p>
           <h1 className="text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">{title}</h1>
           <p className="mt-3 text-sm text-text-secondary">Last updated: {updatedAt}</p>
           <p className="mt-5 border-l-4 border-primary bg-primary/10 px-4 py-3 text-base text-text-primary">

@@ -10,7 +10,7 @@ export const defaultTenant: TenantConfig = {
   slug: 'dharfar',
 
   branding: {
-    appName: 'Dharfar',
+    appName: 'Food4Campus',
     tagline: 'Food ordering and restaurant operations, built for speed.',
     logo: {
       light: '/assets/logo-light.svg',

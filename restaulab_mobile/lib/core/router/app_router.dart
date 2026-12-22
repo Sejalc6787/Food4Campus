@@ -382,7 +382,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             orderId: orderId,
             orderNumber: extra?['orderNumber'] as String?,
             restaurantName:
-                extra?['restaurantName'] as String? ?? 'Dharfar Restaurant',
+                extra?['restaurantName'] as String? ?? 'Food4Campus Restaurant',
             orderItemsLabel: extra?['orderItemsLabel'] as String?,
           );
         },

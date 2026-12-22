@@ -100,14 +100,14 @@ export class CheckoutService extends BaseService {
         order_currency: 'INR',
         customer_details: {
           customer_id: user?.id ?? order.userId,
-          customer_name: user?.name || 'Dharfar Customer',
+          customer_name: user?.name || 'Food4Campus Customer',
           customer_email: user?.email || undefined,
           customer_phone: (user?.phone || '9999999999').replace(/^\+91/, ''),
         },
         order_meta: {
           return_url: returnUrl,
         },
-        order_note: `Dharfar order ${order.orderNumber}`,
+        order_note: `Food4Campus order ${order.orderNumber}`,
       }),
     });
 

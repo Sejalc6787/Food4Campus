@@ -14,7 +14,7 @@ class InvoiceGenerator {
       final pdfBytes = await generateInvoice(order);
       await Printing.sharePdf(
         bytes: pdfBytes,
-        filename: 'Dharfar_Invoice_${order.id}.pdf',
+        filename: 'Food4Campus_Invoice_${order.id}.pdf',
       );
     } catch (e) {
       debugPrint('Error generating invoice: $e');
@@ -79,7 +79,7 @@ class InvoiceGenerator {
         ),
         pw.SizedBox(height: 4),
         pw.Text(
-          'Dharfar Food Delivery',
+          'Food4Campus Food Delivery',
           style: pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold),
         ),
         pw.Text('support@dharfar.com'),
@@ -220,7 +220,7 @@ class InvoiceGenerator {
         pw.Divider(),
         pw.SizedBox(height: 8),
         pw.Text(
-          'Thank you for ordering with Dharfar!',
+          'Thank you for ordering with Food4Campus!',
           style: pw.TextStyle(fontWeight: pw.FontWeight.bold),
         ),
         pw.Text(

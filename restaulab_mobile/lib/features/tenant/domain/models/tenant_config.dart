@@ -337,7 +337,7 @@ class TenantConfig extends Equatable {
   /// Default tenant configuration
   static const TenantConfig defaultTenant = TenantConfig(
     id: 'dharfar',
-    name: 'Dharfar',
+    name: 'Food4Campus',
     tagline: "Cravings? Let's get you fed.",
     logoUrl: '',
     colors: TenantColors.defaultColors,

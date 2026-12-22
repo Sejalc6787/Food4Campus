@@ -49,7 +49,7 @@ void main() {
           ),
         );
 
-        AppLogger.info('Dharfar starting...');
+        AppLogger.info('Food4Campus starting...');
 
         runApp(
           ProviderScope(
@@ -66,7 +66,7 @@ void main() {
           ),
         );
       } catch (error, stackTrace) {
-        AppLogger.fatal('Failed to start Dharfar', error, stackTrace);
+        AppLogger.fatal('Failed to start Food4Campus', error, stackTrace);
         runApp(_StartupErrorApp(error: error.toString()));
       }
     },

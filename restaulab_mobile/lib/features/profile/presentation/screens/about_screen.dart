@@ -41,7 +41,7 @@ class AboutScreen extends StatelessWidget {
             SizedBox(height: 24.h),
 
             Text(
-              'Dharfar',
+              'Food4Campus',
               style: AppTextStyles.headlineMedium(),
             ),
 
@@ -65,7 +65,7 @@ class AboutScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12.r),
               ),
               child: Text(
-                'Dharfar is a restaurant ordering platform that connects customers with their favorite restaurants. Order delicious food from local restaurants and get it delivered right to your doorstep.',
+                'Food4Campus is a restaurant ordering platform that connects customers with their favorite restaurants. Order delicious food from local restaurants and get it delivered right to your doorstep.',
                 style: AppTextStyles.bodyMedium(
                   color: theme.colorScheme.onSurface.withValues(alpha: 0.8),
                 ),
@@ -95,9 +95,9 @@ class AboutScreen extends StatelessWidget {
               onTap: () {
                 showLicensePage(
                   context: context,
-                  applicationName: 'Dharfar',
+                  applicationName: 'Food4Campus',
                   applicationVersion: '1.0.0',
-                  applicationLegalese: '© 2026 Dharfar. All rights reserved.',
+                  applicationLegalese: '© 2026 Food4Campus. All rights reserved.',
                 );
               },
             ),
@@ -159,7 +159,7 @@ class AboutScreen extends StatelessWidget {
 
             // Copyright
             Text(
-              '© 2026 Dharfar. All rights reserved.',
+              '© 2026 Food4Campus. All rights reserved.',
               style: AppTextStyles.bodySmall(
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
               ),

@@ -1202,7 +1202,7 @@ export async function updateUserGoldMembership(
   try {
     if (!req.user) throw new UnauthorizedError('Authentication required');
     if (req.user.role !== 'SUPER_ADMIN') {
-      throw new UnauthorizedError('Only Super Admin can manage Dharfar Gold subscriptions');
+      throw new UnauthorizedError('Only Super Admin can manage Food4Campus Gold subscriptions');
     }
 
     const userId = req.params['id'] as string;
@@ -1212,7 +1212,7 @@ export async function updateUserGoldMembership(
     const user = await adminService.updateUserGoldMembership(userId, bodyResult.data);
     res.json({
       success: true,
-      message: `Dharfar Gold ${bodyResult.data.isGoldMember ? 'activated' : 'removed'}`,
+      message: `Food4Campus Gold ${bodyResult.data.isGoldMember ? 'activated' : 'removed'}`,
       data: user,
     });
   } catch (error) {
@@ -1409,7 +1409,7 @@ export async function exportAnalytics(
     res.setHeader('Content-Type', 'text/csv');
     res.setHeader(
       'Content-Disposition',
-      `attachment; filename=dharfar-analytics-${new Date().toISOString().split('T')[0]}.csv`
+      `attachment; filename=food4campus-analytics-${new Date().toISOString().split('T')[0]}.csv`
     );
     res.status(200).send(csv);
   } catch (error) {
@@ -3440,7 +3440,7 @@ export async function createUser(
 }
 
 function generateTemporaryPassword(): string {
-  return `Dharfar@${randomUUID().replace(/-/g, '').slice(0, 10)}`;
+  return `Food4Campus@${randomUUID().replace(/-/g, '').slice(0, 10)}`;
 }
 
 /** POST /api/admin/users/:id/reset-password */
@@ -5170,7 +5170,7 @@ export async function listWallets(
           const latestTransaction = latestTxMap.get(wallet.id);
           return {
             ...wallet,
-            ownerName: restaurant?.name ?? user?.name ?? (wallet.ownerType === 'ADMIN' ? 'Dharfar Admin' : wallet.ownerId),
+            ownerName: restaurant?.name ?? user?.name ?? (wallet.ownerType === 'ADMIN' ? 'Food4Campus Admin' : wallet.ownerId),
             ownerPhone: restaurant?.phone ?? user?.phone ?? null,
             ownerEmail: user?.email ?? null,
             completedOrders:
@@ -5475,7 +5475,7 @@ export async function processPayout(
       purpose: req.body?.purpose || 'payout',
       queue_if_low_balance: true,
       reference_id: withdrawRequestId,
-      narration: 'Dharfar payout',
+      narration: 'Food4Campus payout',
     };
 
     const attempt = await (prisma as any).payoutAttempt.create({

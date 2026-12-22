@@ -417,7 +417,7 @@ app.get(`${api}/notifications`, optionalAuthMiddleware, async (req: Request, res
       await prisma.notification.create({
         data: {
           userId,
-          title: 'Welcome to Dharfar! 🎉',
+          title: 'Welcome to Food4Campus! 🎉',
           body: 'Your account is ready. Explore restaurants and place your first order!',
           data: { type: 'general' },
         },
@@ -617,7 +617,7 @@ app.get(`${api}/favorites/items`, (_req: Request, res: Response) => {
 app.get('/', (_req: Request, res: Response) => {
   res.json({
     success: true,
-    message: 'Restaulab API — White-Label Restaurant Platform',
+    message: 'Food4Campus API — White-Label Restaurant Platform',
     timestamp: new Date().toISOString(),
     data: {
       version: '1.0.0',

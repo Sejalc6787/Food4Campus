@@ -210,7 +210,7 @@ export const demoFavorites: any[] = [];
 export const demoNotifications = [
   {
     id: 'notif-1',
-    title: 'Welcome to Dharfar!',
+    title: 'Welcome to Food4Campus!',
     body: 'Your demo account is ready. Explore restaurants and place demo orders.',
     type: 'PROMO',
     isRead: false,

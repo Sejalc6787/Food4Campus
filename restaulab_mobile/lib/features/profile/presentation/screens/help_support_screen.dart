@@ -109,7 +109,7 @@ class _HelpSupportScreenState extends ConsumerState<HelpSupportScreen> {
 
   Future<void> _emailSupport(
     String email, {
-    String subject = 'Dharfar support request',
+    String subject = 'Food4Campus support request',
   }) {
     return _launchSupportUri(
       Uri(scheme: 'mailto', path: email, queryParameters: {'subject': subject}),
@@ -613,7 +613,7 @@ class _HelpSupportScreenState extends ConsumerState<HelpSupportScreen> {
                       child: ElevatedButton(
                         onPressed: () => _emailSupport(
                           supportEmail,
-                          subject: 'Urgent Dharfar support request',
+                          subject: 'Urgent Food4Campus support request',
                         ),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: theme.colorScheme.primary,

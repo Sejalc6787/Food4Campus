@@ -68,7 +68,7 @@ class UserProfileScreen extends StatelessWidget {
                     SizedBox(height: 16.h),
                     Center(
                       child: Text(
-                        'Dharfar App Version 2.4.0',
+                        'Food4Campus App Version 2.4.0',
                         style: TextStyle(
                           fontSize: 10.sp,
                           fontWeight: FontWeight.w500,
@@ -254,7 +254,7 @@ class UserProfileScreen extends StatelessWidget {
                   ),
                   SizedBox(width: 6.w),
                   Text(
-                    'DHARFAR GOLD',
+                    'FOOD4CAMPUS GOLD',
                     style: TextStyle(
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w900, // extrabold

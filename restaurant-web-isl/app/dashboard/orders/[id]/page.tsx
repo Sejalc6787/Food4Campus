@@ -135,7 +135,7 @@ function printReceipt(order: OrderDetail, currencySymbol: string) {
     <!doctype html>
     <html>
       <head>
-        <title>Dharfar Receipt ${escapeHtml(order.orderNumber)}</title>
+        <title>Food4Campus Receipt ${escapeHtml(order.orderNumber)}</title>
         <style>
           body { font-family: Arial, sans-serif; color: #111827; margin: 20px; }
           h1 { font-size: 20px; margin: 0 0 8px; }
@@ -147,7 +147,7 @@ function printReceipt(order: OrderDetail, currencySymbol: string) {
         </style>
       </head>
       <body>
-        <h1>Dharfar Receipt</h1>
+        <h1>Food4Campus Receipt</h1>
         <p><b>Order:</b> #${escapeHtml(order.orderNumber)}</p>
         <p><b>Status:</b> ${escapeHtml(order.status)}</p>
         <p><b>Payment:</b> ${escapeHtml(order.paymentMethod)} · ${escapeHtml(order.paymentStatus)}</p>

@@ -41,8 +41,8 @@ export function PortalLogin({ mode = "restaurant" }: { mode?: PortalLoginMode })
   const isAdminPanel = mode === "admin";
   const panelTitle = isAdminPanel ? "Admin Panel" : "Restaurant Panel";
   const panelSubtitle = isAdminPanel
-    ? "Sign in with your Dharfar admin credentials."
-    : "Sign in with your Dharfar restaurant owner credentials.";
+    ? "Sign in with your Food4Campus admin credentials."
+    : "Sign in with your Food4Campus restaurant owner credentials.";
   const emailPlaceholder = isAdminPanel ? "admin@dharfar.com" : "owner.tandoor@dharfar.com";
 
   useEffect(() => {
@@ -156,7 +156,7 @@ export function PortalLogin({ mode = "restaurant" }: { mode?: PortalLoginMode })
           >
             <ShieldCheck size={18} className="mb-2 text-primary" />
             <p className="text-sm font-semibold">{panelTitle}</p>
-            <p className="text-xs text-text-secondary">Use only approved Dharfar credentials.</p>
+            <p className="text-xs text-text-secondary">Use only approved Food4Campus credentials.</p>
           </button>
         </div>
       </div>

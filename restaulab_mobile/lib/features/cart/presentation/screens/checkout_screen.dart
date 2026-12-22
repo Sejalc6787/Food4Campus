@@ -704,7 +704,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen>
           'amount': razorpayAmount,
           'currency':
               result['razorpayCurrency']?.toString() ?? RazorpayConfig.currency,
-          'name': cart.restaurantName ?? 'Dharfar Restaurant',
+          'name': cart.restaurantName ?? 'Food4Campus Restaurant',
           'description': 'Food Order #${orderNumber ?? orderId}',
           if (result['razorpayOrderId'] != null)
             'order_id': result['razorpayOrderId'],
@@ -722,10 +722,10 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen>
             'order_id': orderId,
             if (orderNumber != null) 'order_number': orderNumber,
             'amount_rupees': backendTotal.toStringAsFixed(2),
-            'merchant_name': 'Dharfar Restaurant',
+            'merchant_name': 'Food4Campus Restaurant',
             'customer_id': profile?.id ?? 'guest',
             'type': 'food_order',
-            'app_name': 'Dharfar',
+            'app_name': 'Food4Campus',
           },
         };
         debugPrint(
@@ -1899,7 +1899,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  gold.isActive ? 'Dharfar Gold applied' : 'Dharfar Gold',
+                  gold.isActive ? 'Food4Campus Gold applied' : 'Food4Campus Gold',
                   style: AppTextStyles.titleSmall().copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -2085,14 +2085,14 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen>
               ),
             if (cart.goldDiscount > 0)
               _billRow(
-                'Dharfar Gold Extra Discount',
+                'Food4Campus Gold Extra Discount',
                 '-${_formatRupees(cart.goldDiscount)}',
                 theme,
                 valueColor: accentGreen,
               ),
             if (cart.goldDeliveryFeeWaiver > 0)
               _billRow(
-                'Dharfar Gold Free Delivery',
+                'Food4Campus Gold Free Delivery',
                 '-${_formatRupees(cart.goldDeliveryFeeWaiver)}',
                 theme,
                 valueColor: accentGreen,

@@ -289,7 +289,7 @@ class ProfileScreen extends ConsumerWidget {
                                   ),
                                   SizedBox(width: 6.w),
                                   Text(
-                                    'DHARFAR GOLD',
+                                    'FOOD4CAMPUS GOLD',
                                     style:
                                         AppTextStyles.labelSmall(
                                           color: Colors.black.withValues(
@@ -565,7 +565,7 @@ class ProfileScreen extends ConsumerWidget {
 
                     Center(
                       child: Text(
-                        'Dharfar App Version 2.4.0',
+                        'Food4Campus App Version 2.4.0',
                         style:
                             AppTextStyles.labelSmall(
                               color: theme.colorScheme.onSurface.withValues(
@@ -676,7 +676,7 @@ void _showGoldDetailsSheet(BuildContext context) {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Dharfar Gold Active',
+            'Food4Campus Gold Active',
             style: AppTextStyles.titleLarge().copyWith(
               fontWeight: FontWeight.bold,
             ),
@@ -759,7 +759,7 @@ void _showGoldSubscriptionSheet(BuildContext context, WidgetRef ref) {
                     SizedBox(width: 12.w),
                     Expanded(
                       child: Text(
-                        'Try Dharfar Gold',
+                        'Try Food4Campus Gold',
                         style: AppTextStyles.titleLarge().copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -769,7 +769,7 @@ void _showGoldSubscriptionSheet(BuildContext context, WidgetRef ref) {
                 ),
                 SizedBox(height: 12.h),
                 Text(
-                  'Pay securely to activate Dharfar Gold on this account.',
+                  'Pay securely to activate Food4Campus Gold on this account.',
                   style: AppTextStyles.bodyMedium(
                     color: Theme.of(
                       context,

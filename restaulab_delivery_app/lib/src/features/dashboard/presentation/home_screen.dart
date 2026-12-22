@@ -140,7 +140,7 @@ class HomeScreen extends ConsumerWidget {
                 icon: Icons.wifi_off_rounded,
                 title: 'No internet connection',
                 message:
-                    'We could not reach Dharfar servers. Check mobile data or Wi-Fi, then refresh.',
+                    'We could not reach Food4Campus servers. Check mobile data or Wi-Fi, then refresh.',
                 actionLabel: 'Refresh',
                 onAction: () =>
                     ref.read(deliveryStateProvider.notifier).refresh(),

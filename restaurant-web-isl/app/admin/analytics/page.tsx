@@ -138,7 +138,7 @@ export default function AdminAnalyticsPage() {
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.setAttribute("download", `dharfar-analytics-${period}-${new Date().toISOString().split("T")[0]}.csv`);
+      link.setAttribute("download", `food4campus-analytics-${period}-${new Date().toISOString().split("T")[0]}.csv`);
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -206,7 +206,7 @@ export default function AdminAnalyticsPage() {
         
         {/* Print only header */}
         <div className="hidden print:block mb-8 border-b pb-4">
-          <h1 className="text-2xl font-bold">Dharfar Analytics Report</h1>
+          <h1 className="text-2xl font-bold">Food4Campus Analytics Report</h1>
           <p className="text-sm text-gray-500">
             Outlet: {selectedOutletId === "ALL" ? "All Outlets" : outlets.find(o => o.id === selectedOutletId)?.name} | 
             Period: {period.charAt(0).toUpperCase() + period.slice(1)} | 

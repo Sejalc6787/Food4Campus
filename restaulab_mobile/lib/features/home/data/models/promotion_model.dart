@@ -28,7 +28,7 @@ class Promotion {
 
     return Promotion(
       id: json['id'] as String,
-      title: _brandSafeCopy(rawTitle, fallback: 'Welcome to Dharfar!'),
+      title: _brandSafeCopy(rawTitle, fallback: 'Welcome to Food4Campus!'),
       subtitle: _brandSafeCopy(
         rawSubtitle,
         fallback: 'Explore restaurants, menus, delivery partners, and offers.',

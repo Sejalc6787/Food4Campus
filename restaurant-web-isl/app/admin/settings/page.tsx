@@ -10,7 +10,7 @@ import { Save, Globe, Bell, Shield, Database, CreditCard, ReceiptText, Image } f
 
 const DEFAULTS = {
   general: {
-    platformName: "Dharfar",
+    platformName: "Food4Campus",
     supportEmail: "support@dharfar.com",
     supportPhone: "+91 9876543210",
     defaultCurrency: "INR",

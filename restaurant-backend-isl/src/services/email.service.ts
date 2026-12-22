@@ -20,7 +20,7 @@ class EmailService {
 
     try {
       const info = await this.transporter.sendMail({
-        from: '"Dharfar Orders" <noreply@dharfar.com>',
+        from: '"Food4Campus Orders" <noreply@dharfar.com>',
         to: userEmail,
         subject: `Order Receipt - ${orderNumber}`,
         html: `
@@ -41,7 +41,7 @@ class EmailService {
 
     try {
       const info = await this.transporter.sendMail({
-        from: '"Dharfar Orders" <noreply@dharfar.com>',
+        from: '"Food4Campus Orders" <noreply@dharfar.com>',
         to: userEmail,
         subject: `Order Cancelled - ${orderNumber}`,
         html: `
