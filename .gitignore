@@ -7,6 +7,7 @@
 /important/cashfree_crden.csv
 /important/APIKey*.csv
 /important/*.local.md
+/important/FOOD4CAMPUS_PANEL_DEMO_GUIDE.txt
 .env
 .env.local
 .env.*.local
