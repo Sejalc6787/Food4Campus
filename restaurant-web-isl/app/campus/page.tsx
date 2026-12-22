@@ -339,7 +339,22 @@ export default function CampusExplorePage() {
             </div>
 
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              {filteredMenuItems.map((item) => (
+              {filteredMenuItems.length === 0 ? (
+                <div className="sm:col-span-2 rounded-2xl border border-dashed border-[#DCE2F7] bg-[#F4F6FF]/50 p-6 text-center space-y-2">
+                  <p className="text-sm font-bold text-[#101B4D]">No meals match your current filter</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setBudgetFilter("all");
+                      setSearchQuery("");
+                    }}
+                    className="rounded-xl bg-[#1645D8] px-3.5 py-1.5 text-xs font-semibold text-white"
+                  >
+                    Reset Filters
+                  </button>
+                </div>
+              ) : (
+                filteredMenuItems.map((item) => (
                 <div
                   key={item.id}
                   className="flex flex-col justify-between rounded-2xl border border-[#E6ECFF] bg-[#F4F6FF]/45 p-4"
@@ -386,7 +401,8 @@ export default function CampusExplorePage() {
                     </button>
                   </div>
                 </div>
-              ))}
+              ))
+              )}
             </div>
           </section>
 
@@ -708,9 +724,22 @@ export default function CampusExplorePage() {
                     className="w-full rounded-lg border border-[#DCE2F7] px-2.5 py-1.5 text-xs"
                   />
                   {activeOrder.rating ? (
-                    <p className="text-xs font-semibold text-green-700">
-                      Feedback saved ({activeOrder.rating}/5 ★) — thank you!
-                    </p>
+                    <div className="space-y-2">
+                      <p className="text-xs font-semibold text-green-700">
+                        Feedback saved ({activeOrder.rating}/5 ★) — thank you!
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveOrder(null);
+                          setFeedbackInput("");
+                          setRatingInput(5);
+                        }}
+                        className="w-full rounded-xl border border-[#DCE2F7] bg-[#F4F6FF] py-2 text-xs font-bold text-[#101B4D]"
+                      >
+                        Start New Demo Order
+                      </button>
+                    </div>
                   ) : (
                     <button
                       type="button"

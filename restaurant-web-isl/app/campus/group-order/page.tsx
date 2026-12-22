@@ -378,7 +378,7 @@ export default function CampusGroupOrderPage() {
           </div>
 
           {orderPlacedId ? (
-            <div className="rounded-xl bg-green-50 border border-green-200 p-3.5 text-xs text-green-800 space-y-1">
+            <div className="rounded-xl bg-green-50 border border-green-200 p-3.5 text-xs text-green-800 space-y-2">
               <p className="font-bold flex items-center gap-1.5">
                 <CheckCircle2 size={15} /> Prototype Group Order #{orderPlacedId} Confirmed
               </p>
@@ -386,6 +386,13 @@ export default function CampusGroupOrderPage() {
                 Batched for single drop at <strong>{pickupPoint}</strong>. Individual split links
                 ready.
               </p>
+              <button
+                type="button"
+                onClick={() => setOrderPlacedId(null)}
+                className="w-full rounded-lg bg-white border border-green-300 py-1.5 text-xs font-bold text-green-900 hover:bg-green-100"
+              >
+                Reset Group Demo
+              </button>
             </div>
           ) : (
             <button
