@@ -21,5 +21,6 @@ npm run seed:demo
 ```
 
 ## 4. Demo Accounts (Passwords in Private Local File)
-- **Admin Login**: `http://localhost:3000/admin/login` (`admin.demo@food4campus.in`, `SUPER_ADMIN`)
-- **Restaurant Login**: `http://localhost:3000/login` (`restaurant.demo@food4campus.in`, `RESTAURANT_OWNER` for **Campus Bites**)
+- **Admin Login**: `https://food4campus.vercel.app/admin` (or `http://localhost:3000/admin`) — `admin.demo@food4campus.in`, `SUPER_ADMIN`
+- **Restaurant Login**: `https://food4campus.vercel.app/restaurant` (or `http://localhost:3000/restaurant`) — `restaurant.demo@food4campus.in`, `RESTAURANT_OWNER` for **Campus Bites**
+- **Student Web Prototype**: `https://food4campus.vercel.app/campus` (or `http://localhost:3000/campus`)
