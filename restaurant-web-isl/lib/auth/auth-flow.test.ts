@@ -189,7 +189,8 @@ test("keeps newly logged-in user authenticated if /auth/me hits transient 5xx or
   const loggedIn = await useAuthStore.getState().login("owner@dharfar.com", "pass");
   assert.equal(loggedIn, true);
   assert.equal(useAuthStore.getState().isAuthenticated, true);
-  assert.equal(getDefaultRouteForRole(useAuthStore.getState().user?.role), "/dashboard");
+  assert.equal(getDefaultRouteForRole(useAuthStore.getState().user?.role), "/restaurant/dashboard");
+  assert.equal(getDefaultRouteForRole("SUPER_ADMIN"), "/admin/dashboard");
 
   // Stale /auth/me finally fails -> must NOT log out the newly logged-in user
   resolveStaleProfile(jsonResponse({ message: "Server busy" }, 503));

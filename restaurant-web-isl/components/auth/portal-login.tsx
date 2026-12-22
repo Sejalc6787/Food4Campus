@@ -26,7 +26,9 @@ function resolvePostLoginRoute(redirect: string | null, role?: UserRole | string
   if (
     redirect === "/" ||
     redirect === "/login" ||
+    redirect === "/admin" ||
     redirect === "/admin/login" ||
+    redirect === "/restaurant" ||
     redirect === "/unauthorized"
   ) {
     return fallback;

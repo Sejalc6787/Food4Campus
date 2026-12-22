@@ -33,18 +33,18 @@ const kitchenNav: NavItem[] = [
 ];
 
 const managerNav: NavItem[] = [
-  { href: "/dashboard", label: "Dashboard", icon: <LayoutDashboard size={20} />, roles: MANAGER_ROLES },
-  { href: "/dashboard/orders", label: "Orders", icon: <ShoppingBag size={20} />, roles: MANAGER_ROLES },
-  { href: "/dashboard/menu", label: "Menu", icon: <UtensilsCrossed size={20} />, roles: MANAGER_ROLES },
-  { href: "/dashboard/finance", label: "Finance", icon: <BarChart3 size={20} />, roles: MANAGER_ROLES },
-  { href: "/dashboard/reviews", label: "Reviews", icon: <Star size={20} />, roles: MANAGER_ROLES },
+  { href: "/restaurant/dashboard", label: "Dashboard", icon: <LayoutDashboard size={20} />, roles: MANAGER_ROLES },
+  { href: "/restaurant/orders", label: "Orders", icon: <ShoppingBag size={20} />, roles: MANAGER_ROLES },
+  { href: "/restaurant/menu", label: "Menu", icon: <UtensilsCrossed size={20} />, roles: MANAGER_ROLES },
+  { href: "/restaurant/finance", label: "Finance", icon: <BarChart3 size={20} />, roles: MANAGER_ROLES },
+  { href: "/restaurant/reviews", label: "Reviews", icon: <Star size={20} />, roles: MANAGER_ROLES },
   { href: "/dashboard/reports", label: "Reports", icon: <BarChart3 size={20} />, roles: MANAGER_ROLES },
-  { href: "/dashboard/settings", label: "Settings", icon: <Settings size={20} />, roles: MANAGER_ROLES },
+  { href: "/restaurant/settings", label: "Settings", icon: <Settings size={20} />, roles: MANAGER_ROLES },
 ];
 
 const adminOnlyNav: NavItem[] = [
-  { group: "Dashboard", href: "/admin", label: "Dashboard", icon: <LayoutDashboard size={20} /> },
-  { group: "Users", href: "/admin/users", label: "Customers", icon: <Users size={20} /> },
+  { group: "Dashboard", href: "/admin/dashboard", label: "Dashboard", icon: <LayoutDashboard size={20} /> },
+  { group: "Users", href: "/admin/customers", label: "Customers", icon: <Users size={20} /> },
   { group: "Users", href: "/admin/applications", label: "Join Requests", icon: <Plus size={20} /> },
   { group: "Restaurants", href: "/admin/restaurants", label: "Restaurants", icon: <Store size={20} /> },
   { group: "Restaurants", href: "/admin/restaurants/new", label: "Outlet Onboarding", icon: <Plus size={20} /> },
@@ -56,7 +56,7 @@ const adminOnlyNav: NavItem[] = [
   { group: "Orders", href: "/admin/refunds", label: "Refunds", icon: <FileText size={20} /> },
   { group: "Orders", href: "/admin/refund-requests", label: "Refund Requests", icon: <FileText size={20} /> },
   { group: "Orders", href: "/admin/cancellation-reasons", label: "Cancel Reasons", icon: <FileText size={20} /> },
-  { group: "Delivery", href: "/admin/deliverymen", label: "Deliverymen", icon: <Users size={20} /> },
+  { group: "Delivery", href: "/admin/delivery", label: "Deliverymen", icon: <Users size={20} /> },
   { group: "Finance", href: "/admin/finance", label: "Finance Overview", icon: <BarChart3 size={20} /> },
   { group: "Finance", href: "/admin/wallets", label: "Wallets", icon: <BarChart3 size={20} /> },
   { group: "Finance", href: "/admin/withdraw-requests", label: "Withdraws", icon: <FileText size={20} /> },

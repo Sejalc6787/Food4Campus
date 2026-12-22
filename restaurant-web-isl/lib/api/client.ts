@@ -10,8 +10,16 @@ export function getApiBaseUrl(): string {
 }
 
 function getLoginRedirectPath(): string {
-  if (typeof window !== "undefined" && window.location.pathname.startsWith("/admin")) {
-    return "/admin/login";
+  if (typeof window !== "undefined") {
+    const pathname = window.location.pathname;
+    if (pathname.startsWith("/admin")) return "/admin";
+    if (
+      pathname.startsWith("/restaurant") ||
+      pathname.startsWith("/dashboard") ||
+      pathname.startsWith("/kitchen")
+    ) {
+      return "/restaurant";
+    }
   }
   return "/login";
 }
@@ -120,7 +128,12 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
       localStorage.removeItem("access_token");
       localStorage.removeItem("refresh_token");
       const currentPath = window.location.pathname;
-      if (currentPath !== "/login" && currentPath !== "/admin/login") {
+      if (
+        currentPath !== "/login" &&
+        currentPath !== "/admin" &&
+        currentPath !== "/admin/login" &&
+        currentPath !== "/restaurant"
+      ) {
         window.location.href = getLoginRedirectPath();
       }
     }

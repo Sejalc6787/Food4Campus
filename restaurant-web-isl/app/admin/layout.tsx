@@ -21,7 +21,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const tenant = useTenant();
   const user = useAuthStore((state) => state.user);
   const isDesktopSidebarCollapsed = useLayoutStore((state) => state.isDesktopSidebarCollapsed);
-  const isPublicAdminRoute = pathname === "/admin/login";
+  const isPublicAdminRoute = pathname === "/admin" || pathname === "/admin/login";
   const allowedRoles = pathname.startsWith("/admin/kitchen")
     ? ["RESTAURANT_OWNER", "RESTAURANT_MANAGER", "KITCHEN_STAFF", "ADMIN", "SUPER_ADMIN"]
     : ["SUPER_ADMIN", "ADMIN"];

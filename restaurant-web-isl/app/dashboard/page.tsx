@@ -165,7 +165,7 @@ export default function ManagerDashboardPage() {
               <section className="min-w-0 bg-surface-light rounded-xl border border-border-light">
                 <div className="flex items-center justify-between gap-2 p-4 border-b border-border-light">
                   <h3 className="font-semibold text-sm">Recent Orders</h3>
-                  <a href="/dashboard/orders" className="text-xs text-primary font-medium flex items-center gap-1 hover:underline shrink-0">
+                  <a href="/restaurant/orders" className="text-xs text-primary font-medium flex items-center gap-1 hover:underline shrink-0">
                     View all <ArrowRight size={12} />
                   </a>
                 </div>

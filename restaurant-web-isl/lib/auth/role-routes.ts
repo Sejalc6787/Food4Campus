@@ -12,14 +12,21 @@ export function getDefaultRouteForRole(role?: UserRole | string | null): string 
 
   const normalizedRole = role as UserRole;
 
-  if (ADMIN_ROLES.has(normalizedRole)) return "/admin";
-  if (MANAGER_ROLES.has(normalizedRole)) return "/dashboard";
+  if (ADMIN_ROLES.has(normalizedRole)) return "/admin/dashboard";
+  if (MANAGER_ROLES.has(normalizedRole)) return "/restaurant/dashboard";
   if (KITCHEN_ROLES.has(normalizedRole)) return "/kitchen";
 
   return "/unauthorized";
 }
 
 export function getLoginRouteForPath(pathname?: string | null): string {
-  void pathname;
+  if (pathname?.startsWith("/admin")) return "/admin";
+  if (
+    pathname?.startsWith("/restaurant") ||
+    pathname?.startsWith("/dashboard") ||
+    pathname?.startsWith("/kitchen")
+  ) {
+    return "/restaurant";
+  }
   return "/login";
 }

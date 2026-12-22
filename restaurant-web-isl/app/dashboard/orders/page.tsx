@@ -246,7 +246,7 @@ export default function ManagerOrdersPage() {
       header: "",
       render: (order: Order) => (
         <a
-          href={`/dashboard/orders/${order.id}`}
+          href={`/restaurant/orders/${order.id}`}
           className="text-primary hover:underline text-xs font-medium flex items-center gap-1"
         >
           <Eye size={14} /> View
@@ -373,7 +373,7 @@ export default function ManagerOrdersPage() {
                 </select>
 
                 <a
-                  href={`/dashboard/orders/${order.id}`}
+                  href={`/restaurant/orders/${order.id}`}
                   className="text-primary hover:underline text-xs font-semibold flex items-center gap-1 py-1 px-2"
                 >
                   <Eye size={14} /> View

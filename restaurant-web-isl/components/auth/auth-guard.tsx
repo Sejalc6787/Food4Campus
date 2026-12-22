@@ -26,7 +26,9 @@ export function AuthGuard({ children, allowedRoles }: AuthGuardProps) {
         Boolean(pathname) &&
         pathname !== "/" &&
         pathname !== "/login" &&
-        pathname !== "/admin/login";
+        pathname !== "/admin" &&
+        pathname !== "/admin/login" &&
+        pathname !== "/restaurant";
       router.replace(
         shouldIncludeRedirect
           ? `${loginRoute}?redirect=${encodeURIComponent(pathname)}`

@@ -173,7 +173,7 @@ export default function ManagerOrderDetailPage() {
   const [isLoading, setIsLoading] = useState(true);
   const isAdminRoute = pathname.startsWith("/admin/");
   const orderId = String(params.id);
-  const ordersBasePath = isAdminRoute ? "/admin/orders" : "/dashboard/orders";
+  const ordersBasePath = isAdminRoute ? "/admin/orders" : "/restaurant/orders";
   const rootCrumb = isAdminRoute
     ? { label: "Admin", href: "/admin" }
     : { label: "Dashboard", href: "/dashboard" };
