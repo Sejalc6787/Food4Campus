@@ -1,0 +1,8 @@
+Food4Campus - Starter Brand Palette
+
+Primary Blue: #1645D8
+Deep Navy:    #101B4D
+Accent Orange:#FF8A3D
+Warm Peach:   #FFD2B8
+Soft BG:      #F4F6FF
+White:        #FFFFFF

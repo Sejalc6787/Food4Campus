@@ -43,6 +43,9 @@ export function PortalLogin({ mode = "restaurant" }: { mode?: PortalLoginMode })
   const panelSubtitle = isAdminPanel
     ? "Sign in with your Food4Campus admin credentials."
     : "Sign in with your Food4Campus restaurant owner credentials.";
+  const panelDescription = isAdminPanel
+    ? "Oversee campus outlets, delivery partners, live dispatch, settlements, and platform analytics in real time."
+    : "Manage incoming campus orders, live kitchen queues, menu availability, and store performance from one unified workspace.";
   const emailPlaceholder = isAdminPanel ? "admin@dharfar.com" : "owner.tandoor@dharfar.com";
 
   useEffect(() => {
@@ -68,44 +71,78 @@ export function PortalLogin({ mode = "restaurant" }: { mode?: PortalLoginMode })
   };
 
   return (
-    <div className="min-h-screen flex">
-      <div
-        className="hidden lg:flex lg:w-1/2 items-center justify-center p-12"
-        style={{ background: `linear-gradient(135deg, ${tenant.colors.primary}, ${tenant.colors.primaryDark})` }}
-      >
-        <div className="text-white max-w-md">
-          <div className="flex items-center gap-3 mb-8">
+    <div
+      className="relative min-h-screen w-full flex flex-col lg:flex-row bg-[#F4F6FF] bg-cover bg-center bg-no-repeat overflow-hidden"
+      style={{ backgroundImage: "url('/branding/restaurant-login-bg.png')" }}
+    >
+      {/* Left Branded Section (Desktop) */}
+      <div className="hidden lg:flex lg:w-1/2 relative items-center justify-center p-12 xl:p-16">
+        <div className="relative z-10 max-w-md text-white">
+          <div className="inline-flex items-center rounded-2xl bg-white/95 px-5 py-3 shadow-[0_18px_45px_-12px_rgba(16,27,77,0.45)] ring-1 ring-white/70 mb-8">
             <BrandLogo
-              src={tenant.branding.logo.dark}
+              src="/branding/food4campus-admin-logo.png"
               alt={`${tenant.branding.appName} logo`}
-              size={72}
-              className="ring-1 ring-white/20"
+              size={58}
+              variant="horizontal"
+              className="!px-0 !py-0 !bg-transparent"
               priority
             />
-            <h1 className="text-3xl font-extrabold">{tenant.branding.appName}</h1>
           </div>
-          <p className="text-xl font-semibold mb-3">{panelTitle}</p>
-          <p className="text-white/70">{panelSubtitle}</p>
+
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/12 backdrop-blur-sm border border-white/20 px-3.5 py-1 text-xs font-semibold tracking-wide text-[#FFD2B8] uppercase mb-4">
+            <span className="h-2 w-2 rounded-full bg-[#FF8A3D]" />
+            Campus Food-Tech Platform
+          </div>
+
+          <h1 className="text-4xl font-extrabold tracking-tight text-white mb-3">
+            {panelTitle}
+          </h1>
+          <p className="text-base leading-relaxed text-white/85 mb-8">
+            {panelDescription}
+          </p>
+
+          <div className="grid grid-cols-2 gap-3 text-xs font-medium text-white/90">
+            <div className="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-3.5 py-2.5">
+              Live Order Sync
+            </div>
+            <div className="rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 px-3.5 py-2.5">
+              Campus Dispatch Ready
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="flex-1 flex items-center justify-center p-6 lg:p-12">
-        <div className="w-full max-w-md">
-          <div className="lg:hidden flex items-center gap-2 mb-8">
+      {/* Mobile / Tablet Branded Header */}
+      <div className="lg:hidden relative bg-gradient-to-r from-[#101B4D] via-[#1645D8] to-[#1E52E8] px-6 py-5 text-white shadow-md">
+        <div className="flex items-center justify-between gap-4 max-w-md mx-auto">
+          <div className="inline-flex items-center rounded-xl bg-white/95 px-3 py-1.5 shadow-sm">
             <BrandLogo
-              src={tenant.branding.logo.light}
+              src="/branding/food4campus-admin-logo.png"
               alt={`${tenant.branding.appName} logo`}
-              size={44}
+              size={38}
+              variant="horizontal"
+              className="!px-0 !py-0 !bg-transparent"
               priority
             />
-            <span className="text-xl font-bold">{tenant.branding.appName}</span>
+          </div>
+          <span className="rounded-full bg-white/15 border border-white/25 px-3 py-1 text-xs font-semibold text-[#FFD2B8]">
+            {panelTitle}
+          </span>
+        </div>
+      </div>
+
+      {/* Right Login Form Section */}
+      <div className="flex-1 lg:w-1/2 flex items-center justify-center p-5 sm:p-8 lg:p-12">
+        <div className="w-full max-w-md rounded-2xl bg-white/88 backdrop-blur-md border border-white/90 shadow-[0_24px_60px_-15px_rgba(16,27,77,0.18)] p-6 sm:p-9">
+          <div className="mb-7">
+            <h2 className="text-2xl sm:text-[26px] font-bold tracking-tight text-[#101B4D] mb-1.5">
+              Welcome back
+            </h2>
+            <p className="text-sm text-[#5B6485]">{panelSubtitle}</p>
           </div>
 
-          <h2 className="text-2xl font-bold mb-1">Welcome back</h2>
-          <p className="text-text-secondary text-sm mb-8">{panelSubtitle}</p>
-
           {error && (
-            <div className="mb-4 p-3 rounded-lg bg-danger/10 text-danger text-sm font-medium">
+            <div className="mb-5 p-3.5 rounded-xl border border-danger/25 bg-danger/10 text-danger text-sm font-medium">
               {error}
             </div>
           )}
@@ -118,16 +155,19 @@ export function PortalLogin({ mode = "restaurant" }: { mode?: PortalLoginMode })
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               icon={<Mail size={18} />}
+              className="border-[#DCE2F7] bg-white/95 text-[#101B4D] focus:border-[#1645D8] focus:ring-[#1645D8]/25"
               required
             />
             <div className="w-full">
-              <label className="block text-sm font-medium text-text-primary mb-1.5">Password</label>
+              <label className="block text-sm font-semibold text-[#101B4D] mb-1.5">
+                Password
+              </label>
               <div className="relative">
-                <div className="absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary">
+                <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[#5B6485]">
                   <KeyRound size={18} />
                 </div>
                 <input
-                  className="w-full rounded-lg border border-border-light bg-surface-light px-3 py-2.5 pl-10 pr-10 text-sm text-text-primary placeholder:text-text-secondary/60 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/40"
+                  className="w-full rounded-xl border border-[#DCE2F7] bg-white/95 px-3 py-2.5 pl-10 pr-10 text-sm text-[#101B4D] placeholder:text-[#5B6485]/60 transition-all focus:border-[#1645D8] focus:outline-none focus:ring-3 focus:ring-[#1645D8]/20"
                   type={showPassword ? "text" : "password"}
                   placeholder="Enter password"
                   value={password}
@@ -137,14 +177,18 @@ export function PortalLogin({ mode = "restaurant" }: { mode?: PortalLoginMode })
                 <button
                   type="button"
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-text-secondary transition-colors hover:text-text-primary"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#5B6485] transition-colors hover:text-[#101B4D]"
                   onClick={() => setShowPassword((value) => !value)}
                 >
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
             </div>
-            <Button type="submit" isLoading={isLoading} className="w-full">
+            <Button
+              type="submit"
+              isLoading={isLoading}
+              className="w-full h-11 rounded-xl bg-[#1645D8] hover:bg-[#101B4D] text-white font-semibold shadow-md shadow-[#1645D8]/25 transition-all"
+            >
               Login
             </Button>
           </form>
@@ -152,11 +196,17 @@ export function PortalLogin({ mode = "restaurant" }: { mode?: PortalLoginMode })
           <button
             type="button"
             onClick={() => router.push("/")}
-            className="mt-8 rounded-xl border border-border-light bg-surface-light px-4 py-3 text-left transition-colors hover:bg-bg-light w-full"
+            className="mt-6 rounded-xl border border-[#DCE2F7] bg-[#F4F6FF]/85 px-4 py-3.5 text-left transition-colors hover:bg-[#F4F6FF] w-full flex items-start gap-3"
           >
-            <ShieldCheck size={18} className="mb-2 text-primary" />
-            <p className="text-sm font-semibold">{panelTitle}</p>
-            <p className="text-xs text-text-secondary">Use only approved Food4Campus credentials.</p>
+            <div className="mt-0.5 rounded-lg bg-[#1645D8]/10 p-2 text-[#1645D8]">
+              <ShieldCheck size={18} />
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-[#101B4D]">{panelTitle}</p>
+              <p className="text-xs text-[#5B6485] mt-0.5">
+                Use only approved Food4Campus credentials.
+              </p>
+            </div>
           </button>
         </div>
       </div>

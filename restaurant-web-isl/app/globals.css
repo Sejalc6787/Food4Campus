@@ -12,28 +12,29 @@
       reference the tenant vars so classes like `bg-primary`,
       `text-text-primary`, etc. resolve correctly.
 
-   Fallbacks in :root match the default "Dharfar" tenant.
+   Fallbacks in :root match the default "Food4Campus" tenant.
    ============================================================ */
 
 :root {
   /* ---- Tenant tokens (overridden at runtime via layout.tsx) ---- */
-  --tenant-primary: #ee8c2b;
-  --tenant-primary-dark: #d97a1f;
-  --tenant-primary-light: #f5a852;
-  --tenant-secondary: #221910;
-  --tenant-accent: #ffd700;
+  --tenant-primary: #1645d8;
+  --tenant-primary-dark: #101b4d;
+  --tenant-primary-light: #3b66f0;
+  --tenant-secondary: #101b4d;
+  --tenant-accent: #ff8a3d;
+  --tenant-peach: #ffd2b8;
   --tenant-success: #22c55e;
   --tenant-danger: #ef4444;
   --tenant-warning: #f59e0b;
-  --tenant-info: #2563eb;
-  --tenant-bg-light: #f8f7f6;
-  --tenant-bg-dark: #221910;
+  --tenant-info: #1645d8;
+  --tenant-bg-light: #f4f6ff;
+  --tenant-bg-dark: #101b4d;
   --tenant-surface-light: #ffffff;
-  --tenant-surface-dark: #2a221b;
-  --tenant-text-primary: #181411;
-  --tenant-text-secondary: #897561;
-  --tenant-border-light: #e6e0db;
-  --tenant-border-dark: #3a2e26;
+  --tenant-surface-dark: #18255e;
+  --tenant-text-primary: #101b4d;
+  --tenant-text-secondary: #5b6485;
+  --tenant-border-light: #dce2f7;
+  --tenant-border-dark: #2a397a;
 
   /* Typography */
   --tenant-font-display: "Plus Jakarta Sans", sans-serif;

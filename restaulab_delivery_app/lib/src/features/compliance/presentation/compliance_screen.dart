@@ -88,10 +88,17 @@ class _ComplianceScreenState extends ConsumerState<ComplianceScreen> {
             : ListView(
                 padding: const EdgeInsets.all(18),
                 children: [
-                  Image.asset(
-                    'assets/branding/dharfar_icon.png',
-                    width: 72,
-                    height: 72,
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(16),
+                      child: Image.asset(
+                        'assets/branding/food4campus_logo_concept.png',
+                        width: 72,
+                        height: 72,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 16),
                   Text(

@@ -120,17 +120,25 @@ export function Sidebar({ variant }: { variant: "kitchen" | "manager" | "admin" 
         }`}
       >
       {/* Logo */}
-      <div className="flex items-center justify-between gap-2.5 px-4 h-16 border-b border-border-light shrink-0">
+      <div className="flex items-center justify-between gap-2.5 px-3.5 h-16 border-b border-border-light shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
+          {collapsed ? (
+            <BrandLogo
+              src="/branding/food4campus-mark.png"
+              alt={`${tenant.branding.appName} logo`}
+              size={38}
+              className="hidden md:inline-flex border border-border-light"
+              priority
+            />
+          ) : null}
           <BrandLogo
             src={tenant.branding.logo.light}
             alt={`${tenant.branding.appName} logo`}
-            size={40}
+            size={44}
+            variant="horizontal"
+            className={`border border-border-light/70 ${collapsed ? "md:hidden" : ""}`}
             priority
           />
-          <span className={`font-bold text-sm truncate ${collapsed ? "md:hidden" : ""}`}>
-            {tenant.branding.appName}
-          </span>
         </div>
         <button
           type="button"

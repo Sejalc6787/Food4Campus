@@ -68,6 +68,7 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/branding/food4campus_logo_concept.png
     - assets/branding/dharfar_icon.png
     - assets/branding/splash.jpeg
 
