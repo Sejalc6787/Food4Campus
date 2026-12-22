@@ -12,9 +12,17 @@ if (!DATABASE_URL) {
   console.error('   Copy .env.example to .env and configure DATABASE_URL.');
 }
 
-// Create PostgreSQL connection pool
+const usesNeonSsl =
+  Boolean(DATABASE_URL?.includes('neon.tech')) ||
+  Boolean(DATABASE_URL?.includes('sslmode=require'));
+
+// Create PostgreSQL connection pool (uses Neon pooled DATABASE_URL in cloud environments)
 const pool = new Pool({
   connectionString: DATABASE_URL,
+  max: 10,
+  idleTimeoutMillis: 30_000,
+  connectionTimeoutMillis: 10_000,
+  ...(usesNeonSsl ? { ssl: { rejectUnauthorized: true } } : {}),
 });
 
 // Create Prisma adapter

@@ -1,39 +1,25 @@
-# Food4Campus — Local Demo Credentials & Setup
+# Food4Campus — Neon Database & Demo Setup Guide
 
-> **Security Note**: These credentials are for **local competition demonstration only** against the isolated `f4c-*` demo records. Do not use them in production or commit sensitive production secrets.
+> **Security Note**: Database URLs and demo passwords are never stored in public docs or frontend code. Local demo passwords live privately in `important/food4campus_demo_credentials.local.md` (excluded from Git via `.gitignore`).
 
-## 1. Login URLs
-- **Admin Panel Login**: `http://localhost:3000/admin/login`
-- **Restaurant / Kitchen Panel Login**: `http://localhost:3000/login`
-- **Student Web Prototype**: `http://localhost:3000/campus`
+## 1. Environments & Neon Branching
+- **Local Development**: Local PostgreSQL or dedicated Neon `dev` branch.
+- **Staging / Competition Demo**: Dedicated Neon `staging/demo` branch (safe for `npm run seed:demo`).
+- **Production**: Dedicated Neon `main` branch (`NODE_ENV=production` — `seed:demo` refuses to run in production).
 
-## 2. Demo Accounts
+## 2. Neon Environment Variables (`restaurant-backend-isl/.env`)
+Configure both strings from your Neon Console:
+- `DATABASE_URL`: Neon **pooled** connection string (`-pooler` hostname, `?sslmode=require`) used by `src/config/database.ts`.
+- `DIRECT_URL`: Neon **direct** connection string (non-pooler hostname, `?sslmode=require`) used by `prisma.config.ts` for migrations.
 
-### Account 1: Food4Campus Administrator (`SUPER_ADMIN`)
-- **Display Name**: `Food4Campus Administrator`
-- **Email**: `admin.demo@food4campus.in`
-- **Password**: `F4C@Admin2026!`
+## 3. Apply Migrations & Seed Demo Data (Neon Dev/Staging)
+```bash
+cd /Users/ajiteshvishwakarma/Downloads/Food4Campus/restaurant-backend-isl
+npm run db:generate
+npm run db:migrate:deploy
+npm run seed:demo
+```
 
-### Account 2: Restaurant Owner (`RESTAURANT_OWNER`)
-- **Restaurant**: `Campus Bites` (MANIT Bhopal Demo)
-- **Display Name**: `Campus Bites Owner`
-- **Email**: `restaurant.demo@food4campus.in`
-- **Password**: `F4C@CampusBites2026!`
-
-## 3. Demo Environment Setup & Reseed
-1. Start Backend (`http://localhost:3001`):
-   ```bash
-   cd /Users/ajiteshvishwakarma/Downloads/Food4Campus/restaurant-backend-isl
-   npm run dev
-   ```
-2. Start Web Panels (`http://localhost:3000`):
-   ```bash
-   cd /Users/ajiteshvishwakarma/Downloads/Food4Campus/restaurant-web-isl
-   npm run dev
-   ```
-3. **Seed / Reset Demo Data (Idempotent — safe to re-run anytime)**:
-   ```bash
-   cd /Users/ajiteshvishwakarma/Downloads/Food4Campus/restaurant-backend-isl
-   npm run seed:demo
-   ```
-   *(Optional override: set `F4C_DEMO_ADMIN_PASSWORD` and `F4C_DEMO_OWNER_PASSWORD` in `.env` before running `npm run seed:demo`.)*
+## 4. Demo Accounts (Passwords in Private Local File)
+- **Admin Login**: `http://localhost:3000/admin/login` (`admin.demo@food4campus.in`, `SUPER_ADMIN`)
+- **Restaurant Login**: `http://localhost:3000/login` (`restaurant.demo@food4campus.in`, `RESTAURANT_OWNER` for **Campus Bites**)

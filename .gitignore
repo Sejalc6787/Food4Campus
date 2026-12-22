@@ -6,4 +6,10 @@
 !/important/releases/.gitkeep
 /important/cashfree_crden.csv
 /important/APIKey*.csv
+/important/*.local.md
+.env
+.env.local
+.env.*.local
+!*.env.example
+/restaurant-web-isl/data/*.json
 /.next/

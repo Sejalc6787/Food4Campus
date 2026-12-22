@@ -198,6 +198,10 @@ const menuItems = [
 ];
 
 async function main() {
+  if (process.env['NODE_ENV'] === 'production') {
+    throw new Error('Refusing to run demo seed when NODE_ENV=production.');
+  }
+
   console.log('Seeding Food4Campus competition demo environment (idempotent)...');
 
   await prisma.tenant.upsert({
