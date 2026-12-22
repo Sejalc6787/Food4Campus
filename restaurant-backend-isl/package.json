@@ -26,6 +26,7 @@
     "db:seed:bhopal-demo": "tsx prisma/seed_bhopal_demo.ts",
     "db:sync:ratings": "tsx prisma/sync_ratings.ts",
     "db:tenant:dharfar": "tsx prisma/rename_tenant_to_dharfar.ts",
+    "seed:demo": "tsx prisma/seed_food4campus_demo.ts",
     "db:reset": "prisma migrate reset"
   },
   "keywords": [
