@@ -84,25 +84,25 @@ class TenantColors extends Equatable {
     'borderDark': borderDark,
   };
 
-  /// Default colors
+  /// Default colors (Food4Campus brand palette)
   static const TenantColors defaultColors = TenantColors(
-    primary: '#EE8C2B',
-    primaryDark: '#D97A1F',
-    primaryLight: '#FFF5EB',
-    secondary: '#221910',
-    accent: '#E67E22',
+    primary: '#1645D8',
+    primaryDark: '#101B4D',
+    primaryLight: '#F4F6FF',
+    secondary: '#101B4D',
+    accent: '#FF8A3D',
     success: '#22C55E',
     danger: '#EF4444',
     warning: '#F59E0B',
-    info: '#2563EB',
-    backgroundLight: '#F8F7F6',
-    backgroundDark: '#0F0D0C',
+    info: '#1645D8',
+    backgroundLight: '#F4F6FF',
+    backgroundDark: '#101B4D',
     surfaceLight: '#FFFFFF',
-    surfaceDark: '#1A1614',
-    textPrimary: '#181411',
-    textSecondary: '#897561',
-    borderLight: '#E6E0DB',
-    borderDark: '#2A2520',
+    surfaceDark: '#18255E',
+    textPrimary: '#101B4D',
+    textSecondary: '#5B6485',
+    borderLight: '#DCE2F7',
+    borderDark: '#2A397A',
   );
 
   @override

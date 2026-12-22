@@ -24,17 +24,13 @@ class AboutScreen extends StatelessWidget {
             SizedBox(height: 32.h),
 
             // App Logo
-            Container(
-              width: 100.w,
-              height: 100.w,
-              decoration: BoxDecoration(
-                color: theme.colorScheme.primary,
-                borderRadius: BorderRadius.circular(20.r),
-              ),
-              child: Icon(
-                Icons.restaurant_menu,
-                size: 48.w,
-                color: Colors.white,
+            ClipRRect(
+              borderRadius: BorderRadius.circular(22.r),
+              child: Image.asset(
+                'assets/branding/food4campus_logo_concept.png',
+                width: 100.w,
+                height: 100.w,
+                fit: BoxFit.cover,
               ),
             ),
 

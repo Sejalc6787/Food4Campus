@@ -119,6 +119,7 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/branding/food4campus_logo_concept.png
     - assets/splash_screens/white_theme_splash.jpeg
     - assets/banners/
     - assets/service_not_available/service_not.jpeg

@@ -193,6 +193,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(18.r),
+                          child: Image.asset(
+                            'assets/branding/food4campus_logo_concept.png',
+                            width: 68.w,
+                            height: 68.w,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                        SizedBox(height: 14.h),
                         Text(
                           "Cravings?\nLet's get you fed.",
                           style: AppTextStyles.headlineLarge().copyWith(

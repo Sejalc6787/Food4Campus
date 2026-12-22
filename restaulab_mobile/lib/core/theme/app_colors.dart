@@ -64,22 +64,22 @@ class AppColors {
     );
   }
 
-  /// Default colors (fallback)
+  /// Default colors (Food4Campus brand palette fallback)
   static const AppColors defaultLight = AppColors(
-    primary: Color(0xFFEE8C2B),
-    primaryDark: Color(0xFFD97A1F),
-    primaryLight: Color(0xFFFFF5EB),
-    secondary: Color(0xFF221910),
-    accent: Color(0xFFE67E22),
+    primary: Color(0xFF1645D8),
+    primaryDark: Color(0xFF101B4D),
+    primaryLight: Color(0xFFF4F6FF),
+    secondary: Color(0xFF101B4D),
+    accent: Color(0xFFFF8A3D),
     success: Color(0xFF22C55E),
     danger: Color(0xFFEF4444),
     warning: Color(0xFFF59E0B),
-    info: Color(0xFF2563EB),
-    background: Color(0xFFF8F7F6),
+    info: Color(0xFF1645D8),
+    background: Color(0xFFF4F6FF),
     surface: Color(0xFFFFFFFF),
-    textPrimary: Color(0xFF181411),
-    textSecondary: Color(0xFF897561),
-    border: Color(0xFFE6E0DB),
+    textPrimary: Color(0xFF101B4D),
+    textSecondary: Color(0xFF5B6485),
+    border: Color(0xFFDCE2F7),
   );
 
   static Color _hexToColor(String hex) {
