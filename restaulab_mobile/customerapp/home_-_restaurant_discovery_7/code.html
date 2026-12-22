@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Elato - User Profile</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee8c2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2a221b",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 font-display min-h-screen pb-24 overflow-x-hidden selection:bg-primary selection:text-white">
+<header class="sticky top-0 z-40 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-gray-100 dark:border-gray-800">
+<div class="flex items-center justify-between px-4 py-3 pt-safe">
+<h1 class="text-xl font-bold">My Account</h1>
+</div>
+<div class="px-4 pb-6 pt-2 flex items-center gap-4">
+<div class="relative group cursor-pointer">
+<div class="size-20 rounded-full bg-gradient-to-tr from-gray-200 to-gray-100 dark:from-gray-700 dark:to-gray-600 overflow-hidden border-4 border-white dark:border-surface-dark shadow-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-5xl text-gray-400 dark:text-gray-500 person-filled" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<button class="absolute bottom-0 right-0 bg-primary text-white rounded-full p-1.5 border-4 border-white dark:border-surface-dark shadow-sm hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[14px] font-bold">edit</span>
+</button>
+</div>
+<div class="flex-1">
+<h2 class="text-2xl font-bold text-gray-900 dark:text-white leading-tight">Aditya Roy</h2>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-medium mt-1">+91 98765 43210</p>
+</div>
+<button class="px-4 py-2 bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 rounded-xl text-sm font-bold shadow-sm active:scale-95 transition-transform">
+                Edit
+            </button>
+</div>
+</header>
+<main class="flex flex-col gap-5 p-4">
+<div class="relative w-full rounded-2xl overflow-hidden bg-gradient-to-br from-[#FFD700] via-[#FDB931] to-[#F3A712] shadow-lg shadow-yellow-500/20 p-5 flex items-center justify-between">
+<div class="absolute -right-8 -top-8 size-32 bg-white/20 rounded-full blur-2xl"></div>
+<div class="absolute -left-8 -bottom-8 size-24 bg-black/5 rounded-full blur-xl"></div>
+<div class="relative z-10 flex flex-col gap-1">
+<div class="flex items-center gap-1.5 mb-1">
+<div class="bg-black/80 text-[#FFD700] p-1 rounded-md flex items-center justify-center">
+<span class="material-symbols-outlined text-sm filled" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<span class="text-xs font-extrabold tracking-wider text-black/80 uppercase">Elato Gold</span>
+</div>
+<h3 class="text-lg font-extrabold text-black leading-tight">Free Delivery <br/>&amp; Extra Discounts</h3>
+</div>
+<button class="relative z-10 bg-black text-[#FFD700] text-xs font-bold px-4 py-2.5 rounded-xl shadow-lg active:scale-95 transition-transform">
+                Upgrade Now
+            </button>
+</div>
+<div class="flex flex-col bg-white dark:bg-surface-dark rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden">
+<button class="flex items-center gap-4 p-4 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group border-b border-gray-100 dark:border-gray-800 last:border-0 relative">
+<div class="size-10 rounded-full bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined filled" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+<div class="flex-1 text-left">
+<h4 class="text-sm font-bold text-gray-900 dark:text-white">Manage Addresses</h4>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Home, Office</p>
+</div>
+<span class="material-symbols-outlined text-gray-400 text-lg group-hover:text-primary transition-colors">arrow_forward_ios</span>
+</button>
+<button class="flex items-center gap-4 p-4 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group border-b border-gray-100 dark:border-gray-800 last:border-0 relative">
+<div class="size-10 rounded-full bg-orange-50 dark:bg-orange-900/20 text-orange-600 dark:text-orange-400 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined filled" style="font-variation-settings: 'FILL' 1;">history</span>
+</div>
+<div class="flex-1 text-left">
+<h4 class="text-sm font-bold text-gray-900 dark:text-white">Order History</h4>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Reorder your favorites</p>
+</div>
+<span class="material-symbols-outlined text-gray-400 text-lg group-hover:text-primary transition-colors">arrow_forward_ios</span>
+</button>
+<button class="flex items-center gap-4 p-4 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group border-b border-gray-100 dark:border-gray-800 last:border-0 relative">
+<div class="size-10 rounded-full bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined filled" style="font-variation-settings: 'FILL' 1;">credit_card</span>
+</div>
+<div class="flex-1 text-left">
+<h4 class="text-sm font-bold text-gray-900 dark:text-white">Payment Methods</h4>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">UPI, Cards, Wallets</p>
+</div>
+<span class="material-symbols-outlined text-gray-400 text-lg group-hover:text-primary transition-colors">arrow_forward_ios</span>
+</button>
+</div>
+<div class="flex flex-col bg-white dark:bg-surface-dark rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden">
+<button class="flex items-center gap-4 p-4 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group border-b border-gray-100 dark:border-gray-800 last:border-0 relative">
+<div class="size-10 rounded-full bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined filled" style="font-variation-settings: 'FILL' 1;">support_agent</span>
+</div>
+<div class="flex-1 text-left">
+<h4 class="text-sm font-bold text-gray-900 dark:text-white">Help &amp; Support</h4>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">FAQs &amp; Chat</p>
+</div>
+<span class="material-symbols-outlined text-gray-400 text-lg group-hover:text-primary transition-colors">arrow_forward_ios</span>
+</button>
+<button class="flex items-center gap-4 p-4 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors group border-b border-gray-100 dark:border-gray-800 last:border-0 relative">
+<div class="size-10 rounded-full bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-400 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined filled" style="font-variation-settings: 'FILL' 1;">settings</span>
+</div>
+<div class="flex-1 text-left">
+<h4 class="text-sm font-bold text-gray-900 dark:text-white">App Settings</h4>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Notifications, Language</p>
+</div>
+<span class="material-symbols-outlined text-gray-400 text-lg group-hover:text-primary transition-colors">arrow_forward_ios</span>
+</button>
+</div>
+<button class="flex items-center justify-center gap-2 w-full p-4 rounded-2xl border border-red-100 dark:border-red-900/30 bg-red-50 dark:bg-red-900/10 text-red-600 dark:text-red-400 font-bold text-sm shadow-sm active:scale-95 transition-transform hover:bg-red-100 dark:hover:bg-red-900/20">
+<span class="material-symbols-outlined">logout</span>
+            Log Out
+        </button>
+<div class="text-center pb-4 pt-2">
+<p class="text-[10px] text-gray-400 font-medium">Elato App Version 2.4.0</p>
+</div>
+</main>
+<nav class="fixed bottom-0 left-0 w-full bg-white dark:bg-surface-dark border-t border-gray-100 dark:border-gray-800 pb-safe z-50">
+<div class="flex justify-around items-center h-16 px-2">
+<button class="flex flex-col items-center justify-center w-full h-full gap-1 text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 transition-colors">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center w-full h-full gap-1 text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 transition-colors">
+<span class="material-symbols-outlined text-[24px]">search</span>
+<span class="text-[10px] font-medium">Search</span>
+</button>
+<div class="relative -top-6">
+<button class="flex items-center justify-center size-14 rounded-full bg-black dark:bg-white text-white dark:text-black shadow-lg shadow-black/20 dark:shadow-white/10 active:scale-95 transition-transform relative">
+<span class="material-symbols-outlined text-[26px]">shopping_cart</span>
+<span class="absolute -top-1 -right-1 flex items-center justify-center min-w-[20px] h-[20px] px-1 bg-primary text-white text-[10px] font-bold rounded-full border-2 border-white dark:border-background-dark">2</span>
+</button>
+</div>
+<button class="flex flex-col items-center justify-center w-full h-full gap-1 text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 transition-colors">
+<span class="material-symbols-outlined text-[24px]">receipt_long</span>
+<span class="text-[10px] font-medium">Orders</span>
+</button>
+<button class="flex flex-col items-center justify-center w-full h-full gap-1 text-primary">
+<span class="material-symbols-outlined filled text-[24px]" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="text-[10px] font-bold">Account</span>
+</button>
+</div>
+</nav>
+
+</body></html>

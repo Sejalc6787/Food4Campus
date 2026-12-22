@@ -1,0 +1,6 @@
+# Copy this file to important/keys/key.properties and replace the placeholder values.
+# storeFile can be absolute, but a relative path keeps it portable.
+storeFile=../../important/keys/upload-keystore.jks
+storePassword=change-me
+keyAlias=upload
+keyPassword=change-me

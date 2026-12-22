@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Earnings - Elato Delivery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#ee8c2b',
+            'primary-dark': '#d97a1f',
+            secondary: '#221910',
+            'bg-light': '#f8f7f6',
+            'surface-light': '#ffffff',
+            'text-primary': '#181411',
+            'text-secondary': '#897561',
+            'border-light': '#e6e0db',
+            success: '#22c55e',
+            danger: '#ef4444',
+            info: '#2563eb',
+          },
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .phone-frame {
+      width: 375px;
+      height: 812px;
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+</head>
+<body class="font-display bg-gray-100 min-h-screen flex items-center justify-center p-8">
+  <div class="phone-frame bg-bg-light flex flex-col">
+    <!-- Status Bar -->
+    <div class="flex items-center justify-between px-6 py-2 bg-success">
+      <span class="text-sm font-medium text-white">9:41</span>
+      <div class="flex items-center gap-1 text-white">
+        <span class="material-symbols-outlined text-lg">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-lg">wifi</span>
+        <span class="material-symbols-outlined text-lg">battery_full</span>
+      </div>
+    </div>
+    
+    <!-- Header with Balance -->
+    <div class="bg-success px-6 py-6 pb-16 rounded-b-3xl">
+      <h1 class="text-white font-bold text-lg mb-4">Earnings</h1>
+      
+      <div class="text-center">
+        <p class="text-white/70 text-sm">Available Balance</p>
+        <h2 class="text-white text-4xl font-bold my-2">₹4,560</h2>
+        <button class="bg-white text-success font-bold px-6 py-2 rounded-full text-sm inline-flex items-center gap-2">
+          <span class="material-symbols-outlined text-lg">account_balance</span>
+          Withdraw
+        </button>
+      </div>
+    </div>
+    
+    <!-- Content -->
+    <div class="flex-1 overflow-y-auto -mt-8">
+      <!-- Stats Cards -->
+      <div class="mx-4 grid grid-cols-2 gap-3 mb-4">
+        <div class="bg-surface-light rounded-2xl p-4 shadow-lg">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="material-symbols-outlined text-primary">calendar_today</span>
+            <span class="text-text-secondary text-sm">This Week</span>
+          </div>
+          <p class="text-2xl font-bold">₹2,890</p>
+          <p class="text-success text-xs flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">trending_up</span>
+            +15% from last week
+          </p>
+        </div>
+        <div class="bg-surface-light rounded-2xl p-4 shadow-lg">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="material-symbols-outlined text-info">date_range</span>
+            <span class="text-text-secondary text-sm">This Month</span>
+          </div>
+          <p class="text-2xl font-bold">₹12,450</p>
+          <p class="text-success text-xs flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">trending_up</span>
+            +8% from last month
+          </p>
+        </div>
+      </div>
+      
+      <!-- Earnings Breakdown -->
+      <div class="mx-4 bg-surface-light rounded-2xl p-4 mb-4">
+        <h3 class="font-bold mb-3">Earnings Breakdown</h3>
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary">delivery_dining</span>
+              </div>
+              <span>Delivery Fee</span>
+            </div>
+            <span class="font-bold">₹3,200</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-success/10 rounded-full flex items-center justify-center">
+                <span class="material-symbols-outlined text-success">tips_and_updates</span>
+              </div>
+              <span>Tips</span>
+            </div>
+            <span class="font-bold">₹860</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-info/10 rounded-full flex items-center justify-center">
+                <span class="material-symbols-outlined text-info">local_offer</span>
+              </div>
+              <span>Incentives</span>
+            </div>
+            <span class="font-bold">₹500</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Recent Transactions -->
+      <div class="mx-4 mb-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-bold">Recent Transactions</h3>
+          <a href="#" class="text-primary text-sm font-medium">View All</a>
+        </div>
+        
+        <div class="space-y-3">
+          <div class="bg-surface-light rounded-2xl p-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-success/10 rounded-full flex items-center justify-center">
+                  <span class="material-symbols-outlined text-success">add</span>
+                </div>
+                <div>
+                  <p class="font-medium">Order #ELT-1234</p>
+                  <p class="text-text-secondary text-sm">Today, 2:30 PM</p>
+                </div>
+              </div>
+              <span class="text-success font-bold">+₹85</span>
+            </div>
+          </div>
+          
+          <div class="bg-surface-light rounded-2xl p-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-success/10 rounded-full flex items-center justify-center">
+                  <span class="material-symbols-outlined text-success">add</span>
+                </div>
+                <div>
+                  <p class="font-medium">Order #ELT-1233</p>
+                  <p class="text-text-secondary text-sm">Today, 1:15 PM</p>
+                </div>
+              </div>
+              <span class="text-success font-bold">+₹75</span>
+            </div>
+          </div>
+          
+          <div class="bg-surface-light rounded-2xl p-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-info/10 rounded-full flex items-center justify-center">
+                  <span class="material-symbols-outlined text-info">account_balance</span>
+                </div>
+                <div>
+                  <p class="font-medium">Withdrawal</p>
+                  <p class="text-text-secondary text-sm">Yesterday</p>
+                </div>
+              </div>
+              <span class="text-danger font-bold">-₹2,000</span>
+            </div>
+          </div>
+          
+          <div class="bg-surface-light rounded-2xl p-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+                  <span class="material-symbols-outlined text-primary">emoji_events</span>
+                </div>
+                <div>
+                  <p class="font-medium">Weekend Bonus</p>
+                  <p class="text-text-secondary text-sm">Sunday</p>
+                </div>
+              </div>
+              <span class="text-success font-bold">+₹250</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Bottom Navigation -->
+    <div class="bg-surface-light border-t border-border-light px-6 py-3">
+      <div class="flex items-center justify-around">
+        <button class="flex flex-col items-center">
+          <span class="material-symbols-outlined text-text-secondary">home</span>
+          <span class="text-xs text-text-secondary mt-1">Home</span>
+        </button>
+        <button class="flex flex-col items-center">
+          <span class="material-symbols-outlined text-text-secondary">delivery_dining</span>
+          <span class="text-xs text-text-secondary mt-1">Active</span>
+        </button>
+        <button class="flex flex-col items-center">
+          <span class="material-symbols-outlined text-primary">payments</span>
+          <span class="text-xs text-primary font-medium mt-1">Earnings</span>
+        </button>
+        <button class="flex flex-col items-center">
+          <span class="material-symbols-outlined text-text-secondary">person</span>
+          <span class="text-xs text-text-secondary mt-1">Profile</span>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Home Indicator -->
+    <div class="flex justify-center pb-2 bg-surface-light">
+      <div class="w-32 h-1 bg-secondary rounded-full"></div>
+    </div>
+  </div>
+</body>
+</html>

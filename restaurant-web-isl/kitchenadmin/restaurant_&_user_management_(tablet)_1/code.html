@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Restaurant Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#1a2430",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }.scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }.scrollbar-hide {
+        -ms-overflow-style: none;scrollbar-width: none;}
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light font-display text-gray-900 transition-colors duration-200">
+<div class="flex h-screen w-full overflow-hidden">
+<aside class="w-64 flex-shrink-0 border-r border-gray-200 bg-surface-light flex flex-col justify-between hidden md:flex">
+<div>
+<div class="p-6">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl">restaurant_menu</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight">Elato Admin</h1>
+</div>
+</div>
+<nav class="px-4 py-2 space-y-1">
+<p class="px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Management</p>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/10 text-primary font-medium" href="#">
+<span class="material-symbols-outlined">storefront</span>
+                        Restaurants
+                    </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors font-medium" href="#">
+<span class="material-symbols-outlined">category</span>
+                        Categories
+                    </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors font-medium" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+                        Audit
+                    </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors font-medium" href="#">
+<span class="material-symbols-outlined">campaign</span>
+                        Marketing
+                    </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors font-medium" href="#">
+<span class="material-symbols-outlined">payments</span>
+                        Financials
+                    </a>
+</nav>
+</div>
+<div class="p-4 border-t border-gray-200">
+<div class="flex items-center gap-3 px-2">
+<div class="h-10 w-10 rounded-full bg-gray-200 bg-cover bg-center" data-alt="User Avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDjLpZvOI9f7LaN1duicq4HEd7QjnWYFGE48lr5oK9vz68hHCOAXWJ-opdzIv6Lk_S21gFjmZ-hDmeVUfXlXtqNCqxKt5n1fKfWPLqsVnbWL_Vv-dPoKcwABE_XWsdEqEW0riOWLNWbV4cltl7NRpMNSaNxWEY8N6XcbzZhcH-q3SM1zzCeMmIPKO009mrvpdLyj063vvqDxu4nxy6-etuiDZY8FvEL0Tc3flnbrbly-QyC1V7N8LkeLOKtDKXy9szBp4ADDPC1x8Jr')"></div>
+<div>
+<p class="text-sm font-medium text-gray-900">Admin User</p>
+<p class="text-xs text-gray-500">admin@elato.com</p>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<header class="md:hidden flex items-center justify-between p-4 border-b border-gray-200 bg-surface-light">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-bold">Elato Admin</span>
+</div>
+<div class="h-8 w-8 rounded-full bg-gray-200"></div>
+</header>
+<div class="flex-1 overflow-y-auto p-4 md:p-8">
+<div class="max-w-7xl mx-auto space-y-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="text-2xl md:text-3xl font-bold text-gray-900">Restaurant Partners</h2>
+<p class="text-gray-500 mt-1">Manage onboarding, settings, and partner status.</p>
+</div>
+<button class="flex items-center justify-center gap-2 bg-primary hover:bg-blue-600 text-white px-5 py-2.5 rounded-lg font-medium transition-colors shadow-lg shadow-blue-500/20">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                            Onboard New Restaurant
+                        </button>
+</div>
+<div class="bg-surface-light p-4 rounded-xl border border-gray-200 shadow-sm">
+<div class="flex flex-col md:flex-row gap-4">
+<div class="flex-1 relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 material-symbols-outlined">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-200 bg-gray-50 text-gray-900 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-gray-400" placeholder="Search by name, ID, or location..." type="text"/>
+</div>
+<div class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 text-sm font-medium whitespace-nowrap transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                                    Filter
+                                </button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 text-sm font-medium whitespace-nowrap transition-colors">
+<span class="material-symbols-outlined text-[18px]">sort</span>
+                                    Sort by
+                                </button>
+<div class="w-px h-6 bg-gray-300 mx-2 hidden md:block"></div>
+<div class="hidden md:flex bg-gray-100 rounded-lg p-1 border border-gray-200">
+<button class="p-1.5 rounded bg-white shadow-sm text-primary">
+<span class="material-symbols-outlined text-[20px]">table_rows</span>
+</button>
+<button class="p-1.5 rounded text-gray-500 hover:text-gray-700">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-light rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm">
+<thead class="bg-gray-50 border-b border-gray-200">
+<tr>
+<th class="px-6 py-4 font-semibold text-gray-900" scope="col">Restaurant Name</th>
+<th class="px-6 py-4 font-semibold text-gray-900" scope="col">Location</th>
+<th class="px-6 py-4 font-semibold text-gray-900" scope="col">Status</th>
+<th class="px-6 py-4 font-semibold text-gray-900" scope="col">Rating</th>
+<th class="px-6 py-4 font-semibold text-gray-900 text-right" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200">
+<tr class="group hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-lg bg-gray-200 flex-shrink-0 bg-cover bg-center" data-alt="Burger King Logo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBthMIoNc5eTclUzxt90pHw1mw5lGBj-wqC2zZRLv_rcnmSQiZpbNTlRZLuN4iBxSTLo3OquAQDoUjONxZYheHexclYJYTBpUsmdRk3udn7WzsJbXeDRYGm5aKxohZsgIbraMMPk4CwEVnsroBg2H8-G76WUh99gD_JnfQzZApYLdmooMwazcZBo3JgTeI7of9wtcPIsEasMg_wzqfHt71wj_G8Zs7jSZ4kVhE9BTqg7cBP7yMwB6azxegW-W5GM3U1inmEYvwayk9O')"></div>
+<div>
+<div class="font-medium text-gray-900">Burger King - Downtown</div>
+<div class="text-xs text-gray-500">ID: BK-2938</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-gray-600">
+<span class="material-symbols-outlined text-[18px] text-gray-400">location_on</span>
+                                                123 Main St, New York
+                                            </div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700 border border-green-200">
+<span class="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                                                Active
+                                            </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1 text-gray-900 font-medium">
+<span class="material-symbols-outlined text-yellow-400 text-[18px] fill-current">star</span>
+                                                4.5 <span class="text-gray-400 font-normal text-xs">(128)</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 rounded-lg text-gray-500 hover:text-primary hover:bg-primary/10 transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 rounded-lg text-gray-500 hover:text-primary hover:bg-primary/10 transition-colors" title="Geo-fencing">
+<span class="material-symbols-outlined text-[20px]">map</span>
+</button>
+<div class="relative group/menu">
+<button class="p-2 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-lg bg-gray-200 flex-shrink-0 bg-cover bg-center" data-alt="Sushi Palace Logo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuACFPl32ZVBKYiyhuVkDkT-22Y4yuRkg5-sVk_pfoL6YZvW1UNJDPCng-XU_oorURMzM9kzv54_oBc0admzkEn659ciKuW3rGNIL-JCQJDm3btloxSSzpfZ3xPhk2y3S9S82D3R8aX-mT2LOzVf85hb17WMc_p68NxarYACKz-Sx6FN4X8DJBKp8qlJE8RoO0mWKpzEC_FY5sAjjlUu1ZDKgQcCHQ19lXPycp2ZTfvy-zHp0TLjDuVHqB0rG9aBru1Rt2uxNABygJMx')"></div>
+<div>
+<div class="font-medium text-gray-900">Sushi Palace</div>
+<div class="text-xs text-gray-500">ID: SP-8821</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-gray-600">
+<span class="material-symbols-outlined text-[18px] text-gray-400">location_on</span>
+                                                456 Market St, SF
+                                            </div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700 border border-gray-200">
+<span class="h-1.5 w-1.5 rounded-full bg-gray-400"></span>
+                                                Deactivated
+                                            </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1 text-gray-900 font-medium">
+<span class="material-symbols-outlined text-yellow-400 text-[18px] fill-current">star</span>
+                                                4.8 <span class="text-gray-400 font-normal text-xs">(843)</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 rounded-lg text-gray-500 hover:text-primary hover:bg-primary/10 transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 rounded-lg text-gray-500 hover:text-primary hover:bg-primary/10 transition-colors" title="Geo-fencing">
+<span class="material-symbols-outlined text-[20px]">map</span>
+</button>
+<button class="p-2 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-lg bg-gray-200 flex-shrink-0 bg-cover bg-center" data-alt="Green Salad Logo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDTfe0FiCsodGig4juLayxZLMnShHLu8tDjalbPvwZcxE8IdkRMS0U3vmHdKHhyktpYv02ila0xNhqEWOi-ctuhKeIsw077pKXlpSqwRpBcP3CI6UL26zYXBezjPU3fcdGWiBYcUap_FpO1-2JNB4KYxt47wnowJiXb-gnoaMmrPeeicXeF2dVK0UBvMOLf9L2xI3HTWhmKM_Sbn1AfT3dZ754eh1DfLJ053gzPREEnG0hP1Qcc3uc8uff7GKohINFBGpdX6KLZkxhF')"></div>
+<div>
+<div class="font-medium text-gray-900">Green Salad Co.</div>
+<div class="text-xs text-gray-500">ID: GS-1102</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-gray-600">
+<span class="material-symbols-outlined text-[18px] text-gray-400">location_on</span>
+                                                882 Broadway, NYC
+                                            </div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-700 border border-amber-200">
+<span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+                                                Pending
+                                            </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1 text-gray-900 font-medium">
+<span class="text-gray-400 text-sm">N/A</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 rounded-lg text-gray-500 hover:text-primary hover:bg-primary/10 transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 rounded-lg text-gray-500 hover:text-primary hover:bg-primary/10 transition-colors" title="Geo-fencing">
+<span class="material-symbols-outlined text-[20px]">map</span>
+</button>
+<button class="p-2 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-lg bg-gray-200 flex-shrink-0 bg-cover bg-center" data-alt="Taco Fiesta Logo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDHDO7YFaHLkeQaaEm4ZOeWje3fs6u_RtP_iSSEGzjv_VEqTzR_rRP97IgykgUZRCcCl1RTbSv7Zwlst-Nicvj7G0D6m0GMarZ7F-G85IqRYSS3Iqd903QTWRPmnO82mGdO5hhR6F55CdozdyPfcjYkTbRNsVBOxddsK6XRt0DAYPQSqnY7yUtWmRKNSfUN9YGa45M1Mje84V-J0F8Q1eFJcPVpf2OkklLLKHz2hNnGVhG1AP874ny4krm6CvQt0WFWu_YT97QxGPHB')"></div>
+<div>
+<div class="font-medium text-gray-900">Taco Fiesta</div>
+<div class="text-xs text-gray-500">ID: TF-4451</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-gray-600">
+<span class="material-symbols-outlined text-[18px] text-gray-400">location_on</span>
+                                                77 Sunset Blvd, LA
+                                            </div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700 border border-green-200">
+<span class="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                                                Active
+                                            </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1 text-gray-900 font-medium">
+<span class="material-symbols-outlined text-yellow-400 text-[18px] fill-current">star</span>
+                                                4.2 <span class="text-gray-400 font-normal text-xs">(312)</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 rounded-lg text-gray-500 hover:text-primary hover:bg-primary/10 transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 rounded-lg text-gray-500 hover:text-primary hover:bg-primary/10 transition-colors" title="Geo-fencing">
+<span class="material-symbols-outlined text-[20px]">map</span>
+</button>
+<button class="p-2 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-gray-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-lg bg-gray-200 flex-shrink-0 bg-cover bg-center" data-alt="Pizza Hut Logo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDd0O_U45Y3VWQvx-bFEnQuM49iJKiZkdCvlX4SCKkLA_tAOf_dzVgAZKXSrR_hAib4m2lIKcQx8MVj_Lyun7aV8fUYaSbMAmG66MCFGNRYpxjmuryNcYIA3j5tLDWnJ-P1A0Nu41Y16Z859sRxDjti6YbJ9L2SE1Lb09HpgvvhFyqWWqO38jarjBkAnNdOZmjJQjENaMsxv75ctjcg_db9xoh4xcsYs3NgANdIc1A6fz4D7whHa703Y0Jf8HZgQ5e96qmJatseERHJ')"></div>
+<div>
+<div class="font-medium text-gray-900">Pizza Hut - Central</div>
+<div class="text-xs text-gray-500">ID: PH-0012</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-gray-600">
+<span class="material-symbols-outlined text-[18px] text-gray-400">location_on</span>
+                                                101 Broad St, Boston
+                                            </div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700 border border-green-200">
+<span class="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                                                Active
+                                            </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1 text-gray-900 font-medium">
+<span class="material-symbols-outlined text-yellow-400 text-[18px] fill-current">star</span>
+                                                3.9 <span class="text-gray-400 font-normal text-xs">(94)</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 rounded-lg text-gray-500 hover:text-primary hover:bg-primary/10 transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 rounded-lg text-gray-500 hover:text-primary hover:bg-primary/10 transition-colors" title="Geo-fencing">
+<span class="material-symbols-outlined text-[20px]">map</span>
+</button>
+<button class="p-2 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="border-t border-gray-200 px-6 py-4 bg-gray-50 flex items-center justify-between">
+<p class="text-sm text-gray-500">
+                                Showing <span class="font-medium text-gray-900">1</span> to <span class="font-medium text-gray-900">5</span> of <span class="font-medium text-gray-900">48</span> partners
+                            </p>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 text-sm text-gray-500 border border-gray-200 rounded bg-white hover:bg-gray-50 disabled:opacity-50" disabled="">Previous</button>
+<button class="px-3 py-1 text-sm text-gray-900 border border-gray-200 rounded bg-white hover:bg-gray-50">Next</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>

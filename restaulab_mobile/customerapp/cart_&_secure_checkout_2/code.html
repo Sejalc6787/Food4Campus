@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cart &amp; Secure Checkout - Elato</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee8c2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-full min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="sticky top-0 z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800 p-4 pb-2">
+<div class="flex items-center justify-between">
+<div class="text-gray-900 dark:text-white flex size-12 shrink-0 items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer">
+<span class="material-symbols-outlined">arrow_back</span>
+</div>
+<h2 class="text-gray-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">My Cart</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="text-primary hover:text-orange-600 dark:hover:text-orange-400 text-sm font-bold leading-normal tracking-[0.015em] shrink-0 transition-colors">Clear</button>
+</div>
+</div>
+</div>
+<div class="flex-1 pb-32">
+<div class="flex flex-col gap-2 mt-4">
+<div class="flex items-center gap-4 bg-white dark:bg-[#2a2018] px-4 py-3 border-y border-gray-100 dark:border-gray-800">
+<div class="flex items-center gap-4 flex-1">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-16 shrink-0 relative" data-alt="Close up of a spicy chicken burger with lettuce and sauce" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDC8pUQtDIO_8XXX85QMdlSbc9GUl5f2ElHHrgYP5CZKkkkR1BNo80nrb9pTltAKKjhifpS6T5DWok5i_HbmrJSIf4E4ruJN13zAH1kg_48twPX3l3Z_CBF4tett7MaDXDxIODKkuc8j2NhL194jgG4I-4FONQfx5DOA7bCjBkFB5Zlc9g3YeV7Fa70z003WR6tq9SyjrHlov-jUFwcvYK9icgM0t2ensthJJ6V0N4vxMC_bNoLW73-DL2jNPYNEwcMS9vwA3RzDC5_");'>
+<div class="absolute -top-1 -right-1 bg-white dark:bg-[#2a2018] rounded-full p-0.5 shadow-sm">
+<span class="material-symbols-outlined text-red-600 text-xs">radio_button_checked</span> 
+</div>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<p class="text-gray-900 dark:text-white text-base font-semibold leading-normal truncate">Hyderabadi Chicken Dum Biryani</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm truncate">Full, Extra Salan</p>
+<p class="text-gray-900 dark:text-white font-bold mt-1">₹320</p>
+</div>
+</div>
+<div class="shrink-0">
+<div class="flex items-center gap-3 bg-white dark:bg-[#2a2018] border border-gray-200 dark:border-gray-700 rounded-lg p-1 shadow-sm">
+<button class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary flex h-6 w-6 items-center justify-center rounded transition-colors">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="text-gray-900 dark:text-white font-semibold text-sm w-4 text-center">2</span>
+<button class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary flex h-6 w-6 items-center justify-center rounded transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-white dark:bg-[#2a2018] px-4 py-3 border-b border-gray-100 dark:border-gray-800">
+<div class="flex items-center gap-4 flex-1">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-16 shrink-0 relative" data-alt="Crispy golden french fries in a container" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB81YO_1iTXlewoAz87rs_t0LBFdIS4gU7-LiEkHXg2y5RBqKC84CivH2raXd6YC4MWr3eVDQL-fwra_HQPxX2nUsKdVwu6EcHXKiyJkj8lcJ0sjpfdaDpuLF5hgPQYRfaH9rUwONxE210BZBgqrePnu_Vlhst8nWgJeLc83AZwNBlOaCRk4iX_X76ulhDXSjCR9I3lMOfzfXjnVK0Q8iItWGtfTLEvlAclVQzkuj_jYtZWNCjvmPf9f6CUuUVHJK8Jp8ZSHsD1gWsB");'>
+<div class="absolute -top-1 -right-1 bg-white dark:bg-[#2a2018] rounded-full p-0.5 shadow-sm">
+<span class="material-symbols-outlined text-green-600 text-xs">radio_button_checked</span> 
+</div>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<p class="text-gray-900 dark:text-white text-base font-semibold leading-normal truncate">Paneer Butter Masala</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm truncate">Half</p>
+<p class="text-gray-900 dark:text-white font-bold mt-1">₹250</p>
+</div>
+</div>
+<div class="shrink-0">
+<div class="flex items-center gap-3 bg-white dark:bg-[#2a2018] border border-gray-200 dark:border-gray-700 rounded-lg p-1 shadow-sm">
+<button class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary flex h-6 w-6 items-center justify-center rounded transition-colors">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="text-gray-900 dark:text-white font-semibold text-sm w-4 text-center">1</span>
+<button class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary flex h-6 w-6 items-center justify-center rounded transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="px-4 py-3 text-center">
+<button class="text-primary hover:text-orange-600 dark:hover:text-orange-400 text-sm font-bold flex items-center justify-center gap-2 mx-auto transition-colors">
+<span class="material-symbols-outlined text-sm">add</span> Add more items
+                </button>
+</div>
+<div class="h-2 bg-gray-100 dark:bg-gray-800/50"></div>
+<div class="p-4">
+<div class="group cursor-pointer rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#2a2018] p-4 shadow-sm hover:border-primary/50 transition-colors">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="bg-primary/10 p-2 rounded-full">
+<span class="material-symbols-outlined text-primary">local_offer</span>
+</div>
+<div class="flex flex-col">
+<p class="text-gray-900 dark:text-white text-base font-bold leading-tight">Apply Coupon</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal mt-0.5">Save ₹120 with code INDIA50</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</div>
+</div>
+<div class="h-2 bg-gray-100 dark:bg-gray-800/50"></div>
+<div class="p-4">
+<div class="flex items-center justify-between mb-3">
+<h3 class="text-gray-900 dark:text-white text-lg font-bold">Delivery Address</h3>
+<button class="text-primary text-sm font-semibold">Change</button>
+</div>
+<div class="w-full p-4 rounded-xl border border-primary bg-primary/5 dark:bg-primary/10 relative">
+<div class="absolute top-3 right-3 text-primary">
+<span class="material-symbols-outlined text-xl">check_circle</span>
+</div>
+<div class="flex items-start gap-4">
+<div class="bg-white dark:bg-[#2a2018] p-2.5 rounded-full shadow-sm shrink-0">
+<span class="material-symbols-outlined text-gray-700 dark:text-gray-300 text-xl">home</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<p class="text-gray-900 dark:text-white font-bold text-base">Home</p>
+</div>
+<p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Flat 402, Sunshine Apartments, Hitech City, Hyderabad, 500081</p>
+</div>
+</div>
+</div>
+</div>
+<div class="h-2 bg-gray-100 dark:bg-gray-800/50"></div>
+<div class="p-4">
+<h3 class="text-gray-900 dark:text-white text-lg font-bold mb-3">Payment Method</h3>
+<div class="flex flex-col gap-2">
+<label class="flex items-center justify-between p-3 border border-primary/40 bg-primary/5 dark:border-primary/40 dark:bg-primary/10 rounded-xl cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-10 h-6 rounded bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 flex items-center justify-center">
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-300 text-sm">account_balance</span>
+</div>
+<span class="text-gray-900 dark:text-white font-medium text-sm">UPI (Google Pay, PhonePe)</span>
+</div>
+<input checked="" class="w-5 h-5 text-primary border-gray-300 focus:ring-primary" name="payment" type="radio"/>
+</label>
+<label class="flex items-center justify-between p-3 border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#2a2018] rounded-xl cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/50">
+<div class="flex items-center gap-3">
+<div class="w-10 h-6 rounded bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 flex items-center justify-center">
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-300 text-sm">credit_card</span>
+</div>
+<span class="text-gray-900 dark:text-white font-medium text-sm">Credit / Debit Card</span>
+</div>
+<input class="w-5 h-5 text-primary border-gray-300 focus:ring-primary" name="payment" type="radio"/>
+</label>
+</div>
+</div>
+<div class="h-2 bg-gray-100 dark:bg-gray-800/50"></div>
+<div class="p-4">
+<h3 class="text-gray-900 dark:text-white text-lg font-bold mb-3">Bill Details</h3>
+<div class="flex flex-col gap-2 text-sm">
+<div class="flex justify-between items-center text-gray-600 dark:text-gray-400">
+<span>Item Total</span>
+<span>₹890</span>
+</div>
+<div class="flex justify-between items-center text-gray-600 dark:text-gray-400">
+<div class="flex items-center gap-1">
+<span>Delivery Partner Fee</span>
+<span class="material-symbols-outlined text-[16px] text-gray-400">info</span>
+</div>
+<span>₹40</span>
+</div>
+<div class="flex justify-between items-center text-gray-600 dark:text-gray-400">
+<div class="flex items-center gap-1">
+<span>GST and Restaurant Charges</span>
+<span class="material-symbols-outlined text-[16px] text-gray-400">info</span>
+</div>
+<span>₹45</span>
+</div>
+<div class="my-2 border-t border-dashed border-gray-300 dark:border-gray-700"></div>
+<div class="flex justify-between items-center text-gray-900 dark:text-white font-bold text-base">
+<span>Grand Total</span>
+<span>₹975</span>
+</div>
+</div>
+</div>
+</div>
+<div class="fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-[#221910] border-t border-gray-200 dark:border-gray-800 px-4 py-4 pb-8 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+<div class="flex items-center justify-between gap-4 max-w-md mx-auto w-full">
+<div class="flex flex-col">
+<span class="text-xs text-gray-500 dark:text-gray-400 font-medium uppercase tracking-wider">Total</span>
+<span class="text-xl font-bold text-gray-900 dark:text-white">₹975</span>
+<span class="text-xs text-primary font-medium cursor-pointer">View Detailed Bill</span>
+</div>
+<button class="flex-1 bg-primary hover:bg-orange-600 text-white rounded-lg h-12 px-6 font-bold text-base shadow-lg shadow-orange-500/30 flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+                    Place Order
+                    <span class="material-symbols-outlined text-xl">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+
+</body></html>

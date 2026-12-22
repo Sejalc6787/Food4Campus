@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Geo-Fencing &amp; Credentialing - Elato Admin</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#ee8c2b",
+              "background-light": "#f8f7f6",
+              "background-dark": "#221910",
+              "surface-light": "#ffffff",
+              "surface-dark": "#2c241b",
+              "border-light": "#e6e0db",
+              "border-dark": "#4a3b2a",
+            },
+            fontFamily: {
+              "display": ["Plus Jakarta Sans", "sans-serif"]
+            },
+            borderRadius: {
+                "DEFAULT": "0.5rem", 
+                "lg": "1rem", 
+                "xl": "1.5rem", 
+                "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1d5db; 
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af; 
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #4b5563; 
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#181411] dark:text-white h-screen overflow-hidden flex flex-col">
+<!-- Top App Bar -->
+<header class="flex items-center bg-surface-light dark:bg-surface-dark px-6 py-4 border-b border-border-light dark:border-border-dark shrink-0 z-20">
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-background-light dark:hover:bg-background-dark transition-colors text-[#181411] dark:text-white">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div>
+<h1 class="text-xl font-bold leading-tight tracking-tight text-[#181411] dark:text-white">
+                    Geo-Fencing &amp; Credentialing
+                </h1>
+<p class="text-sm text-gray-500 dark:text-gray-400">Elato Admin • Downtown Branch</p>
+</div>
+</div>
+<div class="ml-auto flex items-center gap-3">
+<div class="hidden md:flex items-center gap-2 px-3 py-1.5 bg-green-100 dark:bg-green-900/30 rounded-full">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<span class="text-xs font-semibold text-green-700 dark:text-green-400">System Online</span>
+</div>
+<button class="p-2 text-gray-500 dark:text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</header>
+<!-- Main Content: Split View -->
+<main class="flex flex-1 flex-col md:flex-row overflow-hidden relative">
+<!-- Left Pane: Map & Geo-Fencing -->
+<section class="relative w-full md:w-[60%] lg:w-[65%] h-full bg-gray-200 dark:bg-gray-800 flex flex-col group/map">
+<!-- Map Visualization -->
+<div class="absolute inset-0 z-0">
+<img alt="Detailed street map view of a city with roads and parks" class="w-full h-full object-cover opacity-90 dark:opacity-60" data-location="San Francisco" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1cyFOASM21auNxfez23YzBP_fOYiwZoNaNlY1XrQQCMkbKd2ivvEFuIraDTaXiFqoxcG35cvCA3iekzcyBLvLIEkHQCmDXcZlQg5zPhbNInsbfmqJBvBiEACm9AxefVZN8tZx8qMVO1dmlJl1_xODdgOgKqUypHigMv2oCCiE4M_mjsBFskgD8Pn8844dlxWNfdO78uDcpuNaWY9hervb4ZY1jNo0ENkVBjjlSw_H4Z5hDJOnhhUbYlSI45atzHsfRSa1Nkr5mGkC"/>
+<!-- Map Overlay Gradient -->
+<div class="absolute inset-0 bg-gradient-to-b from-black/10 to-transparent pointer-events-none"></div>
+<!-- Central Pin & Radius Visualization (Simulated) -->
+<div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-none">
+<!-- Radius Circle -->
+<div class="w-64 h-64 md:w-96 md:h-96 rounded-full bg-primary/20 border-2 border-primary border-dashed animate-pulse"></div>
+<!-- Pin -->
+<div class="absolute text-primary drop-shadow-lg transform -translate-y-1/2">
+<span class="material-symbols-outlined text-5xl fill-current">location_on</span>
+</div>
+</div>
+</div>
+<!-- Floating Control Card -->
+<div class="absolute bottom-0 left-0 w-full p-4 md:p-6 md:w-auto md:max-w-md md:bottom-6 md:left-6 z-10">
+<div class="bg-surface-light dark:bg-surface-dark/95 backdrop-blur-md p-5 rounded-xl shadow-xl border border-border-light dark:border-border-dark">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-bold text-[#181411] dark:text-white">Delivery Zone</h2>
+<span class="bg-primary/10 text-primary text-xs font-bold px-2 py-1 rounded">ACTIVE</span>
+</div>
+<!-- Coordinates Input Group -->
+<div class="flex gap-3 mb-5">
+<label class="flex flex-col flex-1 min-w-0">
+<span class="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wide">Latitude</span>
+<div class="relative">
+<input class="w-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg py-2.5 pl-3 pr-8 text-sm font-medium focus:ring-2 focus:ring-primary focus:border-primary outline-none text-[#181411] dark:text-white transition-all" type="text" value="37.7749"/>
+<span class="absolute right-2.5 top-2.5 text-gray-400 text-xs">N</span>
+</div>
+</label>
+<label class="flex flex-col flex-1 min-w-0">
+<span class="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wide">Longitude</span>
+<div class="relative">
+<input class="w-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg py-2.5 pl-3 pr-8 text-sm font-medium focus:ring-2 focus:ring-primary focus:border-primary outline-none text-[#181411] dark:text-white transition-all" type="text" value="-122.4194"/>
+<span class="absolute right-2.5 top-2.5 text-gray-400 text-xs">W</span>
+</div>
+</label>
+<button class="flex items-end pb-1.5">
+<div class="h-[42px] w-[42px] flex items-center justify-center bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined">my_location</span>
+</div>
+</button>
+</div>
+<!-- Slider Component -->
+<div class="mb-6">
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm font-medium text-[#181411] dark:text-white">Service Radius</span>
+<span class="text-sm font-bold text-primary">5.0 km</span>
+</div>
+<div class="relative flex items-center h-6 w-full cursor-pointer group">
+<!-- Track Background -->
+<div class="h-1.5 w-full rounded-full bg-gray-200 dark:bg-gray-700"></div>
+<!-- Active Track -->
+<div class="absolute h-1.5 rounded-full bg-primary w-[35%]"></div>
+<!-- Thumb -->
+<div class="absolute left-[35%] h-5 w-5 rounded-full bg-white dark:bg-surface-dark border-2 border-primary shadow-md transform -translate-x-1/2 transition-transform hover:scale-110"></div>
+</div>
+<div class="flex justify-between mt-1">
+<span class="text-[10px] text-gray-400">1 km</span>
+<span class="text-[10px] text-gray-400">20 km</span>
+</div>
+</div>
+<button class="w-full py-3 bg-primary hover:bg-orange-600 text-white font-bold rounded-lg shadow-md shadow-orange-500/20 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">save_as</span>
+                        Update Zone Configuration
+                    </button>
+</div>
+</div>
+<!-- Map Controls (Zoom) -->
+<div class="absolute top-4 right-4 flex flex-col gap-2">
+<button class="bg-surface-light dark:bg-surface-dark p-2 rounded-lg shadow-lg text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="bg-surface-light dark:bg-surface-dark p-2 rounded-lg shadow-lg text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<button class="bg-surface-light dark:bg-surface-dark p-2 rounded-lg shadow-lg text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 mt-2">
+<span class="material-symbols-outlined">layers</span>
+</button>
+</div>
+</section>
+<!-- Right Pane: Staff Credentialing -->
+<section class="w-full md:w-[40%] lg:w-[35%] h-full bg-surface-light dark:bg-surface-dark border-l border-border-light dark:border-border-dark flex flex-col overflow-y-auto">
+<!-- Panel Header -->
+<div class="p-6 pb-2">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h2 class="text-2xl font-bold text-[#181411] dark:text-white">Staff Access</h2>
+<p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Manage RBAC &amp; credentials</p>
+</div>
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">person_add</span>
+</button>
+</div>
+<!-- User Selector (Simulated List/Tab) -->
+<div class="flex gap-2 p-1 bg-background-light dark:bg-background-dark rounded-lg mb-6 overflow-x-auto no-scrollbar">
+<button class="flex-1 min-w-[100px] py-2 px-3 rounded-md bg-white dark:bg-surface-dark shadow-sm text-sm font-semibold text-[#181411] dark:text-white border border-border-light dark:border-border-dark">
+                        Edit User
+                    </button>
+<button class="flex-1 min-w-[100px] py-2 px-3 rounded-md text-sm font-medium text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+                        View List
+                    </button>
+<button class="flex-1 min-w-[100px] py-2 px-3 rounded-md text-sm font-medium text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+                        Activity Log
+                    </button>
+</div>
+</div>
+<!-- Form Content -->
+<div class="px-6 flex-1">
+<form class="space-y-5">
+<!-- Avatar Upload Area -->
+<div class="flex items-center gap-4 mb-2">
+<div class="relative">
+<div class="w-16 h-16 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center overflow-hidden border-2 border-white dark:border-gray-600 shadow-sm">
+<span class="material-symbols-outlined text-3xl text-gray-400">person</span>
+</div>
+<button class="absolute bottom-0 right-0 bg-primary text-white rounded-full p-1 shadow-sm border-2 border-white dark:border-surface-dark hover:bg-orange-600 transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">edit</span>
+</button>
+</div>
+<div>
+<p class="text-sm font-bold text-[#181411] dark:text-white">Profile Photo</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">Supports PNG, JPG up to 2MB</p>
+</div>
+</div>
+<!-- Input Fields -->
+<div class="space-y-4">
+<label class="block">
+<span class="text-sm font-medium text-[#181411] dark:text-white mb-1.5 block">Full Name</span>
+<div class="relative">
+<span class="absolute left-3 top-3 text-gray-400 material-symbols-outlined text-[20px]">badge</span>
+<input class="w-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-xl py-3 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-shadow text-[#181411] dark:text-white placeholder-gray-400" placeholder="e.g. Sarah Jenkins" type="text"/>
+</div>
+</label>
+<label class="block">
+<span class="text-sm font-medium text-[#181411] dark:text-white mb-1.5 block">System Email</span>
+<div class="relative">
+<span class="absolute left-3 top-3 text-gray-400 material-symbols-outlined text-[20px]">mail</span>
+<input class="w-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-xl py-3 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-shadow text-[#181411] dark:text-white placeholder-gray-400" placeholder="sarah.j@elato.com" type="email"/>
+</div>
+</label>
+<div class="grid grid-cols-2 gap-4">
+<label class="block">
+<span class="text-sm font-medium text-[#181411] dark:text-white mb-1.5 block">Employee ID</span>
+<input class="w-full bg-gray-100 dark:bg-gray-800 border border-transparent rounded-xl py-3 px-4 text-sm text-gray-500 dark:text-gray-400 cursor-not-allowed" readonly="" type="text" value="EL-8834"/>
+</label>
+<label class="block">
+<span class="text-sm font-medium text-[#181411] dark:text-white mb-1.5 block">Join Date</span>
+<input class="w-full bg-gray-100 dark:bg-gray-800 border border-transparent rounded-xl py-3 px-4 text-sm text-gray-500 dark:text-gray-400 cursor-not-allowed" readonly="" type="text" value="Oct 24, 2023"/>
+</label>
+</div>
+</div>
+<div class="h-px bg-border-light dark:bg-border-dark my-2"></div>
+<!-- Role Selection (RBAC) -->
+<div>
+<span class="text-sm font-medium text-[#181411] dark:text-white mb-3 block">Role Assignment</span>
+<div class="grid grid-cols-1 gap-3">
+<!-- Role Option 1: Manager -->
+<label class="relative flex items-center p-3 rounded-xl border border-primary bg-primary/5 cursor-pointer transition-all hover:bg-primary/10">
+<input checked="" class="peer sr-only" name="role" type="radio"/>
+<div class="h-5 w-5 rounded-full border border-gray-300 peer-checked:border-primary peer-checked:bg-primary flex items-center justify-center mr-3 transition-colors">
+<div class="h-2 w-2 rounded-full bg-white opacity-0 peer-checked:opacity-100"></div>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<p class="text-sm font-bold text-[#181411] dark:text-white">Store Manager</p>
+<span class="material-symbols-outlined text-primary text-[18px]">admin_panel_settings</span>
+</div>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Full access to inventory, staff, and financials.</p>
+</div>
+</label>
+<!-- Role Option 2: Dispatcher -->
+<label class="relative flex items-center p-3 rounded-xl border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark cursor-pointer transition-all hover:border-gray-400 dark:hover:border-gray-500">
+<input class="peer sr-only" name="role" type="radio"/>
+<div class="h-5 w-5 rounded-full border border-gray-300 peer-checked:border-primary peer-checked:bg-primary flex items-center justify-center mr-3 transition-colors">
+<div class="h-2 w-2 rounded-full bg-white opacity-0 peer-checked:opacity-100"></div>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<p class="text-sm font-bold text-[#181411] dark:text-white">Dispatcher</p>
+<span class="material-symbols-outlined text-gray-400 text-[18px]">alt_route</span>
+</div>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Manage delivery zones and driver assignments.</p>
+</div>
+</label>
+<!-- Role Option 3: Staff -->
+<label class="relative flex items-center p-3 rounded-xl border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark cursor-pointer transition-all hover:border-gray-400 dark:hover:border-gray-500">
+<input class="peer sr-only" name="role" type="radio"/>
+<div class="h-5 w-5 rounded-full border border-gray-300 peer-checked:border-primary peer-checked:bg-primary flex items-center justify-center mr-3 transition-colors">
+<div class="h-2 w-2 rounded-full bg-white opacity-0 peer-checked:opacity-100"></div>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<p class="text-sm font-bold text-[#181411] dark:text-white">Staff</p>
+<span class="material-symbols-outlined text-gray-400 text-[18px]">person_apron</span>
+</div>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Standard access to order processing.</p>
+</div>
+</label>
+</div>
+</div>
+</form>
+</div>
+<!-- Footer Actions -->
+<div class="p-6 border-t border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark mt-auto shrink-0">
+<div class="flex flex-col gap-3">
+<button class="w-full py-3.5 bg-primary hover:bg-orange-600 text-white font-bold rounded-xl shadow-lg shadow-orange-500/30 transition-all flex items-center justify-center gap-2 text-sm">
+<span class="material-symbols-outlined text-[20px]">save</span>
+                        Save Credentials
+                    </button>
+<button class="w-full py-3 bg-transparent hover:bg-gray-50 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-300 font-medium rounded-xl border border-border-light dark:border-border-dark transition-all flex items-center justify-center gap-2 text-sm group">
+<span class="material-symbols-outlined text-[20px] text-gray-400 group-hover:text-gray-600 dark:group-hover:text-gray-200">lock_reset</span>
+                        Reset Password
+                    </button>
+</div>
+<p class="text-center text-xs text-gray-400 mt-4">
+                    Last updated by SuperAdmin on Oct 25, 2023
+                </p>
+</div>
+</section>
+</main>
+</body></html>

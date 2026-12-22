@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Elato Kitchen Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee8c2b",
+                        "primary-dark": "#d97b1e",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2c2219",
+                        "text-main": "#181411",
+                        "text-secondary": "#897561",
+                        "border-light": "#e6e0db",
+                        "border-dark": "#44362b",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "Noto Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col justify-center items-center p-4 sm:p-6 transition-colors duration-200">
+<!-- Main Container -->
+<div class="w-full max-w-[420px] mx-auto flex flex-col gap-6">
+<!-- Header / Branding -->
+<div class="flex flex-col items-center justify-center gap-3 py-4">
+<div class="size-16 bg-primary rounded-2xl flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white text-[32px]">skillet</span>
+</div>
+<h2 class="text-text-main dark:text-white text-2xl font-bold tracking-tight">Elato Kitchen</h2>
+</div>
+<!-- Login Card -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none border border-transparent dark:border-border-dark overflow-hidden p-6 sm:p-8">
+<!-- Headline -->
+<div class="mb-8 text-center">
+<h1 class="text-text-main dark:text-white text-[28px] font-bold leading-tight mb-2">Kitchen Access</h1>
+<p class="text-text-secondary dark:text-gray-400 text-sm font-medium">Please sign in to manage orders</p>
+</div>
+<!-- Form -->
+<form class="flex flex-col gap-5" onsubmit="event.preventDefault();">
+<!-- Restaurant ID Field -->
+<div class="flex flex-col gap-2">
+<label class="text-text-main dark:text-white text-sm font-semibold leading-normal ml-1">Restaurant ID</label>
+<div class="relative flex items-center">
+<span class="absolute left-4 text-text-secondary material-symbols-outlined">storefront</span>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-text-main dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark focus:border-primary h-14 placeholder:text-text-secondary/60 pl-12 pr-4 text-base font-normal leading-normal transition-all duration-200" placeholder="Enter your store ID" type="text" value=""/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center ml-1">
+<label class="text-text-main dark:text-white text-sm font-semibold leading-normal">Password</label>
+<a class="text-primary hover:text-primary-dark text-xs font-semibold hover:underline" href="#">Forgot?</a>
+</div>
+<div class="relative flex items-center">
+<span class="absolute left-4 text-text-secondary material-symbols-outlined">lock</span>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-text-main dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark focus:border-primary h-14 placeholder:text-text-secondary/60 pl-12 pr-12 text-base font-normal leading-normal transition-all duration-200" placeholder="••••••••" type="password" value=""/>
+<button class="absolute right-0 top-0 h-full px-4 flex items-center justify-center text-text-secondary hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined" style="font-size: 20px;">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="flex w-full items-center justify-center rounded-xl bg-primary hover:bg-primary-dark text-white font-bold h-14 text-base tracking-wide shadow-md shadow-primary/20 transition-all duration-200 mt-2 active:scale-[0.98]">
+                    Sign In
+                </button>
+<!-- Biometric Login (Mobile Context) -->
+<div class="relative flex py-2 items-center">
+<div class="flex-grow border-t border-border-light dark:border-border-dark"></div>
+<span class="flex-shrink-0 mx-4 text-text-secondary dark:text-gray-500 text-xs font-medium uppercase tracking-wider">Or</span>
+<div class="flex-grow border-t border-border-light dark:border-border-dark"></div>
+</div>
+<button class="flex w-full items-center justify-center gap-2 rounded-xl border border-border-light dark:border-border-dark bg-transparent hover:bg-background-light dark:hover:bg-background-dark/50 text-text-main dark:text-white font-medium h-12 text-sm transition-all duration-200">
+<span class="material-symbols-outlined text-primary">face</span>
+<span>Sign in with Face ID</span>
+</button>
+</form>
+</div>
+<!-- Footer Help -->
+<div class="text-center">
+<p class="text-text-secondary dark:text-gray-400 text-sm">
+                Need help accessing your kitchen? <br/>
+<a class="text-primary font-semibold hover:underline mt-1 inline-block" href="#">Contact Support</a>
+</p>
+</div>
+</div>
+</body></html>

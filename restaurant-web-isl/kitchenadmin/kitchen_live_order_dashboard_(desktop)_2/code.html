@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kitchen Live Order Dashboard</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee8c2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                        "card-light": "#ffffff",
+                        "card-dark": "#2d241c",
+                        "text-main": "#181411",
+                        "text-secondary": "#897561",
+                        "border-light": "#e6e0db",
+                        "border-dark": "#3a2e26",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main dark:text-white min-h-screen relative flex flex-col pb-24 overflow-x-hidden transition-colors duration-200">
+<!-- Sticky Header Area -->
+<div class="sticky top-0 z-40 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-border-light dark:border-border-dark shadow-sm">
+<!-- Top Bar: Brand & Global Status -->
+<div class="flex items-center justify-between px-4 py-3">
+<div class="flex flex-col">
+<h1 class="text-xl font-extrabold leading-tight tracking-tight text-text-main dark:text-white">Elato Bistro</h1>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+</span>
+<span class="text-xs font-bold text-green-700 dark:text-green-400 tracking-wide uppercase">Online</span>
+</div>
+</div>
+<!-- Compact Status Toggle -->
+<div class="flex h-9 bg-gray-200 dark:bg-[#3a2e26] p-1 rounded-lg items-center">
+<button class="h-full px-3 rounded-[6px] bg-white dark:bg-[#5c4a3d] text-text-main dark:text-white shadow-sm text-xs font-bold flex items-center justify-center transition-all">
+                    Open
+                </button>
+<button class="h-full px-3 rounded-[6px] text-text-secondary dark:text-[#a69585] hover:text-text-main dark:hover:text-white text-xs font-bold flex items-center justify-center transition-all">
+                    Busy
+                </button>
+</div>
+</div>
+<!-- Tabs Navigation -->
+<div class="px-2 w-full overflow-x-auto no-scrollbar">
+<div class="flex min-w-full px-2">
+<!-- Tab: New Orders (Active) -->
+<button class="flex flex-1 flex-col items-center justify-center border-b-[3px] border-primary text-text-main dark:text-white pb-3 pt-2 min-w-[100px] relative group">
+<div class="flex items-center gap-1.5 mb-1">
+<span class="material-symbols-outlined text-[20px] text-primary fill-1">notifications_active</span>
+<span class="text-sm font-bold">New</span>
+</div>
+<span class="bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded-full">5</span>
+</button>
+<!-- Tab: Preparing -->
+<button class="flex flex-1 flex-col items-center justify-center border-b-[3px] border-transparent text-text-secondary dark:text-[#a69585] hover:text-text-main dark:hover:text-white pb-3 pt-2 min-w-[100px] transition-colors">
+<div class="flex items-center gap-1.5 mb-1">
+<span class="material-symbols-outlined text-[20px]">skillet</span>
+<span class="text-sm font-bold">Prep</span>
+</div>
+<span class="bg-gray-200 dark:bg-[#3a2e26] text-text-secondary dark:text-[#a69585] text-[10px] font-bold px-2 py-0.5 rounded-full">4</span>
+</button>
+<!-- Tab: Ready -->
+<button class="flex flex-1 flex-col items-center justify-center border-b-[3px] border-transparent text-text-secondary dark:text-[#a69585] hover:text-text-main dark:hover:text-white pb-3 pt-2 min-w-[100px] transition-colors">
+<div class="flex items-center gap-1.5 mb-1">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+<span class="text-sm font-bold">Ready</span>
+</div>
+<span class="bg-gray-200 dark:bg-[#3a2e26] text-text-secondary dark:text-[#a69585] text-[10px] font-bold px-2 py-0.5 rounded-full">3</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Main Content Area: Kanban List -->
+<main class="flex-1 p-4 flex flex-col gap-4 w-full max-w-md mx-auto">
+<!-- Order Card 1 (Urgent) -->
+<div class="group relative flex flex-col bg-white dark:bg-card-dark rounded-xl shadow-sm border border-border-light dark:border-border-dark overflow-hidden">
+<!-- Header -->
+<div class="flex items-center justify-between p-4 border-b border-gray-100 dark:border-white/5 bg-red-50/50 dark:bg-red-900/10">
+<div class="flex items-center gap-2">
+<span class="bg-text-main dark:bg-white text-white dark:text-text-main text-xs font-bold px-2 py-1 rounded">#4088</span>
+<span class="flex items-center gap-1 text-red-600 dark:text-red-400 text-xs font-bold">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+                        12m ago
+                    </span>
+</div>
+<button class="text-text-secondary dark:text-[#a69585]">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<!-- Body -->
+<div class="p-4 flex flex-col gap-3">
+<!-- Item List -->
+<div class="space-y-3">
+<div class="flex items-start gap-3">
+<div class="flex items-center justify-center w-6 h-6 rounded bg-gray-100 dark:bg-[#3a2e26] text-text-main dark:text-white font-bold text-sm shrink-0">1</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-main dark:text-white leading-tight">Spicy Beef Ramen</span>
+<span class="text-xs text-text-secondary dark:text-[#a69585]">Extra egg, No corn</span>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="flex items-center justify-center w-6 h-6 rounded bg-gray-100 dark:bg-[#3a2e26] text-text-main dark:text-white font-bold text-sm shrink-0">1</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-main dark:text-white leading-tight">Gyoza (6pcs)</span>
+</div>
+</div>
+</div>
+<!-- Note -->
+<div class="mt-2 p-3 bg-orange-50 dark:bg-[#3d2919] rounded-lg border border-orange-100 dark:border-orange-900/30">
+<p class="text-xs font-semibold text-orange-800 dark:text-orange-200 flex gap-1.5">
+<span class="material-symbols-outlined text-[16px]">info</span>
+                        Allergy: Peanuts (Severe)
+                    </p>
+</div>
+</div>
+<!-- Action -->
+<div class="p-4 pt-0">
+<button class="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white dark:text-[#181411] h-12 rounded-xl font-bold text-base shadow-lg shadow-primary/20 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined">check_circle</span>
+                    Accept Order
+                </button>
+</div>
+</div>
+<!-- Order Card 2 (Standard) -->
+<div class="group relative flex flex-col bg-white dark:bg-card-dark rounded-xl shadow-sm border border-border-light dark:border-border-dark overflow-hidden">
+<!-- Header -->
+<div class="flex items-center justify-between p-4 border-b border-gray-100 dark:border-white/5">
+<div class="flex items-center gap-2">
+<span class="bg-text-main dark:bg-white text-white dark:text-text-main text-xs font-bold px-2 py-1 rounded">#4092</span>
+<span class="text-text-secondary dark:text-[#a69585] text-xs font-semibold">4m ago</span>
+</div>
+<button class="text-text-secondary dark:text-[#a69585]">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<!-- Body -->
+<div class="p-4 flex flex-col gap-3">
+<div class="space-y-3">
+<div class="flex items-start gap-3">
+<div class="flex items-center justify-center w-6 h-6 rounded bg-gray-100 dark:bg-[#3a2e26] text-text-main dark:text-white font-bold text-sm shrink-0">2</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-main dark:text-white leading-tight">Margherita Pizza</span>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="flex items-center justify-center w-6 h-6 rounded bg-gray-100 dark:bg-[#3a2e26] text-text-main dark:text-white font-bold text-sm shrink-0">1</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-main dark:text-white leading-tight">Coke Zero</span>
+</div>
+</div>
+</div>
+<!-- Note -->
+<div class="mt-2 p-3 bg-background-light dark:bg-[#3a2e26] rounded-lg text-text-secondary dark:text-[#a69585] text-xs italic">
+                    Note: No onions on salad side if included.
+                </div>
+</div>
+<!-- Action -->
+<div class="p-4 pt-0">
+<button class="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white dark:text-[#181411] h-12 rounded-xl font-bold text-base shadow-lg shadow-primary/20 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined">check_circle</span>
+                    Accept Order
+                </button>
+</div>
+</div>
+<!-- Order Card 3 (Newest) -->
+<div class="group relative flex flex-col bg-white dark:bg-card-dark rounded-xl shadow-sm border border-border-light dark:border-border-dark overflow-hidden">
+<!-- Header -->
+<div class="flex items-center justify-between p-4 border-b border-gray-100 dark:border-white/5">
+<div class="flex items-center gap-2">
+<span class="bg-text-main dark:bg-white text-white dark:text-text-main text-xs font-bold px-2 py-1 rounded">#4095</span>
+<span class="text-green-600 dark:text-green-400 text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] animate-pulse">new_releases</span>
+                        Just now
+                    </span>
+</div>
+<button class="text-text-secondary dark:text-[#a69585]">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<!-- Body -->
+<div class="p-4 flex flex-col gap-3">
+<div class="space-y-3">
+<div class="flex items-start gap-3">
+<div class="flex items-center justify-center w-6 h-6 rounded bg-gray-100 dark:bg-[#3a2e26] text-text-main dark:text-white font-bold text-sm shrink-0">1</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-main dark:text-white leading-tight">Vegan Burger</span>
+<span class="text-xs text-text-secondary dark:text-[#a69585]">Gluten Free Bun</span>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="flex items-center justify-center w-6 h-6 rounded bg-gray-100 dark:bg-[#3a2e26] text-text-main dark:text-white font-bold text-sm shrink-0">1</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-main dark:text-white leading-tight">Sweet Potato Fries</span>
+</div>
+</div>
+</div>
+<!-- Note -->
+<div class="mt-2 p-3 bg-background-light dark:bg-[#3a2e26] rounded-lg text-text-secondary dark:text-[#a69585] text-xs italic">
+                    Note: Extra spicy sauce separate.
+                </div>
+</div>
+<!-- Action -->
+<div class="p-4 pt-0">
+<button class="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white dark:text-[#181411] h-12 rounded-xl font-bold text-base shadow-lg shadow-primary/20 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined">check_circle</span>
+                    Accept Order
+                </button>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 z-50 w-full bg-white dark:bg-[#1a1a1a] border-t border-border-light dark:border-border-dark pb-safe">
+<div class="grid grid-cols-4 h-[70px] pb-2">
+<!-- Item 1: Dashboard (Active) -->
+<a class="flex flex-col items-center justify-center gap-1 text-primary relative" href="#">
+<div class="w-12 h-8 flex items-center justify-center rounded-full bg-primary/10">
+<span class="material-symbols-outlined filled">dashboard</span>
+</div>
+<span class="text-[10px] font-bold">Kitchen</span>
+</a>
+<!-- Item 2: Menu -->
+<a class="flex flex-col items-center justify-center gap-1 text-text-secondary dark:text-[#897561] hover:text-text-main dark:hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="text-[10px] font-medium">Menu</span>
+</a>
+<!-- Item 3: Inventory -->
+<a class="flex flex-col items-center justify-center gap-1 text-text-secondary dark:text-[#897561] hover:text-text-main dark:hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[10px] font-medium">Stock</span>
+</a>
+<!-- Item 4: Reports -->
+<a class="flex flex-col items-center justify-center gap-1 text-text-secondary dark:text-[#897561] hover:text-text-main dark:hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-[10px] font-medium">Reports</span>
+</a>
+</div>
+</nav>
+<!-- Fix for bottom nav safe area on iOS -->
+<style>
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+</body></html>

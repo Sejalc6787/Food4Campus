@@ -1,0 +1,2 @@
+ALTER TABLE "menu_items" ADD COLUMN IF NOT EXISTS "preparedStock" INTEGER;
+ALTER TABLE "menu_items" ADD COLUMN IF NOT EXISTS "remainingStock" INTEGER;

@@ -1,0 +1,92 @@
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../components";
+@source "../lib";
+
+/* ============================================================
+   White-Label CSS Variables
+   ============================================================
+   Two-tier architecture:
+   1. `--tenant-*` vars in :root  → set by layout.tsx style prop
+   2. `@theme inline`             → Tailwind utility tokens that
+      reference the tenant vars so classes like `bg-primary`,
+      `text-text-primary`, etc. resolve correctly.
+
+   Fallbacks in :root match the default "Dharfar" tenant.
+   ============================================================ */
+
+:root {
+  /* ---- Tenant tokens (overridden at runtime via layout.tsx) ---- */
+  --tenant-primary: #ee8c2b;
+  --tenant-primary-dark: #d97a1f;
+  --tenant-primary-light: #f5a852;
+  --tenant-secondary: #221910;
+  --tenant-accent: #ffd700;
+  --tenant-success: #22c55e;
+  --tenant-danger: #ef4444;
+  --tenant-warning: #f59e0b;
+  --tenant-info: #2563eb;
+  --tenant-bg-light: #f8f7f6;
+  --tenant-bg-dark: #221910;
+  --tenant-surface-light: #ffffff;
+  --tenant-surface-dark: #2a221b;
+  --tenant-text-primary: #181411;
+  --tenant-text-secondary: #897561;
+  --tenant-border-light: #e6e0db;
+  --tenant-border-dark: #3a2e26;
+
+  /* Typography */
+  --tenant-font-display: "Plus Jakarta Sans", sans-serif;
+  --tenant-font-body: "Noto Sans", sans-serif;
+
+  /* Border Radius */
+  --tenant-radius-sm: 0.25rem;
+  --tenant-radius-md: 0.5rem;
+  --tenant-radius-lg: 1rem;
+  --tenant-radius-xl: 1.5rem;
+  --tenant-radius-full: 9999px;
+}
+
+/* ---- Bridge tenant vars → Tailwind 4 utility classes ---- */
+@theme inline {
+  --color-primary: var(--tenant-primary);
+  --color-primary-dark: var(--tenant-primary-dark);
+  --color-primary-light: var(--tenant-primary-light);
+  --color-secondary: var(--tenant-secondary);
+  --color-accent: var(--tenant-accent);
+  --color-success: var(--tenant-success);
+  --color-danger: var(--tenant-danger);
+  --color-warning: var(--tenant-warning);
+  --color-info: var(--tenant-info);
+  --color-bg-light: var(--tenant-bg-light);
+  --color-bg-dark: var(--tenant-bg-dark);
+  --color-surface-light: var(--tenant-surface-light);
+  --color-surface-dark: var(--tenant-surface-dark);
+  --color-text-primary: var(--tenant-text-primary);
+  --color-text-secondary: var(--tenant-text-secondary);
+  --color-border-light: var(--tenant-border-light);
+  --color-border-dark: var(--tenant-border-dark);
+  --font-display: var(--tenant-font-display);
+  --font-body: var(--tenant-font-body);
+  --radius-sm: var(--tenant-radius-sm);
+  --radius-md: var(--tenant-radius-md);
+  --radius-lg: var(--tenant-radius-lg);
+  --radius-xl: var(--tenant-radius-xl);
+  --radius-full: var(--tenant-radius-full);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tenant-bg-light: var(--tenant-bg-dark);
+    --tenant-surface-light: var(--tenant-surface-dark);
+    --tenant-text-primary: #ffffff;
+    --tenant-text-secondary: #a0a0a0;
+    --tenant-border-light: var(--tenant-border-dark);
+  }
+}
+
+body {
+  background: var(--tenant-bg-light);
+  color: var(--tenant-text-primary);
+  font-family: var(--tenant-font-display);
+}

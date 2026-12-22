@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Spice Garden - Full Menu</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee8c2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2a221b",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            height: 100vh;
+            overflow: hidden;}
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 font-display flex flex-col h-full selection:bg-primary selection:text-white">
+<header class="shrink-0 bg-white dark:bg-surface-dark border-b border-gray-100 dark:border-gray-800 z-30 shadow-sm">
+<div class="flex items-center justify-between px-4 h-14">
+<button class="size-10 flex items-center justify-center -ml-2 rounded-full text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<h1 class="text-base font-bold text-gray-900 dark:text-white leading-none mb-0.5">Spice Garden</h1>
+<div class="flex items-center gap-1 text-[10px] text-gray-500 dark:text-gray-400 font-medium">
+<span>North Indian</span>
+<span class="size-0.5 rounded-full bg-gray-400"></span>
+<span>Chinese</span>
+<span class="size-0.5 rounded-full bg-gray-400"></span>
+<span>4.5</span>
+<span class="material-symbols-outlined text-[10px] filled text-green-600" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<div class="flex items-center -mr-2">
+<button class="size-10 flex items-center justify-center rounded-full text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="size-10 flex items-center justify-center rounded-full text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<div class="px-4 pb-3 pt-1 flex items-center gap-4 overflow-x-auto no-scrollbar">
+<label class="flex items-center gap-2 cursor-pointer group">
+<div class="relative flex items-center">
+<input class="peer sr-only" type="checkbox"/>
+<div class="w-8 h-4 bg-gray-200 dark:bg-gray-700 rounded-full peer-checked:bg-green-600 peer-focus:outline-none transition-colors"></div>
+<div class="absolute left-0.5 top-0.5 bg-white w-3 h-3 rounded-full transition-transform peer-checked:translate-x-4 border border-gray-200"></div>
+</div>
+<span class="text-xs font-bold text-gray-600 dark:text-gray-400 group-hover:text-green-600 transition-colors">Veg</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<div class="relative flex items-center">
+<input class="peer sr-only" type="checkbox"/>
+<div class="w-8 h-4 bg-gray-200 dark:bg-gray-700 rounded-full peer-checked:bg-red-500 peer-focus:outline-none transition-colors"></div>
+<div class="absolute left-0.5 top-0.5 bg-white w-3 h-3 rounded-full transition-transform peer-checked:translate-x-4 border border-gray-200"></div>
+</div>
+<span class="text-xs font-bold text-gray-600 dark:text-gray-400 group-hover:text-red-500 transition-colors">Non-Veg</span>
+</label>
+<div class="h-4 w-px bg-gray-200 dark:bg-gray-700"></div>
+<button class="flex items-center gap-1 text-xs font-bold text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700 rounded-full px-3 py-1 bg-white dark:bg-surface-dark whitespace-nowrap">
+                Bestseller
+             </button>
+<button class="flex items-center gap-1 text-xs font-bold text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700 rounded-full px-3 py-1 bg-white dark:bg-surface-dark whitespace-nowrap">
+                Spicy
+             </button>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden relative">
+<aside class="w-[88px] shrink-0 overflow-y-auto bg-gray-50 dark:bg-[#1f1a16] pb-24 no-scrollbar border-r border-gray-100 dark:border-gray-800">
+<nav class="flex flex-col w-full">
+<button class="flex flex-col items-center justify-center py-4 px-1 gap-1.5 w-full bg-white dark:bg-surface-dark border-r-2 border-primary relative z-10 transition-colors">
+<div class="size-8 rounded-full bg-primary/10 text-primary flex items-center justify-center mb-1">
+<span class="material-symbols-outlined text-lg filled" style="font-variation-settings: 'FILL' 1;">recommend</span>
+</div>
+<span class="text-[10px] font-bold text-center leading-tight text-gray-900 dark:text-white">Recommended</span>
+</button>
+<button class="flex flex-col items-center justify-center py-5 px-1 gap-1.5 w-full border-r-2 border-transparent hover:bg-black/5 dark:hover:bg-white/5 transition-colors group">
+<span class="text-[10px] font-medium text-center leading-tight text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-gray-200">Starters</span>
+</button>
+<button class="flex flex-col items-center justify-center py-5 px-1 gap-1.5 w-full border-r-2 border-transparent hover:bg-black/5 dark:hover:bg-white/5 transition-colors group">
+<span class="text-[10px] font-medium text-center leading-tight text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-gray-200">Main<br/>Course</span>
+</button>
+<button class="flex flex-col items-center justify-center py-5 px-1 gap-1.5 w-full border-r-2 border-transparent hover:bg-black/5 dark:hover:bg-white/5 transition-colors group">
+<span class="text-[10px] font-medium text-center leading-tight text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-gray-200">Breads</span>
+</button>
+<button class="flex flex-col items-center justify-center py-5 px-1 gap-1.5 w-full border-r-2 border-transparent hover:bg-black/5 dark:hover:bg-white/5 transition-colors group">
+<span class="text-[10px] font-medium text-center leading-tight text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-gray-200">Rice &amp;<br/>Biryani</span>
+</button>
+<button class="flex flex-col items-center justify-center py-5 px-1 gap-1.5 w-full border-r-2 border-transparent hover:bg-black/5 dark:hover:bg-white/5 transition-colors group">
+<span class="text-[10px] font-medium text-center leading-tight text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-gray-200">Desserts</span>
+</button>
+</nav>
+</aside>
+<main class="flex-1 overflow-y-auto pb-32 scroll-smooth bg-white dark:bg-surface-dark" id="menu-scroll">
+<div class="px-4 pt-6 pb-2">
+<h2 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Recommended</h2>
+<div class="flex flex-col divide-y divide-gray-100 dark:divide-gray-800">
+<div class="flex gap-3 py-5 first:pt-0">
+<div class="flex-1 flex flex-col justify-start">
+<div class="flex items-center gap-2 mb-1">
+<div class="size-4 border border-green-600 p-[2px] flex items-center justify-center rounded-[4px]" title="Veg">
+<div class="size-2 bg-green-600 rounded-full"></div>
+</div>
+<span class="bg-yellow-100 text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-400 text-[10px] font-bold px-1.5 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[10px] filled" style="font-variation-settings: 'FILL' 1;">star</span> Bestseller
+                                </span>
+</div>
+<h3 class="font-bold text-gray-900 dark:text-white text-[15px] leading-tight mb-1">Paneer Butter Masala</h3>
+<div class="font-bold text-gray-900 dark:text-white text-sm mb-1">₹240</div>
+<div class="flex items-center gap-1 mb-2">
+<div class="flex text-xs text-yellow-500">
+<span class="material-symbols-outlined text-sm filled" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm filled" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm filled" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm filled" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm filled" style="font-variation-settings: 'FILL' 1; font-variation-settings: 'GRAD' 0;">star_half</span>
+</div>
+<span class="text-xs text-gray-500 dark:text-gray-400 font-medium">186 ratings</span>
+</div>
+<p class="text-xs text-gray-500 dark:text-gray-400 line-clamp-2 leading-relaxed">Rich and creamy tomato gravy with soft cubes of cottage cheese.</p>
+</div>
+<div class="relative shrink-0 w-[116px] h-[108px]">
+<div class="w-full h-[96px] rounded-xl bg-gray-100 dark:bg-gray-800 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBPlPkOvxewMtT1roSHYcGFVkQy9mhHxb6cnPCTckFX_u_Y6noq4bH2DsZIMTyj8GJrAOePH1iWz5o5CkYK1yWlnqc3e4hz8sfBoBl_qYFDmDmmTaYOek4yOxGZslD0YmwVg2jvFnyPmJ5kDhSgXF-DiWl26TVD9VTDHjcPMVeNSPY-oKsjMmmytD7BQVRSe3OacNEBFDU6pdxBluKCwxGKoh1pybVShCX5_8hACkHn3bFR-ygGWv8NY0-LZCHVwTydxNakb0u0_XSi');"></div>
+</div>
+<div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-[85%]">
+<button class="w-full bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 shadow-lg rounded-lg text-green-600 font-bold text-sm h-8 uppercase flex items-center justify-center active:scale-95 transition-transform hover:bg-green-50 dark:hover:bg-green-900/10">
+                                    ADD
+                                </button>
+</div>
+</div>
+</div>
+<div class="flex gap-3 py-5">
+<div class="flex-1 flex flex-col justify-start">
+<div class="flex items-center gap-2 mb-1">
+<div class="size-4 border border-red-500 p-[2px] flex items-center justify-center rounded-[4px]" title="Non-Veg">
+<div class="size-2 bg-red-500 rounded-full"></div>
+</div>
+<span class="bg-red-50 text-red-600 dark:bg-red-900/20 dark:text-red-400 text-[10px] font-bold px-1.5 py-0.5 rounded">Spicy</span>
+</div>
+<h3 class="font-bold text-gray-900 dark:text-white text-[15px] leading-tight mb-1">Hyderabadi Chicken Dum Biryani</h3>
+<div class="font-bold text-gray-900 dark:text-white text-sm mb-1">₹320</div>
+<div class="flex items-center gap-1 mb-2">
+<div class="flex text-xs text-yellow-500">
+<span class="material-symbols-outlined text-sm filled" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm filled" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm filled" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm filled" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm filled" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-xs text-gray-500 dark:text-gray-400 font-medium">1.2k ratings</span>
+</div>
+<p class="text-xs text-gray-500 dark:text-gray-400 line-clamp-2 leading-relaxed">Authentic aromatic rice cooked with tender chicken pieces and exotic spices.</p>
+</div>
+<div class="relative shrink-0 w-[116px] h-[108px]">
+<div class="w-full h-[96px] rounded-xl bg-gray-100 dark:bg-gray-800 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCE7YVMtuj0GNmICWflQscUKUTIPLcDCvmbolRdGSYBoFZtX-hbvckXGuhuwxMijR4ZG7dgMl49hpeI2roEm9twzyS675Q2uBCyEK33UmFGwvlxh-bz_vILe0A_Xi2ZGdvKwCz3cMTigJR_Tm68QezqIO0Z5X5jJRqquFkKVCY-OGcbh_nThkR0J-00oPmUh4mzq-pEFxsfXNFEGaFvsslJGf45xnqKHX9Tm_L-TrRuyrCv3mUJuj1Y9MXtAJyIAm8sesft8LRNwPAp');"></div>
+</div>
+<div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-[85%] flex items-center justify-between bg-white dark:bg-surface-dark rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 h-8">
+<button class="flex-1 h-full flex items-center justify-center text-gray-400 hover:text-green-600 font-bold text-lg leading-none rounded-l-lg active:bg-gray-50">-</button>
+<span class="font-bold text-green-600 text-sm">2</span>
+<button class="flex-1 h-full flex items-center justify-center text-green-600 hover:text-green-700 font-bold text-lg leading-none rounded-r-lg active:bg-gray-50">+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="h-2 bg-gray-100 dark:bg-black/20"></div>
+<div class="px-4 pt-6 pb-2">
+<h2 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Starters</h2>
+<div class="flex flex-col divide-y divide-gray-100 dark:divide-gray-800">
+<div class="flex gap-3 py-5 first:pt-0">
+<div class="flex-1 flex flex-col justify-start">
+<div class="flex items-center gap-2 mb-1">
+<div class="size-4 border border-green-600 p-[2px] flex items-center justify-center rounded-[4px]" title="Veg">
+<div class="size-2 bg-green-600 rounded-full"></div>
+</div>
+</div>
+<h3 class="font-bold text-gray-900 dark:text-white text-[15px] leading-tight mb-1">Gobi Manchurian Dry</h3>
+<div class="font-bold text-gray-900 dark:text-white text-sm mb-1">₹180</div>
+<div class="flex items-center gap-1 mb-2">
+<div class="flex text-xs text-yellow-500">
+<span class="material-symbols-outlined text-sm filled" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm filled" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm filled" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm filled" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm text-gray-300">star</span>
+</div>
+<span class="text-xs text-gray-500 dark:text-gray-400 font-medium">42 ratings</span>
+</div>
+<p class="text-xs text-gray-500 dark:text-gray-400 line-clamp-2 leading-relaxed">Crispy cauliflower florets tossed in spicy manchurian sauce.</p>
+</div>
+<div class="relative shrink-0 w-[116px] h-[108px]">
+<div class="w-full h-[96px] rounded-xl bg-gray-100 dark:bg-gray-800 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDdxR2K-9P7JWErhM0QIcOfZOGSY9Mvb_lVVFTuXx0VtB0NdIDeCpjYHL6pWTFnG8iDylLxgDYiL65NvL1-fr5Nst7muZz-EnOiykZ9w8YhorVKo8l4FNmsU32Ifj42BEaX371gDju3ZfRAXXg--eslichQujlzzTp19s7f08O9j-cb0kUIU_gt4ey2Ld0C00T4uvm63ywGzQQyud4zD9Jk_GcBwlNEPDWYuht4015mHVtUDTiSHsQMMF-yeI5qNEhWC-p7cQofuNaR');"></div>
+</div>
+<div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-[85%]">
+<button class="w-full bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 shadow-lg rounded-lg text-green-600 font-bold text-sm h-8 uppercase flex items-center justify-center active:scale-95 transition-transform hover:bg-green-50 dark:hover:bg-green-900/10">
+                                    ADD
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="h-2 bg-gray-100 dark:bg-black/20"></div>
+<div class="px-4 pt-6 pb-2">
+<h2 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Main Course</h2>
+<div class="flex flex-col divide-y divide-gray-100 dark:divide-gray-800">
+<div class="flex gap-3 py-5 first:pt-0">
+<div class="flex-1 flex flex-col justify-start">
+<div class="flex items-center gap-2 mb-1">
+<div class="size-4 border border-green-600 p-[2px] flex items-center justify-center rounded-[4px]" title="Veg">
+<div class="size-2 bg-green-600 rounded-full"></div>
+</div>
+</div>
+<h3 class="font-bold text-gray-900 dark:text-white text-[15px] leading-tight mb-1">Dal Makhani</h3>
+<div class="font-bold text-gray-900 dark:text-white text-sm mb-1">₹210</div>
+<div class="flex items-center gap-1 mb-2">
+<div class="flex text-xs text-yellow-500">
+<span class="material-symbols-outlined text-sm filled" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm filled" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm filled" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm filled" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm filled" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-xs text-gray-500 dark:text-gray-400 font-medium">510 ratings</span>
+</div>
+<p class="text-xs text-gray-500 dark:text-gray-400 line-clamp-2 leading-relaxed">Black lentils cooked overnight with cream and butter. A classic!</p>
+</div>
+<div class="relative shrink-0 w-[116px] h-[108px]">
+<div class="w-full h-[96px] rounded-xl bg-gray-100 dark:bg-gray-800 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDCDskQeAyGLR0-BNqndfzKNali5ZKrOMer8migmlucdpfA5unU6N2EFrKcKKsilXNDVZBnC4kDaOZoi8TUdc1zvya-2ezca7jzW51s-qhKK3jq2PMl4TuV77HdEPAS49N-wsHVyQ503ALKDDdPn3j-316pKAQ0Z2b-Tz-h4DbjRgeY0iqF7sCI45ZLYGVx8duIKKfA0uQeSGQOX7oUcpDnCoqSkOfLHAJchaOD2BroYtDnlHQefA6PyMyYT9XaXePwBsWLD684SfYb');"></div>
+</div>
+<div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-[85%]">
+<button class="w-full bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 shadow-lg rounded-lg text-green-600 font-bold text-sm h-8 uppercase flex items-center justify-center active:scale-95 transition-transform hover:bg-green-50 dark:hover:bg-green-900/10">
+                                    ADD
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<div class="fixed bottom-6 left-4 right-4 z-50">
+<div class="bg-primary text-white rounded-xl shadow-xl shadow-primary/30 p-3.5 flex items-center justify-between cursor-pointer active:scale-95 transition-transform ring-1 ring-white/20">
+<div class="flex flex-col pl-2">
+<span class="text-[10px] font-bold tracking-wider uppercase opacity-90">2 Items added</span>
+<span class="font-bold text-base leading-none mt-0.5">₹640 <span class="text-xs font-normal opacity-80 line-through ml-1 decoration-white/70">₹720</span></span>
+</div>
+<div class="flex items-center gap-2 pr-1">
+<span class="font-bold text-sm uppercase tracking-wide">View Cart</span>
+<div class="bg-black/10 rounded-full p-1.5">
+<span class="material-symbols-outlined text-xl">shopping_cart</span>
+</div>
+</div>
+</div>
+</div>
+
+</body></html>

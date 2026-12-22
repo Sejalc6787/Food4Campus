@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kitchen Menu &amp; Stock Management</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee8c2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                        "card-light": "#ffffff",
+                        "card-dark": "#2c241b",
+                        "text-main-light": "#181411",
+                        "text-main-dark": "#ffffff",
+                        "text-sec-light": "#897561",
+                        "text-sec-dark": "#a09080",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar hiding for horizontal scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main-light dark:text-text-main-dark transition-colors duration-200">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden pb-20">
+<!-- Top App Bar -->
+<div class="sticky top-0 z-20 flex items-center bg-card-light dark:bg-card-dark p-4 pb-2 justify-between border-b border-gray-100 dark:border-gray-800 shadow-sm">
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-text-main-light dark:text-text-main-dark">arrow_back</span>
+</button>
+<h2 class="text-xl font-bold leading-tight tracking-tight">Menu Management</h2>
+</div>
+<button class="flex items-center justify-center gap-2 bg-primary/10 hover:bg-primary/20 text-primary px-3 py-1.5 rounded-full transition-colors">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span class="text-sm font-bold">Add Item</span>
+</button>
+</div>
+<!-- Busy Mode Panel -->
+<div class="px-4 py-4">
+<div class="flex flex-row items-center justify-between gap-4 rounded-xl border border-[#e6e0db] dark:border-gray-700 bg-card-light dark:bg-card-dark p-4 shadow-sm">
+<div class="flex flex-col gap-1">
+<p class="text-base font-bold leading-tight">Busy Mode</p>
+<p class="text-text-sec-light dark:text-text-sec-dark text-sm font-normal leading-normal">Stop receiving new orders</p>
+</div>
+<label class="relative flex h-[31px] w-[51px] shrink-0 cursor-pointer items-center rounded-full border-none bg-gray-200 dark:bg-gray-600 p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary transition-colors">
+<div class="h-full w-[27px] rounded-full bg-white shadow-md"></div>
+<input class="invisible absolute" type="checkbox"/>
+</label>
+</div>
+</div>
+<!-- Search Bar -->
+<div class="px-4 pb-2">
+<label class="flex flex-col h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full bg-white dark:bg-card-dark shadow-sm border border-transparent focus-within:border-primary transition-all">
+<div class="text-text-sec-light dark:text-text-sec-dark flex items-center justify-center pl-4 rounded-l-xl border-r-0">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-text-main-light dark:text-text-main-dark focus:outline-0 focus:ring-0 border-none bg-transparent focus:border-none h-full placeholder:text-text-sec-light dark:placeholder:text-text-sec-dark px-4 pl-2 text-base font-normal leading-normal" placeholder="Search menu items..." value=""/>
+</div>
+</label>
+</div>
+<!-- Categories (Chips) -->
+<div class="flex gap-3 px-4 py-3 overflow-x-auto no-scrollbar">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary pl-5 pr-5 shadow-sm shadow-orange-200 dark:shadow-none">
+<p class="text-white text-sm font-bold leading-normal">All</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-card-dark border border-gray-100 dark:border-gray-700 pl-5 pr-5">
+<p class="text-text-main-light dark:text-text-main-dark text-sm font-medium leading-normal">Starters</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-card-dark border border-gray-100 dark:border-gray-700 pl-5 pr-5">
+<p class="text-text-main-light dark:text-text-main-dark text-sm font-medium leading-normal">Main Course</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-card-dark border border-gray-100 dark:border-gray-700 pl-5 pr-5">
+<p class="text-text-main-light dark:text-text-main-dark text-sm font-medium leading-normal">Biryani</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-card-dark border border-gray-100 dark:border-gray-700 pl-5 pr-5">
+<p class="text-text-main-light dark:text-text-main-dark text-sm font-medium leading-normal">Breads</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-card-dark border border-gray-100 dark:border-gray-700 pl-5 pr-5">
+<p class="text-text-main-light dark:text-text-main-dark text-sm font-medium leading-normal">Desserts</p>
+</button>
+</div>
+<!-- Menu Items List -->
+<div class="flex flex-col gap-3 px-4 pt-2">
+<!-- Item 1: Active -->
+<div class="flex flex-col bg-card-light dark:bg-card-dark rounded-2xl p-3 shadow-sm border border-gray-100 dark:border-gray-800 transition-opacity duration-200">
+<div class="flex items-start gap-4">
+<div class="bg-center bg-no-repeat bg-cover rounded-xl w-20 h-20 shrink-0 shadow-sm" data-alt="Golden fried crispy chicken pieces" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBn4N6LvI_mubEeXVgP63iPn2n5k6zNZYt1PjdCEPmnqE6DsBgZU1JcX4mBNfmQSdjFu5JEkfzqTSlai-iZfwvgdpb8cn6n7EGUm0nwQZ3IF3t8ItMkOrvTQS3GdtU-mGcKG0Aa8TJMuFjBiaUvH-hDjjZlQ-cds3R-xvNhs2qyNjY-uEe7fYYbLx6uwJYDRXdcB3Jp8AeYD4gno-X2ItCizsgX4c078gH97DJAlZb4iTUC5eXFFe-9FM1ueErr1mbTkx9YosztH0bH");'></div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="text-text-main-light dark:text-text-main-dark text-base font-bold leading-tight line-clamp-1 pr-2">Chicken Dum Biryani</h3>
+<label class="relative flex h-[26px] w-[44px] shrink-0 cursor-pointer items-center rounded-full border-none bg-gray-200 dark:bg-gray-600 p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary transition-colors">
+<div class="h-full w-[22px] rounded-full bg-white shadow-sm"></div>
+<input checked="" class="invisible absolute" type="checkbox"/>
+</label>
+</div>
+<p class="text-primary font-bold text-sm mt-0.5">₹350</p>
+<div class="flex items-center justify-between mt-2">
+<span class="inline-flex items-center gap-1.5 rounded-md bg-green-50 dark:bg-green-900/30 px-2 py-1 text-xs font-semibold text-green-700 dark:text-green-400">
+<span class="h-1.5 w-1.5 rounded-full bg-green-600 dark:bg-green-400"></span>
+                                In Stock
+                            </span>
+<div class="flex gap-2">
+<button class="flex items-center justify-center h-8 w-8 rounded-full bg-gray-50 dark:bg-gray-700 text-text-sec-light dark:text-text-sec-dark hover:bg-gray-100 dark:hover:bg-gray-600">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="flex items-center justify-center h-8 w-8 rounded-full bg-gray-50 dark:bg-gray-700 text-text-sec-light dark:text-text-sec-dark hover:bg-gray-100 dark:hover:bg-gray-600">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 2: Out of Stock -->
+<div class="flex flex-col bg-card-light dark:bg-card-dark rounded-2xl p-3 shadow-sm border border-gray-100 dark:border-gray-800 opacity-80">
+<div class="flex items-start gap-4">
+<div class="bg-center bg-no-repeat bg-cover rounded-xl w-20 h-20 shrink-0 grayscale-[50%]" data-alt="Spicy paneer tikka with green sauce" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDs0Um3Vv_jLKwousX6oP20OthO4c-jVTIYDV8qP1x3SJhdaQ1pH2LCKtvkhRtzXysbKsHmFVZpuyWljGeSUKFIFVI2jbXctMhn45qtrAvT5_aREA3qRu2tjoZycf2waf0v0qZkKSqH3ktyd4uppwucx-DTyYHWn0sKUeX4igrmjZxlx626DcRR1FYmT3loLkeHn0z9lL2tlaFxlB65QOUPtGZvMN47zZbls6ORWq_pjXetXqMec24E-0kqSsstPV04yKSnrchbhqZl");'></div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="text-text-main-light dark:text-text-main-dark text-base font-bold leading-tight line-clamp-1 pr-2">Paneer Tikka</h3>
+<label class="relative flex h-[26px] w-[44px] shrink-0 cursor-pointer items-center rounded-full border-none bg-gray-200 dark:bg-gray-600 p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary transition-colors">
+<div class="h-full w-[22px] rounded-full bg-white shadow-sm"></div>
+<input class="invisible absolute" type="checkbox"/>
+</label>
+</div>
+<p class="text-text-sec-light dark:text-text-sec-dark font-medium text-sm mt-0.5">₹220</p>
+<div class="flex items-center justify-between mt-2">
+<span class="inline-flex items-center gap-1.5 rounded-md bg-red-50 dark:bg-red-900/20 px-2 py-1 text-xs font-semibold text-red-600 dark:text-red-400">
+<span class="h-1.5 w-1.5 rounded-full bg-red-600 dark:bg-red-400"></span>
+                                Out of Stock
+                            </span>
+<div class="flex gap-2">
+<button class="flex items-center justify-center h-8 w-8 rounded-full bg-gray-50 dark:bg-gray-700 text-text-sec-light dark:text-text-sec-dark hover:bg-gray-100 dark:hover:bg-gray-600">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="flex items-center justify-center h-8 w-8 rounded-full bg-gray-50 dark:bg-gray-700 text-text-sec-light dark:text-text-sec-dark hover:bg-gray-100 dark:hover:bg-gray-600">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 3: Active -->
+<div class="flex flex-col bg-card-light dark:bg-card-dark rounded-2xl p-3 shadow-sm border border-gray-100 dark:border-gray-800 transition-opacity duration-200">
+<div class="flex items-start gap-4">
+<div class="bg-center bg-no-repeat bg-cover rounded-xl w-20 h-20 shrink-0 shadow-sm" data-alt="Freshly baked naan bread" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDbVhDA1kBOMdaGZ_aPnSqQXMpCCw8kHa1mQkjAJ7C8xcvB0JvNs1BWxu7qI-PIeyWvzfTqgQRf7zVI_vylHQbrBI5FcgGldscmG591XVVq0MdTsfXPOr-traoBehsXnNTSx1u4FHvjRJgBYUNjbDaAl_B69g7_2AttkuYin0QHb3yz_lpueTN0zuIsjG73tladX1p2N0qaAhIoRYajfO5ipdXIRrUisI2QwwK457HQ67nAVElfIsx3vyuYq1tiNIBG-d-qBf9GAfd6");'></div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="text-text-main-light dark:text-text-main-dark text-base font-bold leading-tight line-clamp-1 pr-2">Butter Naan</h3>
+<label class="relative flex h-[26px] w-[44px] shrink-0 cursor-pointer items-center rounded-full border-none bg-gray-200 dark:bg-gray-600 p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary transition-colors">
+<div class="h-full w-[22px] rounded-full bg-white shadow-sm"></div>
+<input checked="" class="invisible absolute" type="checkbox"/>
+</label>
+</div>
+<p class="text-primary font-bold text-sm mt-0.5">₹45</p>
+<div class="flex items-center justify-between mt-2">
+<span class="inline-flex items-center gap-1.5 rounded-md bg-green-50 dark:bg-green-900/30 px-2 py-1 text-xs font-semibold text-green-700 dark:text-green-400">
+<span class="h-1.5 w-1.5 rounded-full bg-green-600 dark:bg-green-400"></span>
+                                In Stock
+                            </span>
+<div class="flex gap-2">
+<button class="flex items-center justify-center h-8 w-8 rounded-full bg-gray-50 dark:bg-gray-700 text-text-sec-light dark:text-text-sec-dark hover:bg-gray-100 dark:hover:bg-gray-600">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="flex items-center justify-center h-8 w-8 rounded-full bg-gray-50 dark:bg-gray-700 text-text-sec-light dark:text-text-sec-dark hover:bg-gray-100 dark:hover:bg-gray-600">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 4: Active -->
+<div class="flex flex-col bg-card-light dark:bg-card-dark rounded-2xl p-3 shadow-sm border border-gray-100 dark:border-gray-800 transition-opacity duration-200">
+<div class="flex items-start gap-4">
+<div class="bg-center bg-no-repeat bg-cover rounded-xl w-20 h-20 shrink-0 shadow-sm" data-alt="Chocolate lava cake dessert" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAf1Iw92qIAkQWMa0dPeGFVSg31YDXVdtDxynSHVj0oFMZA5h2tezYZaxPiflNGE78O0eixSSZ5t6I7WvC1vnvDZXog_EC6N-De3X5741D9RojcjMwsllDyA0vQLd_Cdz8FdsFWE7aRrNa6DaFyAonmEoH_u_fokbRx2TGsrsstez5KbVNCyq5rmuUpQ7Ap6RJCqMXQNs_kphu886VfSX1gvmqOHqyxrVO8N8O9g5YwlCBqg-nLGLYDEWCJReSPCuSbRbmW_oEDVZL0");'></div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h3 class="text-text-main-light dark:text-text-main-dark text-base font-bold leading-tight line-clamp-1 pr-2">Choco Lava Cake</h3>
+<label class="relative flex h-[26px] w-[44px] shrink-0 cursor-pointer items-center rounded-full border-none bg-gray-200 dark:bg-gray-600 p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary transition-colors">
+<div class="h-full w-[22px] rounded-full bg-white shadow-sm"></div>
+<input checked="" class="invisible absolute" type="checkbox"/>
+</label>
+</div>
+<p class="text-primary font-bold text-sm mt-0.5">₹129</p>
+<div class="flex items-center justify-between mt-2">
+<span class="inline-flex items-center gap-1.5 rounded-md bg-green-50 dark:bg-green-900/30 px-2 py-1 text-xs font-semibold text-green-700 dark:text-green-400">
+<span class="h-1.5 w-1.5 rounded-full bg-green-600 dark:bg-green-400"></span>
+                                In Stock
+                            </span>
+<div class="flex gap-2">
+<button class="flex items-center justify-center h-8 w-8 rounded-full bg-gray-50 dark:bg-gray-700 text-text-sec-light dark:text-text-sec-dark hover:bg-gray-100 dark:hover:bg-gray-600">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="flex items-center justify-center h-8 w-8 rounded-full bg-gray-50 dark:bg-gray-700 text-text-sec-light dark:text-text-sec-dark hover:bg-gray-100 dark:hover:bg-gray-600">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Spacer for bottom nav -->
+<div class="h-10"></div>
+</div>
+<!-- Bottom Navigation -->
+<div class="fixed bottom-0 z-30 w-full bg-white dark:bg-card-dark border-t border-gray-100 dark:border-gray-800 pb-safe">
+<div class="flex justify-around items-center h-16">
+<button class="flex flex-col items-center justify-center gap-1 w-full h-full text-text-sec-light dark:text-text-sec-dark hover:text-primary transition-colors group">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">receipt_long</span>
+<span class="text-[10px] font-medium group-hover:text-primary transition-colors">Orders</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 w-full h-full text-primary">
+<span class="material-symbols-outlined text-2xl filled">restaurant_menu</span>
+<span class="text-[10px] font-bold">Menu</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 w-full h-full text-text-sec-light dark:text-text-sec-dark hover:text-primary transition-colors group">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">person</span>
+<span class="text-[10px] font-medium group-hover:text-primary transition-colors">Profile</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Elato Admin - Financials &amp; Performance Analytics</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee8c2b",
+                        "primary-hover": "#d97a1f",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2c241b",
+                        "text-main": "#181411",
+                        "text-sub": "#897561",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-text-main dark:text-white font-display antialiased transition-colors duration-200">
+<div class="flex h-screen w-full overflow-hidden">
+<!-- Navigation Drawer (Sidebar) -->
+<aside class="hidden md:flex w-64 flex-col gap-4 bg-surface-light dark:bg-surface-dark border-r border-gray-100 dark:border-gray-800 h-full p-6 transition-colors duration-200">
+<div class="flex items-center gap-3 px-2 pb-6">
+<div class="size-8 rounded-lg bg-primary flex items-center justify-center text-white font-bold text-xl">E</div>
+<p class="text-xl font-bold tracking-tight">Elato Admin</p>
+</div>
+<ul class="flex flex-col gap-2">
+<li class="group flex h-12 items-center gap-3 rounded-xl px-4 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 cursor-pointer transition-colors">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="font-bold text-sm">Dashboard</p>
+</li>
+<li class="flex h-12 items-center gap-3 rounded-xl px-4 bg-primary/10 text-primary dark:text-primary">
+<span class="material-symbols-outlined fill-1">payments</span>
+<p class="font-bold text-sm">Financials</p>
+</li>
+<li class="group flex h-12 items-center gap-3 rounded-xl px-4 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 cursor-pointer transition-colors">
+<span class="material-symbols-outlined">shopping_cart</span>
+<p class="font-bold text-sm">Orders</p>
+</li>
+<li class="group flex h-12 items-center gap-3 rounded-xl px-4 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 cursor-pointer transition-colors">
+<span class="material-symbols-outlined">storefront</span>
+<p class="font-bold text-sm">Restaurants</p>
+</li>
+<li class="group flex h-12 items-center gap-3 rounded-xl px-4 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 cursor-pointer transition-colors">
+<span class="material-symbols-outlined">settings</span>
+<p class="font-bold text-sm">Settings</p>
+</li>
+</ul>
+<div class="mt-auto">
+<div class="flex h-12 items-center gap-3 rounded-xl px-4 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 cursor-pointer transition-colors">
+<span class="material-symbols-outlined">logout</span>
+<p class="font-bold text-sm">Logout</p>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<!-- Top App Bar & Header Controls -->
+<header class="w-full bg-background-light dark:bg-background-dark p-6 pb-2 shrink-0 z-10">
+<div class="flex flex-col gap-6">
+<!-- Top Bar: Title & User/Help -->
+<div class="flex items-center justify-between">
+<div>
+<p class="text-sm font-medium text-text-sub dark:text-gray-400 mb-1">Overview</p>
+<h1 class="text-3xl font-bold leading-tight tracking-tight">Financial Overview</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="size-10 rounded-full bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 flex items-center justify-center text-text-sub dark:text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="flex items-center gap-3 pl-2 border-l border-gray-200 dark:border-gray-700">
+<img alt="Admin Profile" class="size-10 rounded-full object-cover border-2 border-white dark:border-surface-dark shadow-sm" data-alt="Admin profile photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxMfC0dxP_281X35xFW4gfN98hAtW2vsLQf25WBHLEPDl12GXGbQM0el1TaJMFh4hgK8JX9Z05OVtbBbXnm5scXXn7eTjuqe2mBcPkO2rp9xBVPPizkdIaddx_5rdw_2HpCMik3TJxvefYibbiuUqLysQijSVH9TVb8I2ppgH-AiNq00AgDawumFC7Rko1YzBWhf-2o3BzEQyphCsjpcpDjVvf5ImAiv0a-yaYZZsyaXgX_HDXTRUfT9o-s2Z0_o10Q21t8BwV9hmg"/>
+<div class="hidden lg:block">
+<p class="text-sm font-bold leading-none">Alex M.</p>
+<p class="text-xs text-text-sub dark:text-gray-400">Super Admin</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Filter Bar -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<!-- Date Chips -->
+<div class="flex gap-2 overflow-x-auto pb-2 lg:pb-0 no-scrollbar">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary text-white px-4 hover:bg-primary-hover transition-colors shadow-sm shadow-primary/30">
+<span class="text-sm font-bold">This Month</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-surface-dark border border-transparent dark:border-gray-700 text-text-main dark:text-gray-300 px-4 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors">
+<span class="text-sm font-medium">Last Month</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-surface-dark border border-transparent dark:border-gray-700 text-text-main dark:text-gray-300 px-4 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors">
+<span class="text-sm font-medium">Custom Range</span>
+</button>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-3">
+<p class="text-sm font-medium text-text-sub dark:text-gray-400 hidden sm:block">Oct 1, 2023 - Oct 31, 2023</p>
+<button class="flex cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-5 bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 text-text-main dark:text-white gap-2 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">download</span>
+<span class="text-sm font-bold">Export Report</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Content Scroll Area -->
+<div class="flex-1 overflow-y-auto p-6 pt-2">
+<div class="max-w-[1600px] mx-auto flex flex-col gap-6">
+<!-- KPI Cards Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- Total Revenue -->
+<div class="flex flex-col gap-3 rounded-2xl p-5 bg-surface-light dark:bg-surface-dark shadow-sm border border-gray-100 dark:border-gray-800 group hover:border-primary/30 transition-all">
+<div class="flex items-center justify-between">
+<div class="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">attach_money</span>
+</div>
+<span class="flex items-center gap-1 text-xs font-bold text-green-600 bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                    +12.5%
+                                </span>
+</div>
+<div>
+<p class="text-text-sub dark:text-gray-400 text-sm font-medium">Total Revenue</p>
+<p class="text-2xl font-bold tracking-tight mt-1 text-text-main dark:text-white">$124,500</p>
+</div>
+</div>
+<!-- Total Orders -->
+<div class="flex flex-col gap-3 rounded-2xl p-5 bg-surface-light dark:bg-surface-dark shadow-sm border border-gray-100 dark:border-gray-800 group hover:border-primary/30 transition-all">
+<div class="flex items-center justify-between">
+<div class="size-10 rounded-full bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined">receipt_long</span>
+</div>
+<span class="flex items-center gap-1 text-xs font-bold text-green-600 bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                    +5.2%
+                                </span>
+</div>
+<div>
+<p class="text-text-sub dark:text-gray-400 text-sm font-medium">Total Orders</p>
+<p class="text-2xl font-bold tracking-tight mt-1 text-text-main dark:text-white">3,420</p>
+</div>
+</div>
+<!-- Avg Order Value -->
+<div class="flex flex-col gap-3 rounded-2xl p-5 bg-surface-light dark:bg-surface-dark shadow-sm border border-gray-100 dark:border-gray-800 group hover:border-primary/30 transition-all">
+<div class="flex items-center justify-between">
+<div class="size-10 rounded-full bg-purple-50 dark:bg-purple-900/20 flex items-center justify-center text-purple-600">
+<span class="material-symbols-outlined">equalizer</span>
+</div>
+<span class="flex items-center gap-1 text-xs font-bold text-green-600 bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                    +2.1%
+                                </span>
+</div>
+<div>
+<p class="text-text-sub dark:text-gray-400 text-sm font-medium">Avg Order Value</p>
+<p class="text-2xl font-bold tracking-tight mt-1 text-text-main dark:text-white">$36.40</p>
+</div>
+</div>
+<!-- Active Restaurants -->
+<div class="flex flex-col gap-3 rounded-2xl p-5 bg-surface-light dark:bg-surface-dark shadow-sm border border-gray-100 dark:border-gray-800 group hover:border-primary/30 transition-all">
+<div class="flex items-center justify-between">
+<div class="size-10 rounded-full bg-orange-50 dark:bg-orange-900/20 flex items-center justify-center text-orange-600">
+<span class="material-symbols-outlined">store</span>
+</div>
+<span class="flex items-center gap-1 text-xs font-bold text-gray-500 bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded-full">
+                                    0%
+                                </span>
+</div>
+<div>
+<p class="text-text-sub dark:text-gray-400 text-sm font-medium">Active Restaurants</p>
+<p class="text-2xl font-bold tracking-tight mt-1 text-text-main dark:text-white">42</p>
+</div>
+</div>
+</div>
+<!-- Charts Row 1: Main Revenue & Donut -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Revenue Trends Chart -->
+<div class="lg:col-span-2 rounded-2xl bg-surface-light dark:bg-surface-dark shadow-sm border border-gray-100 dark:border-gray-800 p-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold">Revenue Trends</h3>
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-gray-50 dark:bg-gray-800/50 cursor-pointer">
+<span class="size-2 rounded-full bg-primary"></span>
+<span class="text-xs font-bold text-gray-600 dark:text-gray-300">Total</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-transparent hover:bg-gray-50 dark:hover:bg-gray-800/50 cursor-pointer transition-colors">
+<span class="size-2 rounded-full bg-gray-300 dark:bg-gray-600"></span>
+<span class="text-xs font-bold text-gray-400 dark:text-gray-500">Previous</span>
+</div>
+</div>
+</div>
+<!-- CSS-only Responsive Area Chart Simulation -->
+<div class="relative h-64 w-full">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between text-xs text-gray-400 font-medium">
+<div class="flex w-full items-center"><span class="w-8">150k</span><div class="h-px flex-1 bg-gray-100 dark:bg-gray-800 ml-2"></div></div>
+<div class="flex w-full items-center"><span class="w-8">100k</span><div class="h-px flex-1 bg-gray-100 dark:bg-gray-800 ml-2"></div></div>
+<div class="flex w-full items-center"><span class="w-8">50k</span><div class="h-px flex-1 bg-gray-100 dark:bg-gray-800 ml-2"></div></div>
+<div class="flex w-full items-center"><span class="w-8">0</span><div class="h-px flex-1 bg-gray-100 dark:bg-gray-800 ml-2"></div></div>
+</div>
+<!-- Chart Area -->
+<div class="absolute inset-0 pl-10 pt-2 pb-6 flex items-end justify-between gap-1 sm:gap-2">
+<!-- Simulated Bars/Points for visual trend -->
+<div class="w-full h-full relative overflow-hidden">
+<!-- SVG Curve Simulation -->
+<svg class="w-full h-full absolute bottom-0 left-0" preserveaspectratio="none" viewbox="0 0 100 40">
+<!-- Gradient Definition -->
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#ee8c2b" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#ee8c2b" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Previous Period Line (Grey) -->
+<path d="M0 35 Q 10 32, 20 28 T 40 30 T 60 25 T 80 28 T 100 20" fill="none" stroke="#e5e7eb" stroke-dasharray="2,1" stroke-width="0.5"></path>
+<!-- Current Period Area (Orange) -->
+<path d="M0 30 Q 15 25, 30 15 T 50 10 T 70 18 T 100 5 V 40 H 0 Z" fill="url(#chartGradient)"></path>
+<!-- Current Period Line (Orange) -->
+<path d="M0 30 Q 15 25, 30 15 T 50 10 T 70 18 T 100 5" fill="none" stroke="#ee8c2b" stroke-linecap="round" stroke-width="1" vector-effect="non-scaling-stroke"></path>
+<!-- Data Points -->
+<circle cx="50" cy="10" fill="white" r="1.5" stroke="#ee8c2b" stroke-width="0.5"></circle>
+<circle cx="70" cy="18" fill="white" r="1.5" stroke="#ee8c2b" stroke-width="0.5"></circle>
+</svg>
+</div>
+</div>
+<!-- X Axis Labels -->
+<div class="absolute bottom-0 left-10 right-0 flex justify-between text-xs text-gray-400 font-medium pt-2">
+<span>Oct 1</span>
+<span>Oct 8</span>
+<span>Oct 15</span>
+<span>Oct 22</span>
+<span>Oct 31</span>
+</div>
+</div>
+</div>
+<!-- Payment Method Donut -->
+<div class="rounded-2xl bg-surface-light dark:bg-surface-dark shadow-sm border border-gray-100 dark:border-gray-800 p-6 flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold">Payment Method</h3>
+<button class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<div class="flex-1 flex items-center justify-center relative my-4">
+<!-- CSS Conic Gradient Donut -->
+<div class="size-48 rounded-full relative flex items-center justify-center" style="background: conic-gradient(#ee8c2b 0% 65%, #f3f4f6 65% 100%);">
+<!-- Inner Circle -->
+<div class="size-32 bg-surface-light dark:bg-surface-dark rounded-full flex flex-col items-center justify-center z-10 shadow-inner">
+<span class="text-3xl font-bold text-text-main dark:text-white">65%</span>
+<span class="text-xs text-text-sub font-medium">Online</span>
+</div>
+<!-- Dark mode overlay for COD part if needed via JS, but CSS variable works mostly -->
+</div>
+</div>
+<div class="flex gap-4 justify-center mt-2">
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-primary"></span>
+<div class="flex flex-col">
+<span class="text-xs text-text-sub font-bold">Online</span>
+<span class="text-sm font-bold text-text-main dark:text-white">$80.9k</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-3 rounded-full bg-gray-200 dark:bg-gray-700"></span>
+<div class="flex flex-col">
+<span class="text-xs text-text-sub font-bold">COD</span>
+<span class="text-sm font-bold text-text-main dark:text-white">$43.6k</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 3: Peak Hours & Top Selling Items -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Peak Hours -->
+<div class="rounded-2xl bg-surface-light dark:bg-surface-dark shadow-sm border border-gray-100 dark:border-gray-800 p-6">
+<h3 class="text-lg font-bold mb-6">Order Peak Hours</h3>
+<div class="h-48 w-full flex items-end justify-between gap-1.5">
+<!-- Bars -->
+<div class="group relative flex-1 bg-primary/10 hover:bg-primary/80 rounded-t-sm h-[30%] transition-all" title="12PM"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded">12PM</div></div>
+<div class="flex-1 bg-primary/10 hover:bg-primary/80 rounded-t-sm h-[45%] transition-all"></div>
+<div class="flex-1 bg-primary/20 hover:bg-primary/80 rounded-t-sm h-[60%] transition-all"></div>
+<div class="flex-1 bg-primary/10 hover:bg-primary/80 rounded-t-sm h-[40%] transition-all"></div>
+<div class="flex-1 bg-primary/5 hover:bg-primary/80 rounded-t-sm h-[20%] transition-all"></div>
+<div class="flex-1 bg-primary/5 hover:bg-primary/80 rounded-t-sm h-[25%] transition-all"></div>
+<div class="flex-1 bg-primary/30 hover:bg-primary/80 rounded-t-sm h-[70%] transition-all"></div>
+<div class="flex-1 bg-primary hover:bg-primary/80 rounded-t-sm h-[100%] transition-all relative">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs font-bold text-primary">7PM</div>
+</div>
+<div class="flex-1 bg-primary/40 hover:bg-primary/80 rounded-t-sm h-[85%] transition-all"></div>
+<div class="flex-1 bg-primary/20 hover:bg-primary/80 rounded-t-sm h-[50%] transition-all"></div>
+<div class="flex-1 bg-primary/10 hover:bg-primary/80 rounded-t-sm h-[30%] transition-all"></div>
+<div class="flex-1 bg-primary/5 hover:bg-primary/80 rounded-t-sm h-[15%] transition-all"></div>
+</div>
+<div class="flex justify-between text-xs text-gray-400 font-medium mt-3">
+<span>12 PM</span>
+<span>3 PM</span>
+<span>6 PM</span>
+<span>9 PM</span>
+<span>12 AM</span>
+</div>
+</div>
+<!-- Top Selling Items -->
+<div class="lg:col-span-2 rounded-2xl bg-surface-light dark:bg-surface-dark shadow-sm border border-gray-100 dark:border-gray-800 p-6">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold">Top Selling Items</h3>
+<a class="text-sm font-bold text-primary hover:text-primary-hover" href="#">View All</a>
+</div>
+<div class="space-y-4">
+<!-- Item 1 -->
+<div class="flex items-center gap-4 p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-white/5 transition-colors cursor-pointer">
+<div class="h-12 w-12 shrink-0 rounded-lg bg-gray-200 dark:bg-gray-700 overflow-hidden relative">
+<img alt="Spicy Burger" class="size-full object-cover" data-alt="Close up of a spicy burger with cheese and lettuce" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjOECjuaGh6xWOUpnj8REGidY2sGLC2N3_XEHS9osRk2SAk9VErGwNSP_APfYg32_sFUagkjfmDjfg3a1uEa_HAPULX7cV04yD0j443RAXouNil58xox-YKD0pOUWASybRaCquqAquvHsd9kiLmSqVNtZdZEUQFLUWzGyoTZ77QETxnQmBOC5KGYmFaawkKNS2ObOGscKTY1jHE61Ove1v4TV0Gj245KE-Ic3YMM7mbfOrKN9Hbr5dzU25TZ7raUbUXt-Nz75USeQa"/>
+<div class="absolute top-0 left-0 bg-primary text-white text-[10px] font-bold px-1.5 py-0.5 rounded-br-md">#1</div>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-bold text-text-main dark:text-white truncate">Spicy Supreme Burger</p>
+<p class="text-xs text-text-sub dark:text-gray-400">Burger King • 850 orders</p>
+</div>
+<div class="text-right">
+<p class="font-bold text-text-main dark:text-white">$4,520</p>
+<p class="text-xs text-green-600 font-bold">+15%</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center gap-4 p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-white/5 transition-colors cursor-pointer">
+<div class="h-12 w-12 shrink-0 rounded-lg bg-gray-200 dark:bg-gray-700 overflow-hidden relative">
+<img alt="Truffle Pizza" class="size-full object-cover" data-alt="Close up of a gourmet pizza with truffle oil" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2UmDdFrEcscLJymXTjWx2ouIimrIbSL66nHs4gRmrzp8hTf7Iw8X3ACfIloNPbSyQO9hirftxnwRGTXZA4CF-oY8qwr1ka68VLLsS5unOxAbsCLgHUnvnnjzzUGoyEvrNu9t52w6bKJe6DdJYVZmUYP1eQJ15aHlN3oZ67Uu3rthHBCDm8HsmeMwOa32lBlRrPRjYsnUkgL7rTGisS7eAyF1iGVIVfE44baLh9bs64LQ9O-xq27PlDYbDhzw1aqQ8JixsD3nARY62"/>
+<div class="absolute top-0 left-0 bg-gray-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-br-md">#2</div>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-bold text-text-main dark:text-white truncate">Truffle Mushroom Pizza</p>
+<p class="text-xs text-text-sub dark:text-gray-400">Pizza Hut • 620 orders</p>
+</div>
+<div class="text-right">
+<p class="font-bold text-text-main dark:text-white">$3,200</p>
+<p class="text-xs text-green-600 font-bold">+8%</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center gap-4 p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-white/5 transition-colors cursor-pointer">
+<div class="h-12 w-12 shrink-0 rounded-lg bg-gray-200 dark:bg-gray-700 overflow-hidden relative">
+<img alt="Vegan Wrap" class="size-full object-cover" data-alt="Healthy vegan wrap with fresh vegetables" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiIxEn-wrip4yaLLqQ6Xpt518BjAPuL09jgBfLe1wD_E4rAZwN-5vl9L7IZ6yvry-ruHf_HA5ybGwfZ5mPb95patt2iNMGgC8LLD5ffKSb6Nb6GJAy61KdiMsYuNcVDBh81wSddAdJqJSUQ9op6y41vnp5ndfiHbXsnnlFESmHDZwY1wwAIfPDjvrffIsRITwVmNFbY9cplVz4ll8jMo-hAw_uNk9LkWROkJsLyw9jqtKxBEyEy8h4ja2GVTvrFRDUQfE7YZOLb4g3"/>
+<div class="absolute top-0 left-0 bg-gray-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-br-md">#3</div>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-bold text-text-main dark:text-white truncate">Green Goddess Wrap</p>
+<p class="text-xs text-text-sub dark:text-gray-400">Sweetgreen • 410 orders</p>
+</div>
+<div class="text-right">
+<p class="font-bold text-text-main dark:text-white">$2,100</p>
+<p class="text-xs text-text-sub font-bold">0%</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Transactions / Restaurant Table -->
+<div class="rounded-2xl bg-surface-light dark:bg-surface-dark shadow-sm border border-gray-100 dark:border-gray-800 p-6 overflow-hidden">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold">Restaurant Performance</h3>
+<button class="flex items-center gap-1 text-sm font-bold text-text-sub hover:text-primary transition-colors">
+                                Filter by
+                                <span class="material-symbols-outlined text-[18px]">filter_list</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-gray-100 dark:border-gray-800">
+<th class="pb-4 text-xs font-bold text-text-sub uppercase tracking-wider pl-4">Restaurant</th>
+<th class="pb-4 text-xs font-bold text-text-sub uppercase tracking-wider text-right">Orders</th>
+<th class="pb-4 text-xs font-bold text-text-sub uppercase tracking-wider text-right">Avg. Ticket</th>
+<th class="pb-4 text-xs font-bold text-text-sub uppercase tracking-wider text-right pr-4">Total Revenue</th>
+</tr>
+</thead>
+<tbody class="text-sm font-medium">
+<tr class="group hover:bg-gray-50 dark:hover:bg-white/5 transition-colors border-b border-gray-50 dark:border-gray-800/50">
+<td class="py-4 pl-4 flex items-center gap-3">
+<div class="size-8 rounded bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center text-orange-700 dark:text-orange-400 font-bold text-xs">BK</div>
+<span class="text-text-main dark:text-white font-bold">Burger King - Downtown</span>
+</td>
+<td class="py-4 text-right">1,245</td>
+<td class="py-4 text-right">$24.50</td>
+<td class="py-4 text-right font-bold pr-4 text-text-main dark:text-white">$30,502.50</td>
+</tr>
+<tr class="group hover:bg-gray-50 dark:hover:bg-white/5 transition-colors border-b border-gray-50 dark:border-gray-800/50">
+<td class="py-4 pl-4 flex items-center gap-3">
+<div class="size-8 rounded bg-red-100 dark:bg-red-900/30 flex items-center justify-center text-red-700 dark:text-red-400 font-bold text-xs">PH</div>
+<span class="text-text-main dark:text-white font-bold">Pizza Hut - Westside</span>
+</td>
+<td class="py-4 text-right">982</td>
+<td class="py-4 text-right">$32.10</td>
+<td class="py-4 text-right font-bold pr-4 text-text-main dark:text-white">$31,522.20</td>
+</tr>
+<tr class="group hover:bg-gray-50 dark:hover:bg-white/5 transition-colors border-b border-gray-50 dark:border-gray-800/50">
+<td class="py-4 pl-4 flex items-center gap-3">
+<div class="size-8 rounded bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-700 dark:text-green-400 font-bold text-xs">SG</div>
+<span class="text-text-main dark:text-white font-bold">Sweetgreen - Central</span>
+</td>
+<td class="py-4 text-right">854</td>
+<td class="py-4 text-right">$18.90</td>
+<td class="py-4 text-right font-bold pr-4 text-text-main dark:text-white">$16,140.60</td>
+</tr>
+<tr class="group hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+<td class="py-4 pl-4 flex items-center gap-3">
+<div class="size-8 rounded bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-700 dark:text-blue-400 font-bold text-xs">SB</div>
+<span class="text-text-main dark:text-white font-bold">Sushi Boat - Harbor</span>
+</td>
+<td class="py-4 text-right">620</td>
+<td class="py-4 text-right">$45.00</td>
+<td class="py-4 text-right font-bold pr-4 text-text-main dark:text-white">$27,900.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="h-6"></div> <!-- Spacer -->
+</div>
+</div>
+</main>
+</div>
+</body></html>

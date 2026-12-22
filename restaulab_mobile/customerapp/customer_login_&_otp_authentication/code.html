@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Elato - Login</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee8c2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#181411] dark:text-white antialiased selection:bg-primary selection:text-white">
+<div class="relative flex min-h-screen w-full flex-col overflow-hidden max-w-md mx-auto shadow-2xl bg-white dark:bg-background-dark">
+<div class="relative h-64 w-full shrink-0">
+<div class="absolute inset-0 bg-gradient-to-t from-white dark:from-background-dark to-transparent z-10 h-full w-full opacity-90"></div>
+<div class="w-full h-full bg-center bg-cover" data-alt="Close up of delicious gourmet burger and fries with warm lighting" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBUxFvPKCofy8NWjfvK5WKN_eYiUCVJeiO2Tmv2nMtFE-AT-qvUlbGjvEl4i0YZX9HLw78bvoqO6EWA2BljaKi1JblXMywkM_kfSpUlWl6JPSf779MwRarQ7nWappsTOTaPpNWYrBAOxLP22Kv_GIJzYttY-P6ePoqIst-TqDUmjSvOzxYWvWvYV3VQGnCR-jZqPNUEwqMXX4wSwtCq26MnDo2rIsa8DCd6hVRwxmJeA_ApeMj5S58DYC0a6-sLuaa7Z8jGVF4ArEhu");'>
+</div>
+<div class="absolute top-12 left-0 right-0 z-20 flex justify-center">
+<div class="flex items-center gap-2 bg-white/90 dark:bg-black/40 backdrop-blur-md px-4 py-2 rounded-full shadow-sm border border-white/20">
+<span class="material-symbols-outlined text-primary text-3xl">restaurant_menu</span>
+<span class="text-xl font-bold tracking-tight text-[#181411] dark:text-white">Elato</span>
+</div>
+</div>
+</div>
+<div class="flex-1 flex flex-col px-6 relative z-20 -mt-10">
+<div class="text-center mb-8">
+<h1 class="text-[#181411] dark:text-white tracking-tight text-3xl font-extrabold leading-tight mb-2">
+                    Cravings? <br/> Let's get you fed.
+                </h1>
+<p class="text-gray-500 dark:text-gray-400 text-base font-medium leading-normal">
+                    Login or sign up to find food near you.
+                </p>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex gap-3">
+<div class="relative min-w-[100px] w-1/3">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none z-10">
+<span class="text-xl">🇮🇳</span>
+</div>
+<select class="form-select w-full h-14 pl-10 pr-8 bg-gray-50 dark:bg-[#2c2219] border border-gray-200 dark:border-[#4a3b30] rounded-xl text-base font-medium text-[#181411] dark:text-white focus:border-primary focus:ring-primary appearance-none cursor-pointer">
+<option selected="" value="+91">+91</option>
+<option value="+1">+1</option>
+<option value="+44">+44</option>
+</select>
+<div class="absolute inset-y-0 right-0 pr-2 flex items-center pointer-events-none text-gray-400">
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+<div class="relative w-full">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500">smartphone</span>
+</div>
+<input class="form-input w-full h-14 pl-11 pr-4 bg-gray-50 dark:bg-[#2c2219] border border-gray-200 dark:border-[#4a3b30] rounded-xl text-base font-medium text-[#181411] dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:border-primary focus:ring-primary" placeholder="Mobile Number" type="tel"/>
+</div>
+</div>
+<button class="w-full h-14 bg-primary hover:bg-orange-600 transition-colors rounded-xl flex items-center justify-center gap-2 text-[#181411] font-bold text-lg shadow-lg shadow-primary/20 mt-2 group">
+<span>Get OTP</span>
+<span class="material-symbols-outlined text-xl group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<div class="flex-1"></div>
+<div class="py-6 flex flex-col items-center gap-4">
+<button class="text-sm font-bold text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">
+                    Skip and continue as Guest
+                </button>
+<p class="text-xs text-center text-gray-400 dark:text-gray-600 max-w-xs leading-relaxed">
+                    By continuing, you agree to our <a class="underline hover:text-primary" href="#">Terms of Service</a> and <a class="underline hover:text-primary" href="#">Privacy Policy</a>.
+                </p>
+</div>
+</div>
+</div>
+
+</body></html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quality Control &amp; Feedback</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee8c2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2C241B",
+                        "text-main-light": "#181411",
+                        "text-main-dark": "#f4f2f0",
+                        "text-sec-light": "#897561",
+                        "text-sec-dark": "#b0a090",
+                        "border-light": "#e6e0db",
+                        "border-dark": "#42382F",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased transition-colors duration-200">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden pb-6">
+<!-- Header -->
+<header class="sticky top-0 z-20 bg-surface-light/95 dark:bg-surface-dark/95 backdrop-blur-md border-b border-border-light dark:border-border-dark px-4 py-3 flex items-center justify-between transition-colors duration-200">
+<h1 class="text-text-main-light dark:text-text-main-dark text-xl font-bold leading-tight tracking-tight">Quality Control</h1>
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-background-light dark:bg-background-dark hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-text-main-light dark:text-text-main-dark" style="font-size: 24px;">filter_list</span>
+</button>
+</header>
+<!-- Search Bar -->
+<div class="px-4 py-4 sticky top-[65px] z-10 bg-background-light dark:bg-background-dark transition-colors duration-200">
+<div class="flex w-full items-center rounded-xl bg-white dark:bg-surface-dark shadow-sm border border-border-light dark:border-border-dark h-12 overflow-hidden transition-colors duration-200">
+<div class="flex items-center justify-center pl-4 pr-2">
+<span class="material-symbols-outlined text-text-sec-light dark:text-text-sec-dark" style="font-size: 24px;">search</span>
+</div>
+<input class="flex-1 bg-transparent border-none text-text-main-light dark:text-text-main-dark placeholder:text-text-sec-light dark:placeholder:text-text-sec-dark text-base font-normal focus:ring-0 px-2" placeholder="Search keywords, restaurants..."/>
+</div>
+</div>
+<!-- Stats Overview -->
+<div class="flex flex-wrap gap-4 px-4 mb-6">
+<div class="flex min-w-[150px] flex-1 flex-col gap-2 rounded-2xl p-5 bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark shadow-sm transition-colors duration-200">
+<div class="flex items-center justify-between">
+<p class="text-text-sec-light dark:text-text-sec-dark text-sm font-medium">Avg Rating</p>
+<span class="material-symbols-outlined text-primary" style="font-size: 20px; font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-text-main-light dark:text-text-main-dark text-3xl font-bold leading-tight">4.5<span class="text-lg text-text-sec-light dark:text-text-sec-dark font-normal">/5</span></p>
+</div>
+<div class="flex min-w-[150px] flex-1 flex-col gap-2 rounded-2xl p-5 bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark shadow-sm transition-colors duration-200">
+<div class="flex items-center justify-between">
+<p class="text-text-sec-light dark:text-text-sec-dark text-sm font-medium">Pending</p>
+<span class="material-symbols-outlined text-primary" style="font-size: 20px;">pending_actions</span>
+</div>
+<p class="text-text-main-light dark:text-text-main-dark text-3xl font-bold leading-tight">12</p>
+</div>
+</div>
+<!-- Leaderboard -->
+<div class="mb-8">
+<div class="flex items-center justify-between px-4 pb-3">
+<h2 class="text-text-main-light dark:text-text-main-dark text-xl font-bold leading-tight">Restaurant Leaderboard</h2>
+<button class="text-primary text-sm font-semibold">View All</button>
+</div>
+<div class="flex overflow-x-auto hide-scrollbar px-4 pb-4 gap-4 snap-x">
+<!-- Card 1 -->
+<div class="snap-start flex-none w-44 flex flex-col gap-3 group cursor-pointer">
+<div class="relative w-full aspect-square rounded-2xl overflow-hidden shadow-md">
+<div class="absolute top-2 left-2 z-10 bg-primary text-white text-xs font-bold px-2 py-1 rounded-full shadow-sm">#1</div>
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Juicy gourmet burger with cheese and lettuce" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDIAmR7jY6ZNT5JnlPwO5MfDKiEmALLtuLKX1GgFW1TfJpkXQ8PRMdPP-CBxa3uQq9F6ps9WFh1QkIJcCnr-swMU6VmZhiYTcT4x96uPPJkjyb1asgojs6kqpcfnCYoirukQYJmeh0zp8i4ijY57_mfRmBSq90hUtIbGztXX4OiRhruUkB-yVfzRQYjjktepY5vgQP42xppie3RnWovfdsCPq_qTuOykqbGBbswZHtOvXVnN2ceAi1p023z76rq2Zl6kJDj0-TQv37r");'>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-3 left-3 text-white font-bold text-lg flex items-center gap-1">
+                            4.9 <span class="material-symbols-outlined text-xs text-yellow-400" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<div>
+<p class="text-text-main-light dark:text-text-main-dark text-base font-bold leading-tight truncate">Burger Joint Downtown</p>
+<p class="text-text-sec-light dark:text-text-sec-dark text-xs font-normal mt-1">128 Reviews</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="snap-start flex-none w-44 flex flex-col gap-3 group cursor-pointer">
+<div class="relative w-full aspect-square rounded-2xl overflow-hidden shadow-md">
+<div class="absolute top-2 left-2 z-10 bg-gray-800/80 backdrop-blur-sm text-white text-xs font-bold px-2 py-1 rounded-full shadow-sm">#2</div>
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Plate of fresh pasta with tomato sauce and basil" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBPJgEOYXMrVIWR0VTxoThjhCM6cv2S6nVqm6sjsxcPuD9OLB_8CP8QYBRuc-v5UEidEj23muTIQbevxi_UTbLgjRdB7DCcHY3WEKL-8EUWa_TDIX0sdGnMLJTlVgbAVqtHaYw5ZZxsso1v5xxc9wXpHQZpOAYoPyM87LJA6-KEl9o7ncJs_HI19C5HIK-b8fP_Gw2w4VCVUDyz7_Db9zWaq4joF00s7duyy0NMRkp6vDMe_Z7NGm2GzKjrRgPgpggeExVrjKPMjWmT");'>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-3 left-3 text-white font-bold text-lg flex items-center gap-1">
+                            4.7 <span class="material-symbols-outlined text-xs text-yellow-400" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<div>
+<p class="text-text-main-light dark:text-text-main-dark text-base font-bold leading-tight truncate">Pasta Place</p>
+<p class="text-text-sec-light dark:text-text-sec-dark text-xs font-normal mt-1">94 Reviews</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="snap-start flex-none w-44 flex flex-col gap-3 group cursor-pointer">
+<div class="relative w-full aspect-square rounded-2xl overflow-hidden shadow-md">
+<div class="absolute top-2 left-2 z-10 bg-gray-800/80 backdrop-blur-sm text-white text-xs font-bold px-2 py-1 rounded-full shadow-sm">#3</div>
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Colorful gelato scoops in a cone" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC0JZjrboq9i8ftJk2c3Yz21KdfYmKKDZIuy15r_GU_KudxpvqG5ifeQHLt5hk1gESamXhxQ79gY-vTxTaPsetawf2KYPSFdIld3Zcgw3ce-rdT5Dz5zr0XfV2jUtwcOnbggKV-45vHl3uFCPHQ7bErm3jMzIbvxMimmY03SUkXeXOW2Ip0CusgJGNWefn9hwvXJZRO-iNgqyppm6gxbcYEAF8k1s7kj2NDZuIr0kFl7XXWP2Yy_CL8A5hoJ4QyVBqiMiS3dDUl5GGw");'>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-3 left-3 text-white font-bold text-lg flex items-center gap-1">
+                            4.2 <span class="material-symbols-outlined text-xs text-yellow-400" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<div>
+<p class="text-text-main-light dark:text-text-main-dark text-base font-bold leading-tight truncate">Elato Central</p>
+<p class="text-text-sec-light dark:text-text-sec-dark text-xs font-normal mt-1">56 Reviews</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Reviews Feed -->
+<div class="flex-1 flex flex-col px-4 gap-4">
+<h2 class="text-text-main-light dark:text-text-main-dark text-xl font-bold leading-tight mb-1">Recent Feedback</h2>
+<!-- Review Card 1 (Positive) -->
+<div class="flex flex-col rounded-2xl bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark p-5 shadow-sm transition-colors duration-200">
+<div class="flex items-start justify-between mb-3">
+<div class="flex gap-3">
+<div class="h-10 w-10 rounded-full bg-gray-200 bg-cover bg-center" data-alt="Portrait of a smiling woman" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDve-1cLi2vyTaTeGIL1flbPj5q_cs-Afb7eTNvRHrkpQY2V-LxFaKuHDa3ApEBP24Ik-3A1Mop_eCWYnFY9qpfdJi6p2bbJGe6pRgla0D6By4fIA0ESeLUXNM04sDEVC1TqJ3oIiay8m49rhKsoQMYXwcQrmPhPmDm1X2KJbUnbxp88-PXLEX_ZjAsBC8RHYdyPK_g-FtfFKBl00jOiQ-GTXO-RzPkpGE_bCvOWvOAC4ugcxuKP99lccd2tFN7JCOM2h-_vJTDBMxu");'></div>
+<div>
+<p class="text-text-main-light dark:text-text-main-dark text-sm font-bold">Sarah Jenkins</p>
+<p class="text-text-sec-light dark:text-text-sec-dark text-xs">2 hours ago</p>
+</div>
+</div>
+<div class="flex bg-orange-50 dark:bg-primary/20 rounded-lg px-2 py-1 items-center gap-1">
+<span class="text-xs font-bold text-primary dark:text-primary">Burger Joint</span>
+</div>
+</div>
+<div class="flex items-center gap-1 mb-2">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-text-main-light dark:text-text-main-dark text-sm leading-relaxed mb-4">
+                    Absolutely loved the truffle burger! The service was incredibly fast despite the lunch rush. Will definitely be ordering again for the office next week.
+                </p>
+<div class="flex items-center gap-3 mt-auto">
+<button class="flex-1 bg-primary hover:bg-orange-600 active:scale-95 text-white h-10 rounded-full text-sm font-bold flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined text-lg">check</span>
+                        Approve
+                    </button>
+<button class="h-10 w-10 rounded-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark flex items-center justify-center text-text-sec-light dark:text-text-sec-dark hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-xl">visibility_off</span>
+</button>
+<button class="h-10 w-10 rounded-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark flex items-center justify-center text-text-sec-light dark:text-text-sec-dark hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-xl">chat_bubble</span>
+</button>
+</div>
+</div>
+<!-- Review Card 2 (Negative/Critical) -->
+<div class="flex flex-col rounded-2xl bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark p-5 shadow-sm transition-colors duration-200">
+<div class="flex items-start justify-between mb-3">
+<div class="flex gap-3">
+<div class="h-10 w-10 rounded-full bg-gray-200 bg-cover bg-center" data-alt="Portrait of a man with glasses" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDJSmObzZ6wmnRLeCaIqIecpP99_aNsfKXgIYmrUfqyE2jfMPWBBza63NXF48XGw9pFG1hp7s-alGUFfEwp4xAmV8FpPsNFfNsZJHrtk2rK-E-naGOeLjV69MG99CtkJLtDZXb0n4WMEDYBG_ZjgXiNYij2jhws6z8to-94rwzZbHTrVz9jea5-hKG-2WbWOF7Ikl-P5fFd7_886awbU_wRnonlDg6mS-fElA6Sz4Mzj1XRGJBp40lZXzWuN_JL4S5xjFUHvstjbE2-");'></div>
+<div>
+<p class="text-text-main-light dark:text-text-main-dark text-sm font-bold">Michael Chen</p>
+<p class="text-text-sec-light dark:text-text-sec-dark text-xs">5 hours ago</p>
+</div>
+</div>
+<div class="flex bg-orange-50 dark:bg-primary/20 rounded-lg px-2 py-1 items-center gap-1">
+<span class="text-xs font-bold text-primary dark:text-primary">Pasta Place</span>
+</div>
+</div>
+<div class="flex items-center gap-1 mb-2">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-gray-300 dark:text-gray-600 text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-gray-300 dark:text-gray-600 text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-gray-300 dark:text-gray-600 text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-text-main-light dark:text-text-main-dark text-sm leading-relaxed mb-4">
+                    The food arrived cold and the portion size was smaller than usual. Disappointed with this order considering the price.
+                </p>
+<div class="flex items-center gap-3 mt-auto">
+<button class="flex-1 bg-surface-light dark:bg-surface-dark border-2 border-primary text-primary hover:bg-primary hover:text-white h-10 rounded-full text-sm font-bold flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined text-lg">reply</span>
+                        Respond
+                    </button>
+<button class="h-10 w-10 rounded-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark flex items-center justify-center text-text-sec-light dark:text-text-sec-dark hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-xl">check</span>
+</button>
+<button class="h-10 w-10 rounded-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark flex items-center justify-center text-text-sec-light dark:text-text-sec-dark hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-xl">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Review Card 3 (Neutral) -->
+<div class="flex flex-col rounded-2xl bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark p-5 shadow-sm transition-colors duration-200">
+<div class="flex items-start justify-between mb-3">
+<div class="flex gap-3">
+<div class="h-10 w-10 rounded-full bg-gray-200 bg-cover bg-center" data-alt="Portrait of a young person with curly hair" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA34rcNQGHZ1rgB89cIETTkK_4x1ZvjkrUs-jbnI_UwfQ_CmiX-9l1h0F09uDVVUrBUeXrXI6YobpE0iXNpek59eQPZFHbcozAv4PsNiTelFUIxjmeSaAHAU0UB8Q8SMBaN2GdLtPbskestIZXS2W9-GlKpwo74oPWh1s7FF6vogoIRU4Cv8ndOIc2lW6o1PF9xiPlzfs5cOZDAi3xwOFLR365Fb1141YdCEASh198YiDLWgtLQ2DzB3e-Gl1bMiEkUApEWaQIOPYbz");'></div>
+<div>
+<p class="text-text-main-light dark:text-text-main-dark text-sm font-bold">Alex Rivera</p>
+<p class="text-text-sec-light dark:text-text-sec-dark text-xs">Yesterday</p>
+</div>
+</div>
+<div class="flex bg-orange-50 dark:bg-primary/20 rounded-lg px-2 py-1 items-center gap-1">
+<span class="text-xs font-bold text-primary dark:text-primary">Elato Central</span>
+</div>
+</div>
+<div class="flex items-center gap-1 mb-2">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-gray-300 dark:text-gray-600 text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-text-main-light dark:text-text-main-dark text-sm leading-relaxed mb-4">
+                    Decent flavors but the delivery took longer than estimated. The packaging was excellent though, kept everything intact.
+                </p>
+<div class="flex items-center gap-3 mt-auto">
+<button class="flex-1 bg-primary hover:bg-orange-600 active:scale-95 text-white h-10 rounded-full text-sm font-bold flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined text-lg">check</span>
+                        Approve
+                    </button>
+<button class="h-10 w-10 rounded-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark flex items-center justify-center text-text-sec-light dark:text-text-sec-dark hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-xl">visibility_off</span>
+</button>
+<button class="h-10 w-10 rounded-full bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark flex items-center justify-center text-text-sec-light dark:text-text-sec-dark hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-xl">chat_bubble</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</body></html>

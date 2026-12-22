@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Item Customization - Elato</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#ee8c2b',
+            'primary-dark': '#d97a1f',
+            secondary: '#221910',
+            'bg-light': '#f8f7f6',
+            'surface-light': '#ffffff',
+            'text-primary': '#181411',
+            'text-secondary': '#897561',
+            'border-light': '#e6e0db',
+            success: '#22c55e',
+          },
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="font-display bg-black/50 min-h-screen flex items-end">
+  <!-- Modal -->
+  <div class="bg-surface-light w-full rounded-t-3xl max-h-[90vh] overflow-hidden">
+    <!-- Header with image -->
+    <div class="relative">
+      <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=800" alt="Paneer Tikka" class="w-full h-48 object-cover">
+      <button class="absolute top-4 right-4 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow">
+        <span class="material-symbols-outlined text-text-primary">close</span>
+      </button>
+      <!-- Veg badge -->
+      <div class="absolute bottom-4 left-4 bg-white px-2 py-1 rounded flex items-center gap-1">
+        <div class="w-4 h-4 border-2 border-success flex items-center justify-center">
+          <div class="w-2 h-2 bg-success rounded-full"></div>
+        </div>
+        <span class="text-xs font-medium text-success">VEG</span>
+      </div>
+    </div>
+    
+    <!-- Content -->
+    <div class="p-4 space-y-6 overflow-y-auto max-h-[calc(90vh-200px)]">
+      <!-- Title & Price -->
+      <div>
+        <div class="flex items-start justify-between">
+          <div>
+            <h2 class="text-xl font-bold">Paneer Tikka</h2>
+            <p class="text-text-secondary text-sm mt-1">Marinated cottage cheese grilled to perfection with aromatic spices</p>
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="text-yellow-500">★</span>
+            <span class="font-semibold">4.5</span>
+            <span class="text-text-secondary text-sm">(234)</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Serving Size -->
+      <div class="border-t border-border-light pt-4">
+        <h3 class="font-bold mb-3">Select Portion <span class="text-primary">*</span></h3>
+        <div class="space-y-2">
+          <label class="flex items-center justify-between p-3 border border-border-light rounded-xl cursor-pointer">
+            <div class="flex items-center gap-3">
+              <input type="radio" name="portion" checked class="w-5 h-5 text-primary accent-primary">
+              <div>
+                <span class="font-medium">Half</span>
+                <span class="text-text-secondary text-sm ml-2">4 pcs</span>
+              </div>
+            </div>
+            <span class="font-bold">₹149</span>
+          </label>
+          <label class="flex items-center justify-between p-3 border-2 border-primary bg-primary/5 rounded-xl cursor-pointer">
+            <div class="flex items-center gap-3">
+              <input type="radio" name="portion" class="w-5 h-5 text-primary accent-primary">
+              <div>
+                <span class="font-medium">Full</span>
+                <span class="text-text-secondary text-sm ml-2">8 pcs</span>
+              </div>
+            </div>
+            <span class="font-bold">₹249</span>
+          </label>
+        </div>
+      </div>
+      
+      <!-- Add-ons -->
+      <div class="border-t border-border-light pt-4">
+        <h3 class="font-bold mb-1">Add Extra</h3>
+        <p class="text-text-secondary text-sm mb-3">Select up to 3</p>
+        <div class="space-y-2">
+          <label class="flex items-center justify-between p-3 border border-border-light rounded-xl cursor-pointer">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" class="w-5 h-5 text-primary accent-primary rounded">
+              <span class="font-medium">Extra Cheese</span>
+            </div>
+            <span class="font-bold text-text-secondary">+₹30</span>
+          </label>
+          <label class="flex items-center justify-between p-3 border border-border-light rounded-xl cursor-pointer">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" class="w-5 h-5 text-primary accent-primary rounded">
+              <span class="font-medium">Mint Chutney</span>
+            </div>
+            <span class="font-bold text-text-secondary">+₹15</span>
+          </label>
+          <label class="flex items-center justify-between p-3 border border-border-light rounded-xl cursor-pointer">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" checked class="w-5 h-5 text-primary accent-primary rounded">
+              <span class="font-medium">Onion Rings</span>
+            </div>
+            <span class="font-bold text-text-secondary">+₹20</span>
+          </label>
+        </div>
+      </div>
+      
+      <!-- Spice Level -->
+      <div class="border-t border-border-light pt-4">
+        <h3 class="font-bold mb-3">Spice Level</h3>
+        <div class="flex gap-2">
+          <button class="px-4 py-2 border border-border-light rounded-full text-sm font-medium">🌶 Mild</button>
+          <button class="px-4 py-2 bg-primary/10 border-2 border-primary text-primary rounded-full text-sm font-medium">🌶🌶 Medium</button>
+          <button class="px-4 py-2 border border-border-light rounded-full text-sm font-medium">🌶🌶🌶 Hot</button>
+        </div>
+      </div>
+      
+      <!-- Special Instructions -->
+      <div class="border-t border-border-light pt-4">
+        <h3 class="font-bold mb-3">Special Instructions</h3>
+        <textarea 
+          placeholder="E.g., No onions, extra crispy, less oil..."
+          class="w-full p-3 border border-border-light rounded-xl text-sm resize-none h-20 focus:outline-none focus:border-primary"
+        ></textarea>
+      </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="border-t border-border-light p-4 bg-surface-light">
+      <div class="flex items-center gap-4">
+        <!-- Quantity -->
+        <div class="flex items-center border border-border-light rounded-xl">
+          <button class="w-10 h-10 flex items-center justify-center text-primary font-bold">−</button>
+          <span class="w-8 text-center font-bold">1</span>
+          <button class="w-10 h-10 flex items-center justify-center text-primary font-bold">+</button>
+        </div>
+        
+        <!-- Add to Cart -->
+        <button class="flex-1 bg-primary text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2">
+          <span>Add to Cart</span>
+          <span>•</span>
+          <span>₹269</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

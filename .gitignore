@@ -1,0 +1,9 @@
+/important/keys/*
+!/important/keys/.gitkeep
+!/important/keys/key.properties.example
+!/important/keys/README.md
+/important/releases/*
+!/important/releases/.gitkeep
+/important/cashfree_crden.csv
+/important/APIKey*.csv
+/.next/

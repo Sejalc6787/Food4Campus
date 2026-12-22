@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kitchen Insights &amp; Revenue Reports</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee8c2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                        "card-light": "#ffffff",
+                        "card-dark": "#2c241b",
+                        "text-main-light": "#181411",
+                        "text-main-dark": "#ffffff",
+                        "text-sec-light": "#897561",
+                        "text-sec-dark": "#a09080",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main-light dark:text-text-main-dark transition-colors duration-200">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden pb-20">
+<div class="sticky top-0 z-20 flex items-center bg-card-light dark:bg-card-dark p-4 pb-2 justify-between border-b border-gray-100 dark:border-gray-800 shadow-sm">
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-text-main-light dark:text-text-main-dark">arrow_back</span>
+</button>
+<h2 class="text-xl font-bold leading-tight tracking-tight">Daily Insights</h2>
+</div>
+<button class="flex items-center justify-center gap-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-text-main-light dark:text-text-main-dark px-3 py-1.5 rounded-full transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span class="text-xs font-bold">Export</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-3 px-4 pt-4">
+<div class="bg-card-light dark:bg-card-dark p-4 rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col gap-1">
+<div class="flex items-center gap-2 text-text-sec-light dark:text-text-sec-dark mb-1">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+<span class="text-xs font-bold uppercase tracking-wide">Orders</span>
+</div>
+<p class="text-2xl font-extrabold text-text-main-light dark:text-text-main-dark">142</p>
+<p class="text-xs text-green-600 font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                    +12% vs yest.
+                </p>
+</div>
+<div class="bg-card-light dark:bg-card-dark p-4 rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col gap-1">
+<div class="flex items-center gap-2 text-text-sec-light dark:text-text-sec-dark mb-1">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="text-xs font-bold uppercase tracking-wide">Revenue</span>
+</div>
+<p class="text-2xl font-extrabold text-text-main-light dark:text-text-main-dark">₹28.4k</p>
+<p class="text-xs text-green-600 font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                    +8% vs yest.
+                </p>
+</div>
+</div>
+<div class="px-4 pt-3">
+<div class="bg-card-light dark:bg-card-dark rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm p-4">
+<div class="flex justify-between items-center mb-3">
+<h3 class="text-base font-bold">Top Selling Items</h3>
+<span class="text-xs text-primary font-bold">View All</span>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 shrink-0 rounded-lg bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBn4N6LvI_mubEeXVgP63iPn2n5k6zNZYt1PjdCEPmnqE6DsBgZU1JcX4mBNfmQSdjFu5JEkfzqTSlai-iZfwvgdpb8cn6n7EGUm0nwQZ3IF3t8ItMkOrvTQS3GdtU-mGcKG0Aa8TJMuFjBiaUvH-hDjjZlQ-cds3R-xvNhs2qyNjY-uEe7fYYbLx6uwJYDRXdcB3Jp8AeYD4gno-X2ItCizsgX4c078gH97DJAlZb4iTUC5eXFFe-9FM1ueErr1mbTkx9YosztH0bH')"></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-main-light dark:text-text-main-dark line-clamp-1">Chicken Dum Biryani</span>
+<span class="text-xs text-text-sec-light dark:text-text-sec-dark">₹350 • Main Course</span>
+</div>
+</div>
+<span class="text-sm font-bold text-primary shrink-0">48 Sold</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 shrink-0 rounded-lg bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDbVhDA1kBOMdaGZ_aPnSqQXMpCCw8kHa1mQkjAJ7C8xcvB0JvNs1BWxu7qI-PIeyWvzfTqgQRf7zVI_vylHQbrBI5FcgGldscmG591XVVq0MdTsfXPOr-traoBehsXnNTSx1u4FHvjRJgBYUNjbDaAl_B69g7_2AttkuYin0QHb3yz_lpueTN0zuIsjG73tladX1p2N0qaAhIoRYajfO5ipdXIRrUisI2QwwK457HQ67nAVElfIsx3vyuYq1tiNIBG-d-qBf9GAfd6')"></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-main-light dark:text-text-main-dark line-clamp-1">Butter Naan</span>
+<span class="text-xs text-text-sec-light dark:text-text-sec-dark">₹45 • Breads</span>
+</div>
+</div>
+<span class="text-sm font-bold text-primary shrink-0">36 Sold</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 shrink-0 rounded-lg bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAf1Iw92qIAkQWMa0dPeGFVSg31YDXVdtDxynSHVj0oFMZA5h2tezYZaxPiflNGE78O0eixSSZ5t6I7WvC1vnvDZXog_EC6N-De3X5741D9RojcjMwsllDyA0vQLd_Cdz8FdsFWE7aRrNa6DaFyAonmEoH_u_fokbRx2TGsrsstez5KbVNCyq5rmuUpQ7Ap6RJCqMXQNs_kphu886VfSX1gvmqOHqyxrVO8N8O9g5YwlCBqg-nLGLYDEWCJReSPCuSbRbmW_oEDVZL0')"></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-main-light dark:text-text-main-dark line-clamp-1">Choco Lava Cake</span>
+<span class="text-xs text-text-sec-light dark:text-text-sec-dark">₹129 • Desserts</span>
+</div>
+</div>
+<span class="text-sm font-bold text-primary shrink-0">21 Sold</span>
+</div>
+</div>
+</div>
+</div>
+<div class="px-4 pt-3">
+<div class="bg-card-light dark:bg-card-dark rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm p-4">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-base font-bold">Hourly Activity</h3>
+<span class="text-xs font-medium text-text-sec-light dark:text-text-sec-dark bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">Today</span>
+</div>
+<div class="flex items-end justify-between h-32 gap-2 mt-2">
+<div class="flex flex-col items-center gap-1 w-full group">
+<div class="w-full bg-primary/20 dark:bg-primary/10 rounded-t-md relative h-24 overflow-hidden">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-md transition-all duration-500 h-[30%]"></div>
+</div>
+<span class="text-[10px] text-text-sec-light dark:text-text-sec-dark font-medium">10am</span>
+</div>
+<div class="flex flex-col items-center gap-1 w-full group">
+<div class="w-full bg-primary/20 dark:bg-primary/10 rounded-t-md relative h-24 overflow-hidden">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-md transition-all duration-500 h-[65%]"></div>
+</div>
+<span class="text-[10px] text-text-sec-light dark:text-text-sec-dark font-medium">12pm</span>
+</div>
+<div class="flex flex-col items-center gap-1 w-full group">
+<div class="w-full bg-primary/20 dark:bg-primary/10 rounded-t-md relative h-24 overflow-hidden">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-md transition-all duration-500 h-[100%]"></div>
+</div>
+<span class="text-[10px] text-text-sec-light dark:text-text-sec-dark font-medium">2pm</span>
+</div>
+<div class="flex flex-col items-center gap-1 w-full group">
+<div class="w-full bg-primary/20 dark:bg-primary/10 rounded-t-md relative h-24 overflow-hidden">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-md transition-all duration-500 h-[45%]"></div>
+</div>
+<span class="text-[10px] text-text-sec-light dark:text-text-sec-dark font-medium">4pm</span>
+</div>
+<div class="flex flex-col items-center gap-1 w-full group">
+<div class="w-full bg-primary/20 dark:bg-primary/10 rounded-t-md relative h-24 overflow-hidden">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-md transition-all duration-500 h-[80%]"></div>
+</div>
+<span class="text-[10px] text-text-sec-light dark:text-text-sec-dark font-medium">6pm</span>
+</div>
+<div class="flex flex-col items-center gap-1 w-full group">
+<div class="w-full bg-primary/20 dark:bg-primary/10 rounded-t-md relative h-24 overflow-hidden">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-md transition-all duration-500 h-[90%]"></div>
+</div>
+<span class="text-[10px] text-text-sec-light dark:text-text-sec-dark font-medium">8pm</span>
+</div>
+</div>
+</div>
+</div>
+<div class="px-4 pt-3 pb-6">
+<div class="bg-card-light dark:bg-card-dark rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden">
+<div class="p-4 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center">
+<h3 class="text-base font-bold">Revenue History</h3>
+<button class="text-primary text-sm font-semibold">View All</button>
+</div>
+<table class="w-full text-sm text-left">
+<thead class="text-xs text-text-sec-light dark:text-text-sec-dark uppercase bg-gray-50 dark:bg-gray-800/50">
+<tr>
+<th class="px-4 py-3 font-medium">Order ID</th>
+<th class="px-4 py-3 font-medium text-right">Itm</th>
+<th class="px-4 py-3 font-medium text-right">Amt</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+<tr>
+<td class="px-4 py-3 font-medium text-text-main-light dark:text-text-main-dark">#ORD-2849<br/><span class="text-[10px] text-text-sec-light dark:text-text-sec-dark font-normal">Just now</span></td>
+<td class="px-4 py-3 text-right">3</td>
+<td class="px-4 py-3 text-right font-bold text-text-main-light dark:text-text-main-dark">₹1,240</td>
+</tr>
+<tr>
+<td class="px-4 py-3 font-medium text-text-main-light dark:text-text-main-dark">#ORD-2848<br/><span class="text-[10px] text-text-sec-light dark:text-text-sec-dark font-normal">12m ago</span></td>
+<td class="px-4 py-3 text-right">1</td>
+<td class="px-4 py-3 text-right font-bold text-text-main-light dark:text-text-main-dark">₹350</td>
+</tr>
+<tr>
+<td class="px-4 py-3 font-medium text-text-main-light dark:text-text-main-dark">#ORD-2847<br/><span class="text-[10px] text-text-sec-light dark:text-text-sec-dark font-normal">24m ago</span></td>
+<td class="px-4 py-3 text-right">5</td>
+<td class="px-4 py-3 text-right font-bold text-text-main-light dark:text-text-main-dark">₹2,100</td>
+</tr>
+<tr>
+<td class="px-4 py-3 font-medium text-text-main-light dark:text-text-main-dark">#ORD-2846<br/><span class="text-[10px] text-text-sec-light dark:text-text-sec-dark font-normal">1h ago</span></td>
+<td class="px-4 py-3 text-right">2</td>
+<td class="px-4 py-3 text-right font-bold text-text-main-light dark:text-text-main-dark">₹550</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="h-10"></div>
+</div>
+<div class="fixed bottom-0 z-30 w-full bg-white dark:bg-card-dark border-t border-gray-100 dark:border-gray-800 pb-safe">
+<div class="flex justify-around items-center h-16">
+<button class="flex flex-col items-center justify-center gap-1 w-full h-full text-text-sec-light dark:text-text-sec-dark hover:text-primary transition-colors group">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">receipt_long</span>
+<span class="text-[10px] font-medium group-hover:text-primary transition-colors">Orders</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 w-full h-full text-text-sec-light dark:text-text-sec-dark hover:text-primary transition-colors group">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">restaurant_menu</span>
+<span class="text-[10px] font-medium group-hover:text-primary transition-colors">Menu</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 w-full h-full text-primary">
+<span class="material-symbols-outlined text-2xl filled">bar_chart</span>
+<span class="text-[10px] font-bold">Reports</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 w-full h-full text-text-sec-light dark:text-text-sec-dark hover:text-primary transition-colors group">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">person</span>
+<span class="text-[10px] font-medium group-hover:text-primary transition-colors">Profile</span>
+</button>
+</div>
+</div>
+
+</body></html>

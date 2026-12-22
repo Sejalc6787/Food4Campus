@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delivery History - Elato</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#ee8c2b',
+            'primary-dark': '#d97a1f',
+            secondary: '#221910',
+            'bg-light': '#f8f7f6',
+            'surface-light': '#ffffff',
+            'text-primary': '#181411',
+            'text-secondary': '#897561',
+            'border-light': '#e6e0db',
+            success: '#22c55e',
+            danger: '#ef4444',
+            warning: '#f59e0b',
+          },
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .phone-frame {
+      width: 375px;
+      height: 812px;
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+</head>
+<body class="font-display bg-gray-100 min-h-screen flex items-center justify-center p-8">
+  <div class="phone-frame bg-bg-light flex flex-col">
+    <!-- Status Bar -->
+    <div class="flex items-center justify-between px-6 py-2 bg-surface-light">
+      <span class="text-sm font-medium">9:41</span>
+      <div class="flex items-center gap-1">
+        <span class="material-symbols-outlined text-lg">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-lg">wifi</span>
+        <span class="material-symbols-outlined text-lg">battery_full</span>
+      </div>
+    </div>
+    
+    <!-- Header -->
+    <div class="bg-surface-light px-6 py-4 border-b border-border-light">
+      <div class="flex items-center gap-4">
+        <button>
+          <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+        <h1 class="font-bold text-lg">Delivery History</h1>
+      </div>
+    </div>
+    
+    <!-- Filters -->
+    <div class="bg-surface-light px-6 py-3 border-b border-border-light">
+      <div class="flex gap-2 overflow-x-auto">
+        <button class="px-4 py-2 bg-primary text-white rounded-full text-sm font-medium whitespace-nowrap">All</button>
+        <button class="px-4 py-2 bg-bg-light text-text-secondary rounded-full text-sm font-medium whitespace-nowrap">Today</button>
+        <button class="px-4 py-2 bg-bg-light text-text-secondary rounded-full text-sm font-medium whitespace-nowrap">This Week</button>
+        <button class="px-4 py-2 bg-bg-light text-text-secondary rounded-full text-sm font-medium whitespace-nowrap">This Month</button>
+      </div>
+    </div>
+    
+    <!-- Content -->
+    <div class="flex-1 overflow-y-auto px-4 py-4">
+      <!-- Today Section -->
+      <div class="mb-6">
+        <h3 class="font-bold text-text-secondary text-sm mb-3">Today</h3>
+        
+        <div class="space-y-3">
+          <!-- Completed Delivery -->
+          <div class="bg-surface-light rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-success/10 rounded-full flex items-center justify-center">
+                  <span class="material-symbols-outlined text-success">check_circle</span>
+                </div>
+                <div>
+                  <p class="font-bold">#ELT-1234</p>
+                  <p class="text-text-secondary text-sm">2:30 PM</p>
+                </div>
+              </div>
+              <span class="text-success font-bold">₹85</span>
+            </div>
+            
+            <div class="text-sm space-y-1">
+              <div class="flex items-center gap-2 text-text-secondary">
+                <span class="material-symbols-outlined text-lg">restaurant</span>
+                <span>Elato Main → Rajiv Chowk</span>
+              </div>
+              <div class="flex items-center gap-2 text-text-secondary">
+                <span class="material-symbols-outlined text-lg">route</span>
+                <span>4.3 km • 28 min</span>
+              </div>
+            </div>
+            
+            <div class="mt-3 pt-3 border-t border-border-light flex items-center justify-between">
+              <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-warning text-lg">star</span>
+                <span class="font-medium">5.0</span>
+                <span class="text-text-secondary text-sm">rating</span>
+              </div>
+              <span class="text-success text-sm font-medium">Delivered</span>
+            </div>
+          </div>
+          
+          <!-- Another Completed -->
+          <div class="bg-surface-light rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-success/10 rounded-full flex items-center justify-center">
+                  <span class="material-symbols-outlined text-success">check_circle</span>
+                </div>
+                <div>
+                  <p class="font-bold">#ELT-1233</p>
+                  <p class="text-text-secondary text-sm">1:15 PM</p>
+                </div>
+              </div>
+              <span class="text-success font-bold">₹75</span>
+            </div>
+            
+            <div class="text-sm space-y-1">
+              <div class="flex items-center gap-2 text-text-secondary">
+                <span class="material-symbols-outlined text-lg">restaurant</span>
+                <span>Elato South → Hauz Khas</span>
+              </div>
+              <div class="flex items-center gap-2 text-text-secondary">
+                <span class="material-symbols-outlined text-lg">route</span>
+                <span>3.1 km • 22 min</span>
+              </div>
+            </div>
+            
+            <div class="mt-3 pt-3 border-t border-border-light flex items-center justify-between">
+              <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-warning text-lg">star</span>
+                <span class="font-medium">4.5</span>
+                <span class="text-text-secondary text-sm">rating</span>
+              </div>
+              <span class="text-success text-sm font-medium">Delivered</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Yesterday Section -->
+      <div class="mb-6">
+        <h3 class="font-bold text-text-secondary text-sm mb-3">Yesterday</h3>
+        
+        <div class="space-y-3">
+          <div class="bg-surface-light rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-success/10 rounded-full flex items-center justify-center">
+                  <span class="material-symbols-outlined text-success">check_circle</span>
+                </div>
+                <div>
+                  <p class="font-bold">#ELT-1220</p>
+                  <p class="text-text-secondary text-sm">8:45 PM</p>
+                </div>
+              </div>
+              <span class="text-success font-bold">₹90</span>
+            </div>
+            
+            <div class="text-sm space-y-1">
+              <div class="flex items-center gap-2 text-text-secondary">
+                <span class="material-symbols-outlined text-lg">restaurant</span>
+                <span>Elato Express → Lajpat Nagar</span>
+              </div>
+              <div class="flex items-center gap-2 text-text-secondary">
+                <span class="material-symbols-outlined text-lg">route</span>
+                <span>5.2 km • 35 min</span>
+              </div>
+            </div>
+            
+            <div class="mt-3 pt-3 border-t border-border-light flex items-center justify-between">
+              <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-warning text-lg">star</span>
+                <span class="font-medium">5.0</span>
+                <span class="text-text-secondary text-sm">rating</span>
+              </div>
+              <span class="text-success text-sm font-medium">Delivered</span>
+            </div>
+          </div>
+          
+          <!-- Cancelled Order -->
+          <div class="bg-surface-light rounded-2xl p-4 opacity-70">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-danger/10 rounded-full flex items-center justify-center">
+                  <span class="material-symbols-outlined text-danger">cancel</span>
+                </div>
+                <div>
+                  <p class="font-bold">#ELT-1218</p>
+                  <p class="text-text-secondary text-sm">6:30 PM</p>
+                </div>
+              </div>
+              <span class="text-text-secondary font-bold">₹0</span>
+            </div>
+            
+            <div class="text-sm space-y-1">
+              <div class="flex items-center gap-2 text-text-secondary">
+                <span class="material-symbols-outlined text-lg">restaurant</span>
+                <span>Elato Main → Karol Bagh</span>
+              </div>
+            </div>
+            
+            <div class="mt-3 pt-3 border-t border-border-light flex items-center justify-between">
+              <span class="text-danger text-sm">Customer cancelled</span>
+              <span class="text-danger text-sm font-medium">Cancelled</span>
+            </div>
+          </div>
+          
+          <div class="bg-surface-light rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-success/10 rounded-full flex items-center justify-center">
+                  <span class="material-symbols-outlined text-success">check_circle</span>
+                </div>
+                <div>
+                  <p class="font-bold">#ELT-1215</p>
+                  <p class="text-text-secondary text-sm">1:00 PM</p>
+                </div>
+              </div>
+              <span class="text-success font-bold">₹65</span>
+            </div>
+            
+            <div class="text-sm space-y-1">
+              <div class="flex items-center gap-2 text-text-secondary">
+                <span class="material-symbols-outlined text-lg">restaurant</span>
+                <span>Elato South → Nehru Place</span>
+              </div>
+              <div class="flex items-center gap-2 text-text-secondary">
+                <span class="material-symbols-outlined text-lg">route</span>
+                <span>2.8 km • 18 min</span>
+              </div>
+            </div>
+            
+            <div class="mt-3 pt-3 border-t border-border-light flex items-center justify-between">
+              <div class="flex items-center gap-1">
+                <span class="material-symbols-outlined text-warning text-lg">star</span>
+                <span class="font-medium">4.0</span>
+                <span class="text-text-secondary text-sm">rating</span>
+              </div>
+              <span class="text-success text-sm font-medium">Delivered</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Bottom Navigation -->
+    <div class="bg-surface-light border-t border-border-light px-6 py-3">
+      <div class="flex items-center justify-around">
+        <button class="flex flex-col items-center">
+          <span class="material-symbols-outlined text-text-secondary">home</span>
+          <span class="text-xs text-text-secondary mt-1">Home</span>
+        </button>
+        <button class="flex flex-col items-center">
+          <span class="material-symbols-outlined text-primary">delivery_dining</span>
+          <span class="text-xs text-primary font-medium mt-1">History</span>
+        </button>
+        <button class="flex flex-col items-center">
+          <span class="material-symbols-outlined text-text-secondary">payments</span>
+          <span class="text-xs text-text-secondary mt-1">Earnings</span>
+        </button>
+        <button class="flex flex-col items-center">
+          <span class="material-symbols-outlined text-text-secondary">person</span>
+          <span class="text-xs text-text-secondary mt-1">Profile</span>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Home Indicator -->
+    <div class="flex justify-center pb-2 bg-surface-light">
+      <div class="w-32 h-1 bg-secondary rounded-full"></div>
+    </div>
+  </div>
+</body>
+</html>

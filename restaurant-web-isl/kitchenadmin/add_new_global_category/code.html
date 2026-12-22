@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add New Global Category - Elato Admin</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee8c2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2a2018",
+                        "text-main": "#181411",
+                        "text-sub": "#897561",
+                        "border-light": "#e6e0db",
+                        "border-dark": "#3e2d23",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased min-h-screen flex flex-col">
+<!-- Header -->
+<header class="sticky top-0 z-50 flex items-center bg-surface-light dark:bg-surface-dark px-4 py-3 justify-between border-b border-border-light dark:border-border-dark shadow-sm">
+<button aria-label="Go back" class="text-text-main dark:text-white flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-background-light dark:hover:bg-background-dark transition-colors">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</button>
+<h2 class="text-text-main dark:text-white text-lg font-bold leading-tight flex-1 text-center pr-10">Add Category</h2>
+</header>
+<!-- Main Form Content -->
+<main class="flex-1 w-full max-w-md mx-auto flex flex-col px-4 pt-6 pb-24">
+<!-- Image Upload Section -->
+<div class="mb-8">
+<div class="flex flex-col items-center gap-5 rounded-xl border-2 border-dashed border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark px-6 py-10 transition-colors hover:border-primary/50 dark:hover:border-primary/50 group cursor-pointer">
+<div class="flex flex-col items-center gap-2">
+<div class="size-14 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-3xl">add_photo_alternate</span>
+</div>
+<p class="text-text-main dark:text-white text-lg font-bold leading-tight mt-2">Upload Category Icon</p>
+<p class="text-text-sub dark:text-gray-400 text-sm font-normal leading-normal text-center">Supports PNG, JPG (Max 2MB)</p>
+</div>
+<button class="flex min-w-[120px] items-center justify-center overflow-hidden rounded-xl h-10 px-6 bg-background-light dark:bg-background-dark text-text-main dark:text-white text-sm font-bold leading-normal tracking-[0.015em] border border-border-light dark:border-border-dark hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+<span class="truncate">Tap to upload</span>
+</button>
+</div>
+</div>
+<!-- Form Fields -->
+<div class="flex flex-col gap-6">
+<!-- Category Name Input -->
+<div class="flex flex-col gap-2">
+<label class="text-text-main dark:text-white text-base font-medium leading-normal pl-1" for="category-name">Category Name</label>
+<input class="form-input flex w-full min-w-0 resize-none overflow-hidden rounded-xl text-text-main dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/20 focus:border-primary border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark h-14 placeholder:text-text-sub dark:placeholder:text-gray-500 p-4 text-base font-normal leading-normal transition-all shadow-sm" id="category-name" placeholder="e.g., North Indian" type="text" value=""/>
+</div>
+<!-- Description Textarea -->
+<div class="flex flex-col gap-2">
+<label class="text-text-main dark:text-white text-base font-medium leading-normal pl-1" for="category-desc">Short Description</label>
+<textarea class="form-input flex w-full min-w-0 resize-none overflow-hidden rounded-xl text-text-main dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/20 focus:border-primary border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark min-h-36 placeholder:text-text-sub dark:placeholder:text-gray-500 p-4 text-base font-normal leading-normal transition-all shadow-sm" id="category-desc" placeholder="Tacos, burritos, and more..."></textarea>
+</div>
+<!-- Publish Toggle -->
+<div class="flex items-center justify-between bg-surface-light dark:bg-surface-dark p-4 rounded-xl border border-border-light dark:border-border-dark shadow-sm mt-2">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-10 rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">rocket_launch</span>
+</div>
+<span class="text-text-main dark:text-white text-base font-medium leading-normal">Publish Immediately</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-12 h-7 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary/20 dark:peer-focus:ring-primary/10 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[4px] after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</main>
+<!-- Sticky Footer Actions -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-sm border-t border-border-light dark:border-border-dark z-40">
+<div class="max-w-md mx-auto flex flex-col gap-3">
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-5 bg-primary hover:bg-primary/90 text-white text-base font-bold leading-normal tracking-[0.015em] transition-colors shadow-lg shadow-primary/20">
+<span class="truncate">Save Category</span>
+</button>
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-5 bg-transparent hover:bg-black/5 dark:hover:bg-white/5 text-text-sub dark:text-gray-400 text-base font-bold leading-normal tracking-[0.015em] transition-colors">
+<span class="truncate">Cancel</span>
+</button>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,4 @@
+ALTER TABLE "users" ADD COLUMN IF NOT EXISTS "isGoldMember" BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE "users" ADD COLUMN IF NOT EXISTS "goldMembershipSource" TEXT;
+ALTER TABLE "users" ADD COLUMN IF NOT EXISTS "goldMembershipActivatedAt" TIMESTAMP(3);
+ALTER TABLE "users" ADD COLUMN IF NOT EXISTS "goldMembershipExpiresAt" TIMESTAMP(3);

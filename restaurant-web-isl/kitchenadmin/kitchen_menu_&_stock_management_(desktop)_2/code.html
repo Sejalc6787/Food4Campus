@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Restaurant Operations Settings</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee8c2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                        "card-light": "#ffffff",
+                        "card-dark": "#2c241b",
+                        "text-main-light": "#181411",
+                        "text-main-dark": "#ffffff",
+                        "text-sec-light": "#897561",
+                        "text-sec-dark": "#a09080",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }input[type=range] {
+            -webkit-appearance: none; 
+            background: transparent; 
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main-light dark:text-text-main-dark transition-colors duration-200">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden pb-24">
+<div class="sticky top-0 z-20 flex items-center bg-card-light dark:bg-card-dark p-4 pb-2 justify-between border-b border-gray-100 dark:border-gray-800 shadow-sm">
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-text-main-light dark:text-text-main-dark">arrow_back</span>
+</button>
+<h2 class="text-xl font-bold leading-tight tracking-tight">Operations Settings</h2>
+</div>
+<button class="flex items-center justify-center text-primary font-bold text-sm bg-primary/10 hover:bg-primary/20 px-4 py-2 rounded-lg transition-colors">
+            Save
+        </button>
+</div>
+<div class="flex flex-col gap-6 px-4 py-6">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">storefront</span>
+<h3 class="text-lg font-bold">Location Details</h3>
+</div>
+<div class="bg-card-light dark:bg-card-dark rounded-2xl p-4 shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col gap-4">
+<label class="flex flex-col gap-1.5">
+<span class="text-sm font-semibold text-text-sec-light dark:text-text-sec-dark">Restaurant Address</span>
+<textarea class="w-full rounded-xl border-gray-200 bg-background-light p-3 text-sm focus:border-primary focus:ring-primary dark:bg-gray-800 dark:border-gray-700 dark:text-white resize-none" placeholder="Enter full address" rows="3">123 Culinary Avenue, Food District, Metropolis 400001</textarea>
+</label>
+<div class="grid grid-cols-2 gap-3">
+<label class="flex flex-col gap-1.5">
+<span class="text-sm font-semibold text-text-sec-light dark:text-text-sec-dark">Latitude</span>
+<div class="relative">
+<input class="h-11 w-full rounded-xl border-gray-200 bg-background-light pl-3 pr-8 text-sm focus:border-primary focus:ring-primary dark:bg-gray-800 dark:border-gray-700 dark:text-white" type="text" value="19.0760"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-text-sec-light">°N</span>
+</div>
+</label>
+<label class="flex flex-col gap-1.5">
+<span class="text-sm font-semibold text-text-sec-light dark:text-text-sec-dark">Longitude</span>
+<div class="relative">
+<input class="h-11 w-full rounded-xl border-gray-200 bg-background-light pl-3 pr-8 text-sm focus:border-primary focus:ring-primary dark:bg-gray-800 dark:border-gray-700 dark:text-white" type="text" value="72.8777"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-text-sec-light">°E</span>
+</div>
+</label>
+</div>
+<button class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-primary/30 text-primary text-sm font-bold hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">my_location</span>
+                    Use Current Location
+                </button>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">radar</span>
+<h3 class="text-lg font-bold">Service Radius</h3>
+</div>
+<div class="bg-primary/10 text-primary px-3 py-1 rounded-lg text-sm font-bold">
+<span id="radius-val">5.0</span> km
+                </div>
+</div>
+<div class="bg-card-light dark:bg-card-dark rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-800">
+<label class="flex flex-col gap-4">
+<input class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-700 accent-primary" max="15" min="1" step="0.5" type="range" value="5"/>
+<div class="flex justify-between text-xs font-medium text-text-sec-light dark:text-text-sec-dark">
+<span>1 km</span>
+<span>7.5 km</span>
+<span>15 km</span>
+</div>
+</label>
+<p class="mt-4 text-xs text-text-sec-light dark:text-text-sec-dark leading-relaxed">
+                    Orders will only be accepted from customers within this radius from your restaurant location.
+                </p>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<h3 class="text-lg font-bold">Operating Hours</h3>
+</div>
+<div class="bg-card-light dark:bg-card-dark rounded-2xl p-4 shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col gap-1">
+<div class="flex items-center justify-between pb-2 border-b border-gray-100 dark:border-gray-800 mb-2">
+<span class="text-xs font-bold text-text-sec-light uppercase tracking-wider">Day</span>
+<span class="text-xs font-bold text-text-sec-light uppercase tracking-wider pr-12">Times</span>
+<span class="text-xs font-bold text-text-sec-light uppercase tracking-wider">Status</span>
+</div>
+<div class="flex items-center justify-between py-2">
+<div class="w-16 font-semibold text-sm">Mon</div>
+<div class="flex items-center gap-2 flex-1 justify-start">
+<input class="rounded-lg border-gray-200 bg-background-light px-2 py-1.5 text-xs font-medium focus:border-primary focus:ring-primary dark:bg-gray-800 dark:border-gray-700 dark:text-white w-20" type="time" value="09:00"/>
+<span class="text-text-sec-light">-</span>
+<input class="rounded-lg border-gray-200 bg-background-light px-2 py-1.5 text-xs font-medium focus:border-primary focus:ring-primary dark:bg-gray-800 dark:border-gray-700 dark:text-white w-20" type="time" value="22:00"/>
+</div>
+<label class="relative flex h-[24px] w-[40px] shrink-0 cursor-pointer items-center rounded-full border-none bg-gray-200 dark:bg-gray-600 p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary transition-colors">
+<div class="h-full w-[20px] rounded-full bg-white shadow-sm"></div>
+<input checked="" class="invisible absolute" type="checkbox"/>
+</label>
+</div>
+<div class="flex items-center justify-between py-2">
+<div class="w-16 font-semibold text-sm">Tue</div>
+<div class="flex items-center gap-2 flex-1 justify-start">
+<input class="rounded-lg border-gray-200 bg-background-light px-2 py-1.5 text-xs font-medium focus:border-primary focus:ring-primary dark:bg-gray-800 dark:border-gray-700 dark:text-white w-20" type="time" value="09:00"/>
+<span class="text-text-sec-light">-</span>
+<input class="rounded-lg border-gray-200 bg-background-light px-2 py-1.5 text-xs font-medium focus:border-primary focus:ring-primary dark:bg-gray-800 dark:border-gray-700 dark:text-white w-20" type="time" value="22:00"/>
+</div>
+<label class="relative flex h-[24px] w-[40px] shrink-0 cursor-pointer items-center rounded-full border-none bg-gray-200 dark:bg-gray-600 p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary transition-colors">
+<div class="h-full w-[20px] rounded-full bg-white shadow-sm"></div>
+<input checked="" class="invisible absolute" type="checkbox"/>
+</label>
+</div>
+<div class="flex items-center justify-between py-2">
+<div class="w-16 font-semibold text-sm">Wed</div>
+<div class="flex items-center gap-2 flex-1 justify-start">
+<input class="rounded-lg border-gray-200 bg-background-light px-2 py-1.5 text-xs font-medium focus:border-primary focus:ring-primary dark:bg-gray-800 dark:border-gray-700 dark:text-white w-20" type="time" value="09:00"/>
+<span class="text-text-sec-light">-</span>
+<input class="rounded-lg border-gray-200 bg-background-light px-2 py-1.5 text-xs font-medium focus:border-primary focus:ring-primary dark:bg-gray-800 dark:border-gray-700 dark:text-white w-20" type="time" value="22:00"/>
+</div>
+<label class="relative flex h-[24px] w-[40px] shrink-0 cursor-pointer items-center rounded-full border-none bg-gray-200 dark:bg-gray-600 p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary transition-colors">
+<div class="h-full w-[20px] rounded-full bg-white shadow-sm"></div>
+<input checked="" class="invisible absolute" type="checkbox"/>
+</label>
+</div>
+<div class="flex items-center justify-between py-2">
+<div class="w-16 font-semibold text-sm">Thu</div>
+<div class="flex items-center gap-2 flex-1 justify-start">
+<input class="rounded-lg border-gray-200 bg-background-light px-2 py-1.5 text-xs font-medium focus:border-primary focus:ring-primary dark:bg-gray-800 dark:border-gray-700 dark:text-white w-20" type="time" value="09:00"/>
+<span class="text-text-sec-light">-</span>
+<input class="rounded-lg border-gray-200 bg-background-light px-2 py-1.5 text-xs font-medium focus:border-primary focus:ring-primary dark:bg-gray-800 dark:border-gray-700 dark:text-white w-20" type="time" value="23:00"/>
+</div>
+<label class="relative flex h-[24px] w-[40px] shrink-0 cursor-pointer items-center rounded-full border-none bg-gray-200 dark:bg-gray-600 p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary transition-colors">
+<div class="h-full w-[20px] rounded-full bg-white shadow-sm"></div>
+<input checked="" class="invisible absolute" type="checkbox"/>
+</label>
+</div>
+<div class="flex items-center justify-between py-2">
+<div class="w-16 font-semibold text-sm">Fri</div>
+<div class="flex items-center gap-2 flex-1 justify-start">
+<input class="rounded-lg border-gray-200 bg-background-light px-2 py-1.5 text-xs font-medium focus:border-primary focus:ring-primary dark:bg-gray-800 dark:border-gray-700 dark:text-white w-20" type="time" value="09:00"/>
+<span class="text-text-sec-light">-</span>
+<input class="rounded-lg border-gray-200 bg-background-light px-2 py-1.5 text-xs font-medium focus:border-primary focus:ring-primary dark:bg-gray-800 dark:border-gray-700 dark:text-white w-20" type="time" value="23:30"/>
+</div>
+<label class="relative flex h-[24px] w-[40px] shrink-0 cursor-pointer items-center rounded-full border-none bg-gray-200 dark:bg-gray-600 p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary transition-colors">
+<div class="h-full w-[20px] rounded-full bg-white shadow-sm"></div>
+<input checked="" class="invisible absolute" type="checkbox"/>
+</label>
+</div>
+<div class="flex items-center justify-between py-2">
+<div class="w-16 font-semibold text-sm text-primary">Sat</div>
+<div class="flex items-center gap-2 flex-1 justify-start">
+<input class="rounded-lg border-gray-200 bg-background-light px-2 py-1.5 text-xs font-medium focus:border-primary focus:ring-primary dark:bg-gray-800 dark:border-gray-700 dark:text-white w-20" type="time" value="10:00"/>
+<span class="text-text-sec-light">-</span>
+<input class="rounded-lg border-gray-200 bg-background-light px-2 py-1.5 text-xs font-medium focus:border-primary focus:ring-primary dark:bg-gray-800 dark:border-gray-700 dark:text-white w-20" type="time" value="23:59"/>
+</div>
+<label class="relative flex h-[24px] w-[40px] shrink-0 cursor-pointer items-center rounded-full border-none bg-gray-200 dark:bg-gray-600 p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary transition-colors">
+<div class="h-full w-[20px] rounded-full bg-white shadow-sm"></div>
+<input checked="" class="invisible absolute" type="checkbox"/>
+</label>
+</div>
+<div class="flex items-center justify-between py-2">
+<div class="w-16 font-semibold text-sm text-primary">Sun</div>
+<div class="flex items-center gap-2 flex-1 justify-start">
+<input class="rounded-lg border-gray-200 bg-background-light px-2 py-1.5 text-xs font-medium focus:border-primary focus:ring-primary dark:bg-gray-800 dark:border-gray-700 dark:text-white w-20" disabled="" type="time" value="10:00"/>
+<span class="text-text-sec-light">-</span>
+<input class="rounded-lg border-gray-200 bg-background-light px-2 py-1.5 text-xs font-medium focus:border-primary focus:ring-primary dark:bg-gray-800 dark:border-gray-700 dark:text-white w-20" disabled="" type="time" value="23:00"/>
+</div>
+<label class="relative flex h-[24px] w-[40px] shrink-0 cursor-pointer items-center rounded-full border-none bg-gray-200 dark:bg-gray-600 p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary transition-colors">
+<div class="h-full w-[20px] rounded-full bg-white shadow-sm"></div>
+<input class="invisible absolute" type="checkbox"/>
+</label>
+</div>
+</div>
+</div>
+</div>
+<div class="fixed bottom-0 z-30 w-full bg-white dark:bg-card-dark border-t border-gray-100 dark:border-gray-800 pb-safe">
+<div class="flex justify-around items-center h-16">
+<button class="flex flex-col items-center justify-center gap-1 w-full h-full text-text-sec-light dark:text-text-sec-dark hover:text-primary transition-colors group">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">receipt_long</span>
+<span class="text-[10px] font-medium group-hover:text-primary transition-colors">Orders</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 w-full h-full text-text-sec-light dark:text-text-sec-dark hover:text-primary transition-colors group">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">restaurant_menu</span>
+<span class="text-[10px] font-medium group-hover:text-primary transition-colors">Menu</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 w-full h-full text-primary">
+<span class="material-symbols-outlined text-2xl filled">person</span>
+<span class="text-[10px] font-bold">Profile</span>
+</button>
+</div>
+</div>
+</div>
+
+</body></html>

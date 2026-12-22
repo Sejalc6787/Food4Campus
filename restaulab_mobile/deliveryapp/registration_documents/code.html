@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partner Registration - Elato</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#ee8c2b',
+            'primary-dark': '#d97a1f',
+            secondary: '#221910',
+            'bg-light': '#f8f7f6',
+            'surface-light': '#ffffff',
+            'text-primary': '#181411',
+            'text-secondary': '#897561',
+            'border-light': '#e6e0db',
+            success: '#22c55e',
+            danger: '#ef4444',
+            info: '#2563eb',
+          },
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .phone-frame {
+      width: 375px;
+      height: 812px;
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+</head>
+<body class="font-display bg-gray-100 min-h-screen flex items-center justify-center p-8">
+  <div class="phone-frame bg-bg-light flex flex-col">
+    <!-- Status Bar -->
+    <div class="flex items-center justify-between px-6 py-2 bg-surface-light">
+      <span class="text-sm font-medium">9:41</span>
+      <div class="flex items-center gap-1">
+        <span class="material-symbols-outlined text-lg">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-lg">wifi</span>
+        <span class="material-symbols-outlined text-lg">battery_full</span>
+      </div>
+    </div>
+    
+    <!-- Header -->
+    <div class="bg-surface-light px-6 py-4 border-b border-border-light">
+      <div class="flex items-center gap-4">
+        <button>
+          <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+        <h1 class="font-bold text-lg">Partner Registration</h1>
+      </div>
+    </div>
+    
+    <!-- Progress -->
+    <div class="bg-surface-light px-6 py-4">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-sm text-text-secondary">Step 2 of 4</span>
+        <span class="text-sm font-medium">50%</span>
+      </div>
+      <div class="h-2 bg-bg-light rounded-full overflow-hidden">
+        <div class="h-full w-1/2 bg-primary rounded-full"></div>
+      </div>
+    </div>
+    
+    <!-- Content -->
+    <div class="flex-1 overflow-y-auto px-6 py-4">
+      <h2 class="text-xl font-bold mb-2">Upload Documents</h2>
+      <p class="text-text-secondary mb-6">Please upload clear photos of your documents</p>
+      
+      <!-- Document Cards -->
+      <div class="space-y-4">
+        <!-- Aadhaar Card - Completed -->
+        <div class="bg-surface-light rounded-2xl p-4 border-2 border-success">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 bg-success/10 rounded-xl flex items-center justify-center">
+                <span class="material-symbols-outlined text-success">badge</span>
+              </div>
+              <div>
+                <p class="font-bold">Aadhaar Card</p>
+                <p class="text-success text-sm flex items-center gap-1">
+                  <span class="material-symbols-outlined text-sm">check_circle</span>
+                  Uploaded
+                </p>
+              </div>
+            </div>
+            <button class="text-primary text-sm font-medium">Change</button>
+          </div>
+          <div class="flex gap-2">
+            <div class="flex-1 h-20 bg-bg-light rounded-xl flex items-center justify-center">
+              <span class="text-xs text-text-secondary">Front Side</span>
+            </div>
+            <div class="flex-1 h-20 bg-bg-light rounded-xl flex items-center justify-center">
+              <span class="text-xs text-text-secondary">Back Side</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Driving License - Pending -->
+        <div class="bg-surface-light rounded-2xl p-4 border border-border-light">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary">card_membership</span>
+              </div>
+              <div>
+                <p class="font-bold">Driving License</p>
+                <p class="text-text-secondary text-sm">Two-wheeler license required</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button class="flex-1 h-20 bg-bg-light rounded-xl flex flex-col items-center justify-center border-2 border-dashed border-border-light">
+              <span class="material-symbols-outlined text-primary mb-1">add_photo_alternate</span>
+              <span class="text-xs text-text-secondary">Front Side</span>
+            </button>
+            <button class="flex-1 h-20 bg-bg-light rounded-xl flex flex-col items-center justify-center border-2 border-dashed border-border-light">
+              <span class="material-symbols-outlined text-primary mb-1">add_photo_alternate</span>
+              <span class="text-xs text-text-secondary">Back Side</span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- PAN Card - Pending -->
+        <div class="bg-surface-light rounded-2xl p-4 border border-border-light">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 bg-info/10 rounded-xl flex items-center justify-center">
+                <span class="material-symbols-outlined text-info">credit_card</span>
+              </div>
+              <div>
+                <p class="font-bold">PAN Card</p>
+                <p class="text-text-secondary text-sm">Required for payouts</p>
+              </div>
+            </div>
+          </div>
+          <button class="w-full h-20 bg-bg-light rounded-xl flex flex-col items-center justify-center border-2 border-dashed border-border-light">
+            <span class="material-symbols-outlined text-primary mb-1">add_photo_alternate</span>
+            <span class="text-xs text-text-secondary">Upload PAN Card</span>
+          </button>
+        </div>
+        
+        <!-- Vehicle RC - Pending -->
+        <div class="bg-surface-light rounded-2xl p-4 border border-border-light">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 bg-warning/10 rounded-xl flex items-center justify-center">
+                <span class="material-symbols-outlined text-amber-600">two_wheeler</span>
+              </div>
+              <div>
+                <p class="font-bold">Vehicle RC</p>
+                <p class="text-text-secondary text-sm">Registration Certificate</p>
+              </div>
+            </div>
+          </div>
+          <button class="w-full h-20 bg-bg-light rounded-xl flex flex-col items-center justify-center border-2 border-dashed border-border-light">
+            <span class="material-symbols-outlined text-primary mb-1">add_photo_alternate</span>
+            <span class="text-xs text-text-secondary">Upload RC</span>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Guidelines -->
+      <div class="mt-6 p-4 bg-info/5 rounded-xl">
+        <h4 class="font-bold text-info flex items-center gap-2 mb-2">
+          <span class="material-symbols-outlined">info</span>
+          Photo Guidelines
+        </h4>
+        <ul class="text-sm text-text-secondary space-y-1">
+          <li>• Ensure all four corners are visible</li>
+          <li>• Photos should be clear and well-lit</li>
+          <li>• Document details must be readable</li>
+          <li>• File size max: 5MB per image</li>
+        </ul>
+      </div>
+    </div>
+    
+    <!-- Continue Button -->
+    <div class="bg-surface-light border-t border-border-light p-4">
+      <button class="w-full bg-primary text-white font-bold py-4 rounded-xl text-lg">
+        Continue
+      </button>
+    </div>
+    
+    <!-- Home Indicator -->
+    <div class="flex justify-center pb-2 bg-surface-light">
+      <div class="w-32 h-1 bg-secondary rounded-full"></div>
+    </div>
+  </div>
+</body>
+</html>

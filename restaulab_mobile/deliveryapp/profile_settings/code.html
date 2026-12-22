@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delivery Partner Profile - Elato</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#ee8c2b',
+            'primary-dark': '#d97a1f',
+            secondary: '#221910',
+            'bg-light': '#f8f7f6',
+            'surface-light': '#ffffff',
+            'text-primary': '#181411',
+            'text-secondary': '#897561',
+            'border-light': '#e6e0db',
+            success: '#22c55e',
+            danger: '#ef4444',
+            warning: '#f59e0b',
+          },
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .phone-frame {
+      width: 375px;
+      height: 812px;
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+</head>
+<body class="font-display bg-gray-100 min-h-screen flex items-center justify-center p-8">
+  <div class="phone-frame bg-bg-light flex flex-col">
+    <!-- Status Bar -->
+    <div class="flex items-center justify-between px-6 py-2 bg-surface-light">
+      <span class="text-sm font-medium">9:41</span>
+      <div class="flex items-center gap-1">
+        <span class="material-symbols-outlined text-lg">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-lg">wifi</span>
+        <span class="material-symbols-outlined text-lg">battery_full</span>
+      </div>
+    </div>
+    
+    <!-- Header -->
+    <div class="bg-surface-light px-6 py-4 border-b border-border-light">
+      <h1 class="text-xl font-bold">Profile</h1>
+    </div>
+    
+    <!-- Content -->
+    <div class="flex-1 overflow-y-auto">
+      <!-- Profile Header -->
+      <div class="bg-surface-light px-6 py-6">
+        <div class="flex items-center gap-4">
+          <div class="relative">
+            <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center">
+              <span class="text-3xl font-bold text-primary">AK</span>
+            </div>
+            <div class="absolute bottom-0 right-0 w-6 h-6 bg-success rounded-full flex items-center justify-center border-2 border-white">
+              <span class="material-symbols-outlined text-white text-sm">check</span>
+            </div>
+          </div>
+          <div class="flex-1">
+            <h2 class="text-xl font-bold">Amit Kumar</h2>
+            <p class="text-text-secondary">ID: EDP-2024001</p>
+            <div class="flex items-center gap-2 mt-1">
+              <span class="material-symbols-outlined text-warning text-lg">star</span>
+              <span class="font-bold">4.8</span>
+              <span class="text-text-secondary text-sm">(234 ratings)</span>
+            </div>
+          </div>
+          <button class="p-2">
+            <span class="material-symbols-outlined text-primary">edit</span>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Stats -->
+      <div class="mx-4 mt-4 grid grid-cols-3 gap-3">
+        <div class="bg-surface-light rounded-xl p-4 text-center">
+          <p class="text-2xl font-bold text-primary">856</p>
+          <p class="text-text-secondary text-xs">Total Deliveries</p>
+        </div>
+        <div class="bg-surface-light rounded-xl p-4 text-center">
+          <p class="text-2xl font-bold text-success">98%</p>
+          <p class="text-text-secondary text-xs">Acceptance</p>
+        </div>
+        <div class="bg-surface-light rounded-xl p-4 text-center">
+          <p class="text-2xl font-bold">3</p>
+          <p class="text-text-secondary text-xs">Months Active</p>
+        </div>
+      </div>
+      
+      <!-- Menu Items -->
+      <div class="mx-4 mt-6">
+        <div class="bg-surface-light rounded-2xl divide-y divide-border-light">
+          <!-- Documents -->
+          <button class="flex items-center justify-between w-full p-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary">description</span>
+              </div>
+              <div class="text-left">
+                <p class="font-medium">My Documents</p>
+                <p class="text-text-secondary text-sm">ID, License, RC</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-text-secondary">chevron_right</span>
+          </button>
+          
+          <!-- Bank Details -->
+          <button class="flex items-center justify-between w-full p-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-success/10 rounded-full flex items-center justify-center">
+                <span class="material-symbols-outlined text-success">account_balance</span>
+              </div>
+              <div class="text-left">
+                <p class="font-medium">Bank Details</p>
+                <p class="text-text-secondary text-sm">HDFC Bank ••••4521</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-text-secondary">chevron_right</span>
+          </button>
+          
+          <!-- Vehicle Details -->
+          <button class="flex items-center justify-between w-full p-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-info/10 rounded-full flex items-center justify-center">
+                <span class="material-symbols-outlined text-blue-600">two_wheeler</span>
+              </div>
+              <div class="text-left">
+                <p class="font-medium">Vehicle Details</p>
+                <p class="text-text-secondary text-sm">Honda Activa - DL5CAB1234</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-text-secondary">chevron_right</span>
+          </button>
+          
+          <!-- Delivery History -->
+          <button class="flex items-center justify-between w-full p-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-warning/10 rounded-full flex items-center justify-center">
+                <span class="material-symbols-outlined text-warning">history</span>
+              </div>
+              <div class="text-left">
+                <p class="font-medium">Delivery History</p>
+                <p class="text-text-secondary text-sm">View all past deliveries</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-text-secondary">chevron_right</span>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Support Section -->
+      <div class="mx-4 mt-6">
+        <h3 class="font-bold mb-3">Support</h3>
+        <div class="bg-surface-light rounded-2xl divide-y divide-border-light">
+          <button class="flex items-center justify-between w-full p-4">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-text-secondary">help</span>
+              <span>Help Center</span>
+            </div>
+            <span class="material-symbols-outlined text-text-secondary">chevron_right</span>
+          </button>
+          
+          <button class="flex items-center justify-between w-full p-4">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-text-secondary">headset_mic</span>
+              <span>Contact Support</span>
+            </div>
+            <span class="material-symbols-outlined text-text-secondary">chevron_right</span>
+          </button>
+          
+          <button class="flex items-center justify-between w-full p-4">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-text-secondary">gavel</span>
+              <span>Partner Terms</span>
+            </div>
+            <span class="material-symbols-outlined text-text-secondary">chevron_right</span>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Logout -->
+      <div class="mx-4 my-6">
+        <button class="w-full flex items-center justify-center gap-2 py-4 border-2 border-danger text-danger rounded-xl font-bold">
+          <span class="material-symbols-outlined">logout</span>
+          Logout
+        </button>
+      </div>
+    </div>
+    
+    <!-- Bottom Navigation -->
+    <div class="bg-surface-light border-t border-border-light px-6 py-3">
+      <div class="flex items-center justify-around">
+        <button class="flex flex-col items-center">
+          <span class="material-symbols-outlined text-text-secondary">home</span>
+          <span class="text-xs text-text-secondary mt-1">Home</span>
+        </button>
+        <button class="flex flex-col items-center">
+          <span class="material-symbols-outlined text-text-secondary">delivery_dining</span>
+          <span class="text-xs text-text-secondary mt-1">Active</span>
+        </button>
+        <button class="flex flex-col items-center">
+          <span class="material-symbols-outlined text-text-secondary">payments</span>
+          <span class="text-xs text-text-secondary mt-1">Earnings</span>
+        </button>
+        <button class="flex flex-col items-center">
+          <span class="material-symbols-outlined text-primary">person</span>
+          <span class="text-xs text-primary font-medium mt-1">Profile</span>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Home Indicator -->
+    <div class="flex justify-center pb-2 bg-surface-light">
+      <div class="w-32 h-1 bg-secondary rounded-full"></div>
+    </div>
+  </div>
+</body>
+</html>

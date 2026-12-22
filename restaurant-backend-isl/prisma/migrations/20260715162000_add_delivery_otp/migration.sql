@@ -1,0 +1,3 @@
+ALTER TABLE "orders"
+  ADD COLUMN IF NOT EXISTS "deliveryOtp" TEXT,
+  ADD COLUMN IF NOT EXISTS "deliveryOtpVerifiedAt" TIMESTAMP(3);

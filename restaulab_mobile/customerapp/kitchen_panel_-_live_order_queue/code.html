@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Elato Kitchen Panel</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee8c2b",
+                        "primary-dark": "#d67a1f",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2c241b",
+                        "border-light": "#e6e0db",
+                        "border-dark": "#3d3228",
+                        "text-main": "#181411",
+                        "text-secondary": "#897561",
+                        "success": "#22c55e",
+                        "danger": "#ef4444",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 3px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #4b5563;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main dark:text-white antialiased selection:bg-primary/30">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl bg-background-light dark:bg-background-dark border-x border-border-light dark:border-border-dark">
+<!-- Sticky Header Area -->
+<div class="sticky top-0 z-40 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-border-light dark:border-border-dark">
+<!-- Top App Bar -->
+<div class="flex items-center p-4 justify-between">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary text-white shadow-lg shadow-primary/30">
+<span class="material-symbols-outlined text-[24px]">soup_kitchen</span>
+</div>
+<div>
+<h2 class="text-text-main dark:text-white text-xl font-bold leading-tight tracking-tight">Elato Kitchen</h2>
+<p class="text-xs font-medium text-text-secondary dark:text-gray-400">Main Station</p>
+</div>
+</div>
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark text-text-main dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors relative">
+<span class="material-symbols-outlined text-[24px]">notifications_active</span>
+<span class="absolute top-0 right-0 h-3 w-3 rounded-full bg-danger border-2 border-white dark:border-surface-dark"></span>
+</button>
+</div>
+<!-- Busy Mode Toggle (Compact ActionPanel) -->
+<div class="px-4 pb-4">
+<div class="flex items-center justify-between rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark p-3 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">pause_circle</span>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-bold leading-tight dark:text-gray-100">Busy Mode</p>
+<p class="text-xs text-text-secondary dark:text-gray-400">Pause incoming orders</p>
+</div>
+</div>
+<label class="relative flex h-[28px] w-[48px] cursor-pointer items-center rounded-full border-none bg-gray-200 dark:bg-gray-700 p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary transition-colors">
+<div class="h-full aspect-square rounded-full bg-white shadow-sm"></div>
+<input class="invisible absolute" type="checkbox"/>
+</label>
+</div>
+</div>
+<!-- Segmented Status Tabs -->
+<div class="px-4 pb-2">
+<div class="flex h-11 w-full items-center justify-center rounded-xl bg-gray-200 dark:bg-gray-800 p-1">
+<label class="flex cursor-pointer h-full flex-1 items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-surface-light dark:has-[:checked]:bg-surface-dark has-[:checked]:shadow-sm has-[:checked]:text-text-main dark:has-[:checked]:text-white text-text-secondary dark:text-gray-400 text-sm font-bold leading-normal transition-all">
+<span class="truncate">New (3)</span>
+<input checked="" class="invisible w-0 absolute" name="status_tabs" type="radio" value="New"/>
+</label>
+<label class="flex cursor-pointer h-full flex-1 items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-surface-light dark:has-[:checked]:bg-surface-dark has-[:checked]:shadow-sm has-[:checked]:text-text-main dark:has-[:checked]:text-white text-text-secondary dark:text-gray-400 text-sm font-bold leading-normal transition-all">
+<span class="truncate">Preparing (5)</span>
+<input class="invisible w-0 absolute" name="status_tabs" type="radio" value="Preparing"/>
+</label>
+<label class="flex cursor-pointer h-full flex-1 items-center justify-center overflow-hidden rounded-lg px-2 has-[:checked]:bg-surface-light dark:has-[:checked]:bg-surface-dark has-[:checked]:shadow-sm has-[:checked]:text-text-main dark:has-[:checked]:text-white text-text-secondary dark:text-gray-400 text-sm font-bold leading-normal transition-all">
+<span class="truncate">Ready</span>
+<input class="invisible w-0 absolute" name="status_tabs" type="radio" value="Ready"/>
+</label>
+</div>
+</div>
+</div>
+<!-- Scrollable Order Queue -->
+<div class="flex-1 flex flex-col gap-4 p-4 pb-24">
+<!-- Card 1: New Order (Urgent) -->
+<div class="group relative flex flex-col bg-surface-light dark:bg-surface-dark rounded-2xl shadow-sm border border-border-light dark:border-border-dark overflow-hidden">
+<!-- Status Stripe -->
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary"></div>
+<!-- Card Header -->
+<div class="p-4 pb-2 flex justify-between items-start pl-5">
+<div>
+<div class="flex items-center gap-2">
+<h3 class="text-2xl font-extrabold text-text-main dark:text-white tracking-tight">#1024</h3>
+<span class="px-2 py-0.5 rounded-md bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-xs font-bold uppercase tracking-wider">UberEats</span>
+</div>
+<p class="text-sm text-text-secondary dark:text-gray-400 mt-1">Table 4 • Dine In</p>
+</div>
+<div class="flex flex-col items-end">
+<div class="flex items-center gap-1 text-danger font-bold animate-pulse">
+<span class="material-symbols-outlined text-[20px]">timer</span>
+<span>15m 20s</span>
+</div>
+<p class="text-xs text-text-secondary dark:text-gray-500">Placed 12:45 PM</p>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-px w-full bg-border-light dark:bg-border-dark my-1"></div>
+<!-- Items List -->
+<div class="flex flex-col pl-1.5">
+<!-- Item 1 -->
+<div class="flex items-start gap-3 p-3">
+<div class="flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800 shrink-0 w-10 h-10 text-text-main dark:text-white font-bold text-lg">2x</div>
+<div class="flex-1">
+<p class="text-text-main dark:text-white text-base font-bold leading-tight">Spicy Chicken Burger</p>
+<p class="text-sm text-text-secondary dark:text-gray-400 mt-0.5">+ Extra Cheese</p>
+<p class="text-sm text-text-secondary dark:text-gray-400">+ No Pickles</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-start gap-3 p-3 pt-0">
+<div class="flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800 shrink-0 w-10 h-10 text-text-main dark:text-white font-bold text-lg">1x</div>
+<div class="flex-1">
+<p class="text-text-main dark:text-white text-base font-bold leading-tight">Large Fries</p>
+<p class="text-sm text-text-secondary dark:text-gray-400 mt-0.5">No Salt</p>
+</div>
+</div>
+</div>
+<!-- Special Instructions -->
+<div class="mx-4 mb-4 p-3 rounded-lg bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-900/50 flex gap-3">
+<span class="material-symbols-outlined text-yellow-600 dark:text-yellow-500 shrink-0">warning</span>
+<div>
+<p class="text-xs font-bold text-yellow-800 dark:text-yellow-400 uppercase tracking-wide">Special Instructions</p>
+<p class="text-sm font-medium text-text-main dark:text-gray-200 mt-0.5">Customer has a severe peanut allergy. Please ensure clean surfaces.</p>
+</div>
+</div>
+<!-- Actions -->
+<div class="p-4 pt-0 grid grid-cols-1 gap-3">
+<button class="flex w-full cursor-pointer items-center justify-center rounded-xl h-14 bg-primary hover:bg-primary-dark active:scale-[0.98] transition-all shadow-md shadow-primary/20 text-white gap-2 text-lg font-bold">
+<span class="material-symbols-outlined">check_circle</span>
+                        Accept Order
+                    </button>
+</div>
+</div>
+<!-- Card 2: New Order -->
+<div class="group relative flex flex-col bg-surface-light dark:bg-surface-dark rounded-2xl shadow-sm border border-border-light dark:border-border-dark overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-gray-300 dark:bg-gray-600"></div>
+<div class="p-4 pb-2 flex justify-between items-start pl-5">
+<div>
+<div class="flex items-center gap-2">
+<h3 class="text-2xl font-extrabold text-text-main dark:text-white tracking-tight">#1025</h3>
+<span class="px-2 py-0.5 rounded-md bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 text-xs font-bold uppercase tracking-wider">Takeout</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<div class="flex items-center gap-1 text-text-main dark:text-white font-bold">
+<span class="material-symbols-outlined text-[20px]">timer</span>
+<span>2m 15s</span>
+</div>
+</div>
+</div>
+<div class="h-px w-full bg-border-light dark:bg-border-dark my-1"></div>
+<div class="flex flex-col pl-1.5">
+<div class="flex items-start gap-3 p-3">
+<div class="flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800 shrink-0 w-10 h-10 text-text-main dark:text-white font-bold text-lg">1x</div>
+<div class="flex-1">
+<p class="text-text-main dark:text-white text-base font-bold leading-tight">Caesar Salad</p>
+<p class="text-sm text-text-secondary dark:text-gray-400 mt-0.5">Dressing on side</p>
+</div>
+</div>
+</div>
+<div class="p-4 pt-2 grid grid-cols-2 gap-3">
+<button class="flex w-full cursor-pointer items-center justify-center rounded-xl h-12 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-text-main dark:text-white gap-2 text-base font-bold">
+                        Reject
+                    </button>
+<button class="flex w-full cursor-pointer items-center justify-center rounded-xl h-12 bg-primary hover:bg-primary-dark text-white gap-2 text-base font-bold shadow-md shadow-primary/20">
+                        Accept
+                    </button>
+</div>
+</div>
+<!-- Card 3: Preparing -->
+<div class="group relative flex flex-col bg-surface-light dark:bg-surface-dark rounded-2xl shadow-sm border border-border-light dark:border-border-dark overflow-hidden opacity-90">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-blue-500"></div>
+<div class="p-4 pb-2 flex justify-between items-start pl-5">
+<div>
+<div class="flex items-center gap-2">
+<h3 class="text-2xl font-extrabold text-text-main dark:text-white tracking-tight">#1021</h3>
+<span class="flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-wider">
+<span class="block w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
+                                Preparing
+                            </span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<div class="flex items-center gap-1 text-text-secondary dark:text-gray-400 font-medium">
+<span class="material-symbols-outlined text-[20px]">timer</span>
+<span>12m 30s</span>
+</div>
+</div>
+</div>
+<div class="h-px w-full bg-border-light dark:bg-border-dark my-1"></div>
+<div class="flex flex-col pl-1.5">
+<div class="flex items-start gap-3 p-3">
+<div class="flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800 shrink-0 w-10 h-10 text-text-main dark:text-white font-bold text-lg">1x</div>
+<div class="flex-1">
+<p class="text-text-main dark:text-white text-base font-bold leading-tight">Margherita Pizza</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 pt-0">
+<div class="flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800 shrink-0 w-10 h-10 text-text-main dark:text-white font-bold text-lg">2x</div>
+<div class="flex-1">
+<p class="text-text-main dark:text-white text-base font-bold leading-tight">Coke Zero</p>
+</div>
+</div>
+</div>
+<div class="p-4 pt-2 grid grid-cols-1 gap-3">
+<button class="flex w-full cursor-pointer items-center justify-center rounded-xl h-14 bg-success hover:bg-green-600 active:scale-[0.98] transition-all shadow-md shadow-success/20 text-white gap-2 text-lg font-bold">
+<span class="material-symbols-outlined">done_all</span>
+                        Mark as Ready
+                    </button>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Gradient Fade -->
+<div class="fixed bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-background-light dark:from-background-dark to-transparent pointer-events-none"></div>
+</div>
+</body></html>
