@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: food4campus-api
+    runtime: node
+    plan: starter
+    rootDir: restaurant-backend-isl
+    buildCommand: npm ci && npm run db:generate && npm run build
+    startCommand: npm run db:migrate:deploy && npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: TENANT_ID
+        value: dharfar
+      - key: DEMO_MODE
+        value: "false"
